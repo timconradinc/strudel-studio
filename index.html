@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Sequencer / Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-02">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-03">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -68,7 +68,7 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .vibe-head,.vibe-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vibe-head h2{margin:0 auto 0 0;font-size:18px}
 .vibe-dialog button,.vibe-dialog select{min-height:44px}
-.vibe-stage{display:block;width:min(100%,360px);height:auto;margin:10px auto;background:#111116;border-radius:14px}
+.vibe-stage{cursor:ns-resize;touch-action:manipulation;display:block;width:min(100%,360px);height:auto;margin:10px auto;background:#111116;border-radius:14px}
 .vibe-guide{fill:none;stroke:#444451;stroke-width:1}
 .vibe-dot{fill:currentColor;opacity:.23}
 .vibe-dot.hit{opacity:.8}
@@ -79,6 +79,19 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .vibe-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:8px 0;color:var(--dim);font-size:12px}
 .vibe-track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vibe-track::before{content:'●';color:var(--track-color);margin-right:5px}
+.vibe-level{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.vibe-level input{flex:1;min-width:0;accent-color:var(--accent)}
+.pad-guide{padding:8px 4px;color:var(--dim);font:12px var(--mono)}
+.pads-box.closed .pad-guide{display:none}
+.pad-guide-head,.pad-timing{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pad-timing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0;gap:5px}
+.pad-beat{display:flex;gap:2px;padding:4px;border:1px solid var(--line2);border-radius:5px}
+.pad-beat.active{border-color:var(--accent)}
+.pad-beat i{flex:1;height:9px;background:var(--line2);border-radius:2px}
+.pad-beat i.active{background:var(--accent)}
+.pad-guide select{min-height:34px}
+.ns-last{display:flex;gap:8px}
+.ns-last .ns-go{flex:1;width:auto}
 .vibe-note{color:var(--dim);margin:6px 0;font-size:12px}
 .tempo-box button:hover{color:#ffd23f;background:#ff8a3d22}
 .tempo-box .tempo-dial{width:56px;height:56px;margin:0;position:relative;z-index:1}
@@ -586,7 +599,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-02</span></span></div>
+  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-03</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
@@ -600,25 +613,9 @@ body{padding-top:5px}
   <div class="field tempo-field"><label>Tempo</label>
     <div class="tempo-box jbx">
       <div class="tb-col"><button data-bpm="-1" title="−1 BPM" aria-label="Slower by 1">−</button><button data-bpm="-10" title="−10 BPM" aria-label="Slower by 10" class="tb-small">−10</button></div>
-      <div id="tempoDial" class="tempo-dial" title="Tempo — type a number, or drag up/down. The ring moves clockwise. Each color is one beat, and each dot is a sixteenth note.">
+      <div id="tempoDial" class="tempo-dial" title="Tempo — type a number, or drag up/down. The ring moves clockwise. Each color is one beat and each dot follows the Pad grid note division.">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle class="td-track" cx="32" cy="32" r="27"/>
-          <circle class="td-seg" data-k="0" cx="32.00" cy="5.00" r="3" style="--bc:#f2b417"/>
-          <circle class="td-seg" data-k="1" cx="42.33" cy="7.06" r="1.9" style="--bc:#f2b417"/>
-          <circle class="td-seg" data-k="2" cx="51.09" cy="12.91" r="1.9" style="--bc:#f2b417"/>
-          <circle class="td-seg" data-k="3" cx="56.94" cy="21.67" r="1.9" style="--bc:#f2b417"/>
-          <circle class="td-seg" data-k="4" cx="59.00" cy="32.00" r="3" style="--bc:#14e0ff"/>
-          <circle class="td-seg" data-k="5" cx="56.94" cy="42.33" r="1.9" style="--bc:#14e0ff"/>
-          <circle class="td-seg" data-k="6" cx="51.09" cy="51.09" r="1.9" style="--bc:#14e0ff"/>
-          <circle class="td-seg" data-k="7" cx="42.33" cy="56.94" r="1.9" style="--bc:#14e0ff"/>
-          <circle class="td-seg" data-k="8" cx="32.00" cy="59.00" r="3" style="--bc:#ff6b5a"/>
-          <circle class="td-seg" data-k="9" cx="21.67" cy="56.94" r="1.9" style="--bc:#ff6b5a"/>
-          <circle class="td-seg" data-k="10" cx="12.91" cy="51.09" r="1.9" style="--bc:#ff6b5a"/>
-          <circle class="td-seg" data-k="11" cx="7.06" cy="42.33" r="1.9" style="--bc:#ff6b5a"/>
-          <circle class="td-seg" data-k="12" cx="5.00" cy="32.00" r="3" style="--bc:#a46bff"/>
-          <circle class="td-seg" data-k="13" cx="7.06" cy="21.67" r="1.9" style="--bc:#a46bff"/>
-          <circle class="td-seg" data-k="14" cx="12.91" cy="12.91" r="1.9" style="--bc:#a46bff"/>
-          <circle class="td-seg" data-k="15" cx="21.67" cy="7.06" r="1.9" style="--bc:#a46bff"/>
         </svg>
         <input id="bpm" type="number" min="30" max="300" value="120" aria-label="Tempo in BPM"><span class="td-unit">BPM</span>
       </div>
@@ -692,6 +689,16 @@ body{padding-top:5px}
         <span class="hint pads-hint">tap a pad to play it · REC while playing records into the groove · ✎ Sounds to change a pad</span>
         <button id="padEdit" class="pad-edit" aria-pressed="false" title="Change pad sounds: switch on, then tap a pad to pick its sound (or right-click / long-press a pad any time)">✎ Sounds</button>
         <button id="padsToggle" class="pads-caret" title="Open / close the pads" aria-label="Open or close the pads" aria-expanded="false">▼</button>
+      </div>
+      <div class="pad-guide">
+        <div class="pad-guide-head">
+          <span id="padPosition">Ready · press Play</span>
+          <label>Pad grid <select class="ui" id="padDivision" aria-label="Pad note division">
+            <option value="4">1/4</option><option value="8">1/8</option><option value="16">1/16</option><option value="32">1/32</option>
+          </select></label>
+        </div>
+        <div id="padTiming" class="pad-timing" aria-hidden="true"></div>
+        <span id="padCue">Tap on the lit step.</span>
       </div>
       <div id="pads" class="pads"></div>
     </section>
@@ -777,6 +784,9 @@ body{padding-top:5px}
   <div class="vibe-head"><h2 id="vibeTitle">Vibe Synth</h2><form method="dialog"><button class="btn">Close</button></form></div>
   <svg id="vibeStage" class="vibe-stage" viewBox="0 0 360 360" role="img" aria-label="Playback visualization"></svg>
   <div id="vibeTracks" class="vibe-tracks"></div>
+  <p id="vibeNow" class="vibe-note"></p>
+  <p class="vibe-note">Tap higher on the display for a brighter sound, or lower for a warmer sound.</p>
+  <label class="vibe-level">Warm <input id="vibeIntensity" type="range" min="0" max="100" value="100" aria-label="Vibe brightness"> Bright</label>
   <p id="vibeNote" class="vibe-note"></p>
   <div class="vibe-actions">
     <button id="vibePlay" class="btn">Play</button>
@@ -853,7 +863,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-02'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-03'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -909,7 +919,12 @@ function baseMods(){return{rate:1,rev:false,jux:false,ply:false,degrade:0};}
 function mkDrum(sound='bd',hits){return{id:uid++,type:'drum',kit:'studio',name:(DRUMS.find(d=>d[0]===sound)||[0,sound])[1].replace(/^./,c=>c.toUpperCase()),sound,steps:16,hits:hits?pad(hits):Array(16).fill(false),fx:baseFx(),mods:baseMods(),muted:false,solo:false,fxOpen:false};}
 function mkSynth(opts={}){const t={id:uid++,type:'synth',name:'Synth',wave:'sawtooth',root:'C',octave:3,scale:'minor',steps:16,notes:Array.from({length:16},()=>[]),fx:baseFx(),mods:baseMods(),muted:false,solo:false,fxOpen:false};Object.assign(t,opts);if(opts.fx)t.fx=Object.assign(baseFx(),opts.fx);return t;}
 function mkPattern(opts={}){const t={id:uid++,type:'pattern',name:'Pattern',mode:'s',mini:'hh*8',sound:'triangle',fx:baseFx(),mods:baseMods(),muted:false,solo:false,fxOpen:false};Object.assign(t,opts);if(opts.fx)t.fx=Object.assign(baseFx(),opts.fx);return t;}
-function pad(a){const r=Array(16).fill(false);a.forEach((v,i)=>{if(i<16)r[i]=!!v});return r;}
+function pad(a){return Array.from({length:Math.max(16,a.length)},(_,i)=>!!a[i]);}
+function mapRhythm(hits,steps){
+  const result=Array(steps).fill(false);
+  hits.forEach((hit,i)=>{if(hit)result[Math.floor(i*steps/hits.length)]=true;});
+  return result;
+}
 const X=s=>[...s.replace(/\s/g,'')].map(c=>c==='x');
 
 /* =========================================================
@@ -1134,8 +1149,9 @@ function genPartTrack(p,ctx){
   }
   if(p.role==='mini')return mkPattern({name:p.name,mode:p.mode||'s',sound:p.sound||'triangle',mini:p.gen(ctx),fx,mods});
   const steps=p.steps||16;
-  const hits=p.p?roll(val(Array.isArray(p.p)?p.p:[p.p])):Array.from({length:steps},(_,i)=>i===0||chordAt(i,steps)!==chordAt(i-1,steps));
-  const notes=Array.from({length:16},()=>[]);
+  const template=p.p?roll(val(Array.isArray(p.p)?p.p:[p.p])):null;
+  const hits=template?mapRhythm(template,steps):Array.from({length:steps},(_,i)=>i===0||chordAt(i,steps)!==chordAt(i-1,steps));
+  const notes=Array.from({length:steps},()=>[]);
   const mode=val(p.mode||['root']),sev=chance(p.sev||0);
   if(p.role==='lead'&&steps===16){ // leads: a phrase rhythm (style's own or a common one), at least 4 notes
     const tpl=chance(.65)||!p.p?pick(LEAD_RHYTHMS):val(Array.isArray(p.p)?p.p:[p.p]);
@@ -1205,7 +1221,7 @@ function genPartTrack(p,ctx){
     });
     if(p.pent){ // rock, metal and country leads stay on the pentatonic scale (no 4th or 7th in major, no 2nd or 6th in minor)
       const minor=/minor|phrygian|dorian|aeolian/.test(scale),ok=minor?[0,2,3,4,6]:[0,1,2,4,5];
-      for(let i=0;i<16;i++)if(notes[i].length){let d=notes[i][0];if(!ok.includes(((d%7)+7)%7))d=ok.includes((((d+1)%7)+7)%7)&&d+1<ROWS?d+1:d-1;notes[i]=[Math.max(0,d)];}
+      for(let i=0;i<steps;i++)if(notes[i].length){let d=notes[i][0];if(!ok.includes(((d%7)+7)%7))d=ok.includes((((d+1)%7)+7)%7)&&d+1<ROWS?d+1:d-1;notes[i]=[Math.max(0,d)];}
     }
   }
   if(!notes.some(x=>x.length))notes[0]=p.role==='chords'||p.role==='pad'?triad(prog[0],sev):[prog[0]];
@@ -1475,8 +1491,7 @@ function rerollTrack(t){
     if(t.type==='drum'){
       const spec=(S?.drums||[]).find(d=>d.s===t.sound);
       const tpls=[].concat(spec?spec.p:[],GENERIC_DRUMS[t.sound]||[],tries>=3||chance(.3)||!spec&&!GENERIC_DRUMS[t.sound]?pick(ANY_DRUM_TPL):[]).map(varyTpl);
-      const tpl=pick(tpls).slice(0,t.steps);
-      const h=roll(tpl.padEnd(t.steps,'.'));t.hits=pad(h);
+      t.hits=mapRhythm(roll(pick(tpls)),t.steps);
     }else if(t.type==='synth'){
       const role=inferRole(t);
       const spec=(S?.parts||[]).find(p=>p.name===t.name)||(S?.parts||[]).find(p=>p.role===role)||GENERIC_PARTS[role==='power'?'chords':role]||GENERIC_PARTS.lead;
@@ -1871,7 +1886,7 @@ function phraseBars(t){
 // Synth tracks hold each note until the next one, except stab/chord parts (unless switched)
 const holdsNotes=t=>t.hold??(t.role!=='chords');
 function groupTokens(tok,steps){
-  const g=steps%4===0?4:steps%3===0?3:steps;
+  const g=steps%4===0?steps/4:steps;
   if(g===steps)return tok.join(' ');
   const out=[];for(let i=0;i<tok.length;i+=g)out.push(tok.slice(i,i+g).join(' '));
   return out.join('  ');
@@ -2194,6 +2209,7 @@ async function boot(){
     loadPacks();
     try{ if(typeof soundMap!=='undefined'){const keys=Object.keys(soundMap.get());SYNTHS=SYNTHS.filter(s=>keys.includes(s));if(!SYNTHS.length)SYNTHS=['sawtooth','square','triangle','sine'];} }catch(e){}
     engineReady=true;setStatus('ready','engine ready');render();renderPads();
+    if(vibeAutoplayPending&&vibeDialog.open){vibeAutoplayPending=false;runCode(true);}
   }catch(e){setStatus('error','engine error');showErr(e?.message||e);}
 }
 
@@ -2220,7 +2236,7 @@ async function runCode(forcePlay){
 // replaces it with a version that only clears named patterns and never stops
 // the scheduler. Stop the scheduler we got back from initStrudel() instead.
 // Pause: remember the bar we're in; Play carries on from the start of that bar
-let pausedAt=null;
+let pausedAt=null,vibeAutoplayPending=false;
 function pause(){
   if(!playing)return;
   let c=null;try{c=currentCycle();}catch(e){}
@@ -2326,11 +2342,13 @@ function playCode(S){
 }
 // with the metronome click on, the music plays at half volume so the click stands out
 function quieter(code){
-  if(!metroClick)return code;
+  const brightness=state.vibeBrightness??100;
+  if(!metroClick&&brightness>=100)return code;
   const level=prefs.metroSolo?0:0.5; // click only: instruments muted
   const t=code.replace(/[\s;]+$/,'');const lastLine=t.slice(t.lastIndexOf('\n')+1);
   if(/\/\/|\/\*/.test(lastLine))return code; // can't safely append after a trailing comment
-  return t+`.postgain(${level})`;
+  const filter=brightness<100?`.lpf(${Math.round(160*125**(brightness/100))})`:'';
+  return t+filter+(metroClick?`.postgain(${level})`:'');
 }
 // metronome bar above the pads: 4 beat lights, bar number, optional click
 /* ---------- chord shapes for the section's chords ---------- */
@@ -2504,15 +2522,35 @@ function checkSongEnd(c){
   if(prev!=null&&prev<edge&&p>=edge&&p-prev>0&&p-prev<.5){songEndPrev=null;stop();pausedAt=null;goToStart();syncPlayBtn();toast('⏹ End of the song — tick 🔁 repeat song to keep it looping');}
 }
 // Highlight the current beat group and sixteenth note around the tempo ring.
-const tempoSteps=document.querySelectorAll('#tempoDial .td-seg');
-let lastSixteenth=-2;
+let tempoSteps=[],lastSixteenth=-2;
+function drawTempoRing(division){
+  const svg=document.querySelector('#tempoDial svg');
+  tempoSteps.forEach(step=>step.remove());
+  const colors=['#f2b417','#14e0ff','#ff6b5a','#a46bff'];
+  tempoSteps=Array.from({length:division},(_,i)=>{
+    const angle=i*2*Math.PI/division-Math.PI/2;
+    const beats=division/4;
+    return vibeSvg('circle',{class:'td-seg',cx:32+27*Math.cos(angle),cy:32+27*Math.sin(angle),
+      r:i%beats===0?2.7:division===32?1.4:1.9,style:'--bc:'+colors[Math.floor(i/beats)]},svg);
+  });
+  lastSixteenth=-2;
+}
 function tempoTick(c){
-  const k=c==null||!playing?-1:Math.floor(((c%1)+1)%1*16);if(k===lastSixteenth)return;lastSixteenth=k;
-  tempoSteps.forEach(el=>{const i=+el.dataset.k;el.classList.toggle('on',i===k);el.classList.toggle('beat',k>=0&&Math.floor(i/4)===Math.floor(k/4));});
+  const division=tempoSteps.length,stepsPerBeat=division/4;
+  const k=c==null||!playing?-1:Math.floor(((c%1)+1)%1*division);
+  if(k===lastSixteenth)return;
+  lastSixteenth=k;
+  tempoSteps.forEach((el,i)=>{
+    el.classList.toggle('on',i===k);
+    el.classList.toggle('beat',k>=0&&Math.floor(i/stepsPerBeat)===Math.floor(k/stepsPerBeat));
+  });
 }
 const vibeDialog=document.getElementById('vibeDialog');
 const vibeStage=document.getElementById('vibeStage');
 const vibeView=document.getElementById('vibeView');
+const vibeIntensity=document.getElementById('vibeIntensity');
+const vibeNow=document.getElementById('vibeNow');
+if([...vibeView.options].some(option=>option.value===prefs.vibeView))vibeView.value=prefs.vibeView;
 const vibeBankButton=document.getElementById('vibeBank');
 let vibeNeedsDraw=true,vibeSection=null,vibeBank=0,vibeCursor,vibeBpm,vibeSteps=[];
 const vibeRingCount=8;
@@ -2544,7 +2582,7 @@ function drawVibe(tracks,bpm){
     if(view==='rings')vibeSvg('circle',{cx:180,cy:180,r:radius,class:'vibe-guide'});
     if(lanes)vibeSvg('line',{x1:22,y1:y,x2:338,y2:y,class:'vibe-guide'});
     const events=track?.type==='drum'?track.hits:track?.type==='synth'?track.notes.map(notes=>notes.length>0):[];
-    const count=events.length||16;
+    const count=track?.steps||events.length||padDivision();
     const color=track?.color||COLORS[i];
     const dots=[];
     for(let j=0;j<count;j++){
@@ -2574,6 +2612,8 @@ function updateVibe(c,clock){
     vibeSection=section;
     drawVibe(customCode?[]:activeTracks(section?.tracks||state.tracks),state.bpm);
   }
+  const title=customCode?'Hand-edited code':[state.name,section&&partOf(section)?.name,section?.name].filter(Boolean).join(' · ');
+  if(vibeNow.textContent!==title)vibeNow.textContent=title;
   const phase=clock==null?null:((clock%1)+1)%1;
   for(const layer of vibeSteps){
     const step=c==null||phase==null?-1:Math.floor(phase*layer.dots.length);
@@ -2597,10 +2637,12 @@ function updateVibe(c,clock){
 }
 function selectVibeView(view){
   vibeView.value=view;
+  prefs.vibeView=view;savePrefs();
   vibeNeedsDraw=true;
 }
 function openVibe(){
   vibeNeedsDraw=true;
+  vibeIntensity.value=state.vibeBrightness??100;
   vibeDialog.showModal();
   updateVibe(null,null);
 }
@@ -2608,6 +2650,25 @@ document.getElementById('vibeOpen').onclick=()=>{
   selectVibeView('rings');
   openVibe();
 };
+function setVibeBrightness(value){
+  const brightness=Math.max(0,Math.min(100,Math.round(value)));
+  vibeIntensity.value=brightness;
+  state.vibeBrightness=brightness;
+  prefs.vibeBrightness=brightness;
+  save();savePrefs();
+  if(playing){clearTimeout(evalTimer);evalTimer=setTimeout(()=>runCode(false),80);}
+}
+vibeIntensity.onchange=()=>setVibeBrightness(+vibeIntensity.value);
+vibeStage.onclick=event=>{
+  const rect=vibeStage.getBoundingClientRect();
+  setVibeBrightness(100*(1-(event.clientY-rect.top)/rect.height));
+};
+vibeDialog.onclose=()=>{vibeAutoplayPending=false;};
+function startVibe(){
+  if(playing)return;
+  if(engineReady)runCode(true);
+  else vibeAutoplayPending=true;
+}
 document.getElementById('vibePlay').onclick=()=>document.getElementById('play').click();
 vibeView.onchange=()=>selectVibeView(vibeView.value);
 document.getElementById('vibeRandomView').onclick=()=>{
@@ -2617,7 +2678,11 @@ document.getElementById('vibeRandom').onclick=()=>{
   document.getElementById('vibeRandomView').click();
   const previous=prefs.preferSynth;
   prefs.preferSynth=true;
-  try{newBeatIn(pick(['Ambient drift','Chiptune','Synthwave','Polyrhythm 4:3','Techno']));}
+  try{
+    newBeatIn(pick(['Ambient drift','Chiptune','Synthwave','Polyrhythm 4:3','Techno']));
+    setVibeBrightness(prefs.vibeBrightness??100);
+    startVibe();
+  }
   finally{prefs.preferSynth=previous;savePrefs();}
 };
 vibeBankButton.onclick=()=>{vibeBank++;vibeNeedsDraw=true;};
@@ -2647,7 +2712,7 @@ function metroTick(c){
 function frame(){
   const cRaw=currentCycle();const cnt=cRaw!=null&&leadShift>0&&cRaw<leadShift-0.001;const c0=cnt?null:cRaw;
   const c=c0==null?null:c0+(songMode()?playOffset:-leadShift);
-  metroTick(cnt?cRaw:c);tempoTick(cnt?cRaw:c);updateVibe(c,cnt?cRaw:c);checkSongEnd(c);countInShow(cnt,cRaw);
+  metroTick(cnt?cRaw:c);tempoTick(cnt?cRaw:c);updatePadGuide(c,cnt?cRaw:c);updateVibe(c,cnt?cRaw:c);checkSongEnd(c);countInShow(cnt,cRaw);
   const mark=c==null||customCode?'':JSON.stringify(playingSection(c));
   if(mark!==lastSecMark){lastSecMark=mark;
     if(mark&&!followOn()){const pp=state.sections[state.cur]?.part;if(pp&&pp!==lastPlayPart){lastPlayPart=pp;if(openPart!==pp){openPart=pp;render();}}} // a single groove opens while it plays too
@@ -2859,7 +2924,7 @@ function renderTrack(t){
   if(t.type==='drum'){
     head.append(soundPicker(drumOptions(),t.sound,v=>{t.sound=v;changed(true);},{title:'Drum sound',preview:v=>defaultPreview(v,{bank:kitBank(t.kit,v)})}));
     if(DRUMS.some(d=>d[0]===t.sound))head.append(sel(Object.entries(KITS).map(([k,v])=>[k,v.label+(v.has&&!v.has.includes(t.sound)?' (no '+t.sound+')':'')]),t.kit||'studio',v=>{t.kit=v;changed(true);},'Drum kit'));
-    head.append(sel([[8,'8 steps'],[12,'12 steps'],[16,'16 steps']],t.steps,v=>{t.steps=+v;changed(true);},'Steps per cycle'));
+    head.append(sel(trackDivisions,t.steps,v=>{pushUndo('change note division');resizeTrackGrid(t,+v);changed(true);},'Note division'));
   }else if(t.type==='synth'){
     head.append(soundPicker(soundOptions(),t.wave,v=>{t.wave=v;changed(true);},{title:'Instrument / oscillator'}));
     head.append(h('button',{class:'tbtn'+(holdsNotes(t)?' on':''),title:holdsNotes(t)?'Notes ring until the next note (click for short, staccato notes)':'Short notes (click to let notes ring until the next one)',onclick:()=>{t.hold=!holdsNotes(t);changed(true);}},holdsNotes(t)?'〰 hold':'· short'));
@@ -2868,7 +2933,7 @@ function renderTrack(t){
     head.append(sel(NOTE_NAMES.map(n=>[n,n]),t.root,v=>{t.root=v;changed(true);},'Root'));
     head.append(sel([1,2,3,4,5].map(o=>[o,'oct '+o]),t.octave,v=>{t.octave=+v;changed(true);},'Octave'));
     head.append(sel(Object.keys(SCALES).map(s=>[s,s.replace(':',' ')]),t.scale,v=>{t.scale=v;changed(true);},'Scale'));
-    head.append(sel([[8,'8 steps'],[12,'12 steps'],[16,'16 steps']],t.steps,v=>{t.steps=+v;changed(true);},'Steps per cycle'));
+    head.append(sel(trackDivisions,t.steps,v=>{pushUndo('change note division');resizeTrackGrid(t,+v);changed(true);},'Note division'));
   }else{
     head.append(h('span',{class:'seg'},
       h('button',{class:t.mode==='s'?'on':'',title:'s("…") — the pattern names sounds',onclick:()=>{t.mode='s';changed(true);}},'s(…)'),
@@ -3048,22 +3113,27 @@ async function playPad(pad){
 }
 // write a hit into the groove at the nearest step of the bar that's playing
 function recordHit(pad){
-  if(!recording||!playing||customCode)return false;
+  if(!recording||!playing||customCode||counting())return false;
   let c;try{c=replRef.scheduler.now();}catch(e){return false;}
   if(!isFinite(c))return false;
   const cps=state.bpm/240;c-=0.1*cps;                          // what you hear is ~0.1s behind the scheduler
-  const cs=c+(songMode()?playOffset:0);
+  const cs=Math.max(0,c+(songMode()?playOffset:-leadShift));
   const si=playingSection(cs).i;const sec=state.sections[si];
   syncSection();const tracks=si===state.cur?state.tracks:sec.tracks;
-  const ty=padType(pad.sound);let t;
+  const ty=padType(pad.sound),division=padDivision();let t;
   if(ty==='drums'){
     t=tracks.find(x=>x.type==='drum'&&x.sound===pad.sound);
-    if(!t){t=mkDrum(pad.sound,Array(16).fill(false));const kick=tracks.find(x=>x.type==='drum'&&x.sound==='bd');t.kit=kitHas(kick?.kit||'studio',pad.sound)?(kick?.kit||'studio'):'studio';t.color=COLORS[tracks.length%COLORS.length];tracks.push(t);}
+    if(!t){t=mkDrum(pad.sound,Array(division).fill(false));t.steps=division;const kick=tracks.find(x=>x.type==='drum'&&x.sound==='bd');t.kit=kitHas(kick?.kit||'studio',pad.sound)?(kick?.kit||'studio'):'studio';t.color=COLORS[tracks.length%COLORS.length];tracks.push(t);}
   }else{
     t=tracks.find(x=>x.type==='synth'&&x.wave===pad.sound);
-    if(!t){const ctx=currentCtx();t=mkSynth({name:(INSTR[pad.sound]?.label||SAMPLED.find(x=>x[0]===pad.sound)?.[1]||pad.sound).replace(/^./,m=>m.toUpperCase()),wave:pad.sound,root:ctx.root,octave:padOctave(ty),scale:ctx.scale,steps:16,notes:Array.from({length:16},()=>[])});t.role=ty==='bass'?'bass':ty==='keys'?'chords':'lead';t.color=COLORS[tracks.length%COLORS.length];tracks.push(t);}
+    if(!t){const ctx=currentCtx();t=mkSynth({name:(INSTR[pad.sound]?.label||SAMPLED.find(x=>x[0]===pad.sound)?.[1]||pad.sound).replace(/^./,m=>m.toUpperCase()),wave:pad.sound,root:ctx.root,octave:padOctave(ty),scale:ctx.scale,steps:division,notes:Array.from({length:division},()=>[])});t.role=ty==='bass'?'bass':ty==='keys'?'chords':'lead';t.color=COLORS[tracks.length%COLORS.length];tracks.push(t);}
   }
-  const steps=t.steps||16;const step=((Math.floor((cs-Math.floor(cs))*steps+1e-6))%steps+steps)%steps; // any tap while a step is sounding counts for that step
+  const steps=t.steps||16;
+  // Keep existing hits when a finer recording grid needs to represent new subdivisions.
+  const target=steps%division===0?steps:steps===12?division:Math.max(steps,division);
+  if(target!==steps)resizeTrackGrid(t,target);
+  const padStep=Math.floor((cs-Math.floor(cs))*division);
+  const step=Math.floor(padStep*t.steps/division);
   if(t.type==='drum')t.hits[step]=true;
   else{const d=pad.degree||0;for(const x of(pad.chord?[d,d+2,d+4]:[d]))if(!t.notes[step].includes(x))t.notes[step].push(x);}
   if(si!==state.cur)updateVersion(sec);
@@ -3082,6 +3152,53 @@ function padEcho(t,step){
   });
 }
 function setPadPart(color){const el=document.getElementById('pads');if(el&&color)el.style.setProperty('--partc',color);}
+const padDivisionSelect=document.getElementById('padDivision');
+const padTiming=document.getElementById('padTiming');
+const padPosition=document.getElementById('padPosition');
+const padCue=document.getElementById('padCue');
+const noteDivisions=[4,8,16,32];
+function padDivision(){
+  const division=+(prefs.padDivision||SETTINGS.pads?.quantize);
+  return noteDivisions.includes(division)?division:16;
+}
+let padCueCells=[],lastPadStep=-1,lastPadPosition='';
+function renderPadGuide(){
+  const division=padDivision();
+  padDivisionSelect.value=division;
+  drawTempoRing(division);
+  padCue.textContent='Tap on the lit step.';
+  padCueCells=[];
+  padTiming.replaceChildren();
+  for(let beat=0;beat<4;beat++){
+    const group=h('span',{class:'pad-beat'});
+    for(let i=0;i<division/4;i++){
+      const cell=h('i');padCueCells.push(cell);group.append(cell);
+    }
+    padTiming.append(group);
+  }
+  lastPadStep=-1;
+}
+function updatePadGuide(c,clock){
+  if(!padsOpen)return;
+  const division=padDivision();
+  const heard=clock==null?null:Math.max(0,clock-state.bpm/2400);
+  const step=heard==null?-1:Math.floor((heard%1)*division);
+  if(step!==lastPadStep){
+    const previous=padCueCells[lastPadStep],current=padCueCells[step];
+    previous?.classList.remove('active');previous?.parentElement.classList.remove('active');
+    current?.classList.add('active');current?.parentElement.classList.add('active');
+    lastPadStep=step;
+    padCue.textContent=step<0?'Tap on the lit step.':`Tap on step ${step+1} of ${division} · 1/${division} notes`;
+  }
+  const beat=step<0?1:Math.floor(step*4/division)+1;
+  const pos=c==null||customCode?null:playingSection(heard);
+  const part=pos&&partOf(state.sections[pos.i])?.name;
+  const label=clock==null?'Ready · press Play':c==null?`Count-in · Beat ${beat} of 4`:
+    [part,`Bar ${pos?pos.bar+1:Math.floor(heard)+1}${pos?' of '+pos.of:''}`,`Beat ${beat} of 4`].filter(Boolean).join(' · ');
+  if(label!==lastPadPosition){padPosition.textContent=label;lastPadPosition=label;}
+}
+padDivisionSelect.onchange=()=>{prefs.padDivision=+padDivisionSelect.value;savePrefs();renderPadGuide();vibeNeedsDraw=true;};
+renderPadGuide();
 function renderPads(){
   const box=document.getElementById('padsBox'),el=document.getElementById('pads');if(!el)return;
   const open=padsOpen;box.classList.toggle('closed',!open);const caret=document.getElementById('padsToggle');caret.setAttribute('aria-expanded',open);caret.title=open?'Close the pads':'Open the pads';
@@ -3118,7 +3235,7 @@ document.getElementById('recBtn').onclick=()=>{
     pushUndo('pad recording');
     if(!padsOpen){padsOpen=true;renderPads();}
     if(!playing)runCode(true);
-    toast('● Recording — tap pads in time; hits land on the nearest step',undoAction);
+    toast('● Recording — tap pads on the lit step',undoAction);
   }else toast('Recording stopped');
 };
 let padLayoutKey='';addEventListener('resize',()=>{const k=JSON.stringify(padLayout());if(k!==padLayoutKey){padLayoutKey=k;renderPads();}});
@@ -3134,14 +3251,29 @@ document.addEventListener('pointercancel',()=>{touchTap=null;});
 // touch: remember the tap, apply it on release only if the finger didn't move (it was a tap, not a scroll)
 const tapOnTouch=(e,fn)=>{if(e.pointerType!=='touch')return false;touchTap={x:e.clientX,y:e.clientY,fn};return true;};
 // steps are grouped in fours (threes for 12-step tracks); a row of lights shows the playhead
-const stepGroup=steps=>steps%4===0?4:3;
+const stepGroup=steps=>steps%4===0?steps/4:steps;
+const trackDivisions=[[4,'1/4 notes'],[8,'1/8 notes'],[12,'1/8 triplets'],[16,'1/16 notes'],[32,'1/32 notes']];
+function resizeTrackGrid(track,steps){
+  const old=track.steps||16;
+  if(track.type==='drum'){
+    track.hits=mapRhythm(track.hits.slice(0,old),steps);
+  }else{
+    const notes=Array.from({length:steps},()=>[]);
+    track.notes.slice(0,old).forEach((degrees,i)=>{
+      const bucket=notes[Math.floor(i*steps/old)];
+      for(const degree of degrees)if(!bucket.includes(degree))bucket.push(degree);
+    });
+    track.notes=notes;
+  }
+  track.steps=steps;
+}
 const groupEnd=(i,steps)=>i%stepGroup(steps)===stepGroup(steps)-1&&i<steps-1;
 const gridCols=steps=>{const g=stepGroup(steps);return Array.from({length:steps/g},()=>`repeat(${g},minmax(0,1fr))`).join(' 6px ');};
 const colOf=(i,steps)=>i+Math.floor(i/stepGroup(steps))+1;   // skip the gap columns
 function ledRow(steps){const r=h('div',{class:'leds',style:`grid-template-columns:${gridCols(steps)}`});for(let i=0;i<steps;i++)r.append(h('span',{class:'led'+(i%stepGroup(steps)===0?' beat':''),'data-led':i,style:`grid-column:${colOf(i,steps)}`}));return r;}
 function drumGrid(t){
   const g=h('div',{class:'grid',style:`grid-template-columns:${gridCols(t.steps)}`});
-  const per=t.steps%4===0?4:3;
+  const per=stepGroup(t.steps);
   for(let i=0;i<t.steps;i++){
     const c=h('button',{class:'cell'+(i%per===0?' beat':'')+(t.hits[i]?' on':''),'data-step':i,'aria-label':`step ${i+1}`,style:`grid-column:${colOf(i,t.steps)}`});
     c.onpointerdown=e=>{if(tapOnTouch(e,()=>{t.hits[i]=!t.hits[i];c.classList.toggle('on',t.hits[i]);}))return;e.preventDefault();paint={val:!t.hits[i],t};t.hits[i]=paint.val;c.classList.toggle('on',paint.val);};
@@ -3232,13 +3364,13 @@ function fxPanel(t){
     eu.append(h('div',{class:'toggles'},k,h('span',{style:'color:var(--dim)'},'hits ↻'),r,
       h('button',{class:'tog',onclick:()=>{const e=euclid(+k.value,t.steps,+r.value);t.hits=pad(e);changed(true);}},'✓ Apply'),
       h('button',{class:'tog',title:'Randomize',onclick:()=>{t.hits=pad(Array.from({length:t.steps},()=>Math.random()<.3));changed(true);}},'Rnd'),
-      h('button',{class:'tog',onclick:()=>{t.hits=Array(16).fill(false);changed(true);}},'🧹 Clear')));
+      h('button',{class:'tog',onclick:()=>{t.hits=Array(t.steps).fill(false);changed(true);}},'🧹 Clear')));
     g0.append(eu);
   }
   if(t.type==='synth'){
     g0.append(h('div',{class:'ctl'},h('div',{class:'lab'},h('span',{},'Notes')),h('div',{class:'toggles'},
-      h('button',{class:'tog',onclick:()=>{const L=SCALES[t.scale].length;t.notes=Array.from({length:16},(_,i)=>i<t.steps&&Math.random()<.45?[Math.floor(Math.random()*Math.min(ROWS,L+3))]:[]);changed(true);}},'Random melody'),
-      h('button',{class:'tog',onclick:()=>{t.notes=Array.from({length:16},()=>[]);changed(true);}},'🧹 Clear'))));
+      h('button',{class:'tog',onclick:()=>{const L=SCALES[t.scale].length;t.notes=Array.from({length:t.steps},()=>Math.random()<.45?[Math.floor(Math.random()*Math.min(ROWS,L+3))]:[]);changed(true);}},'Random melody'),
+      h('button',{class:'tog',onclick:()=>{t.notes=Array.from({length:t.steps},()=>[]);changed(true);}},'🧹 Clear'))));
   }
   p.append(g0);
 
@@ -3393,7 +3525,7 @@ function loadSave(id){autoOpenFor=null;openPart=null;if(playing)pendingLead=true
   toast(`Loaded “${sv.name}”`,undoAction);
 }
 // what's loaded now: state.source = {kind:'new'|'save'|'example', id}, state.name = its name
-function songSig(){try{syncSection();return JSON.stringify([state.bpm,state.swing,state.arrangement,state.sections.map(x=>[x.repeat,x.prog,x.tracks.map(t=>[t.type,t.sound,t.wave,t.hits,t.notes,t.mini,t.fx,t.mods,t.steps,t.muted,t.solo])])]);}catch(e){return'';}}
+function songSig(){try{syncSection();return JSON.stringify([state.bpm,state.swing,state.vibeBrightness??100,state.arrangement,state.sections.map(x=>[x.repeat,x.prog,x.tracks.map(t=>[t.type,t.sound,t.wave,t.hits,t.notes,t.mini,t.fx,t.mods,t.steps,t.muted,t.solo])])]);}catch(e){return'';}}
 function markPristine(){if(state.source)state.source.sig=songSig();}
 // a changed song is a new song: it gets a new name (shown as “New save”, changed from the old one)
 function renameAsNew(){const old=state.name;state.name=suggestName();state.source={kind:'new',from:old};}
@@ -3871,12 +4003,14 @@ function genFullSong(genre,vibe=false){
     if(vibe)prefs.preferSynth=true;
     song=genSong(genre,{form});
   }finally{prefs.preferSynth=preferSynth;}
+  if(vibe)song.vibeBrightness=prefs.vibeBrightness??100;
   pushUndo('new full song');bumpGenre(genre);applyNewState(song,'');
   const bars=song.arrangement.reduce((a,id)=>a+song.sections.filter(x=>x.part===id).reduce((b,x)=>b+x.repeat,0),0);
   toast(`🎵 New ${genre} song “${song.name}” · ${song.arrangement.length} parts, ${bars} bars, ${song.bpm} BPM`,undoAction);
   if(vibe){
     document.getElementById('vibeRandomView').click();
     openVibe();
+    startVibe();
   }
 }
 function syncGenreSel(){
@@ -3919,7 +4053,7 @@ function styledBlankSong(gIn){
   const g=gIn&&STYLES[gIn]?gIn:randomStyleName();
   const previousCount=state.style===g?state.arrangement?.length:undefined;
   const st=genSong(g,{form:styleForm(g,null,0,previousCount)}); // the genre's tempo, key, instruments and parts …
-  for(const sec of st.sections){sec.tracks=sec.tracks.map(t=>{if(t.type==='drum')t.hits=Array(t.steps||16).fill(false);else if(t.type==='synth'){t.notes=Array.from({length:16},()=>[]);t.phrase=null;}else if(t.type==='pattern')t.mini='~';return t;});} // … with every track empty
+  for(const sec of st.sections){sec.tracks=sec.tracks.map(t=>{if(t.type==='drum')t.hits=Array(t.steps||16).fill(false);else if(t.type==='synth'){t.notes=Array.from({length:t.steps||16},()=>[]);t.phrase=null;}else if(t.type==='pattern')t.mini='~';return t;});} // … with every track empty
   pushUndo('new song');bumpGenre(g);st.cur=0;applyNewState(st,'');
   toast(`✚ New ${g} song “${st.name}” — ${st.arrangement.length} parts set up with ${g} instruments, all empty. Tap in your own, or 🎲 Randomize section to fill one.`,undoAction);
 }
@@ -3938,8 +4072,6 @@ document.getElementById('newSongBtn').onclick=e=>{
   gs.value=prefs.songGenre??'';
   if(gs.selectedIndex<0)gs.value='';
   gs.onchange=()=>{prefs.songGenre=gs.value;savePrefs();};
-  box.append(row('Genre',gs));
-
   const kind=h('div',{class:'gm-shape ns-kind',role:'radiogroup','aria-label':'Song type'});
   const kinds=[
     ['gen','Generated','Generate a song in the selected genre'],
@@ -3956,7 +4088,7 @@ document.getElementById('newSongBtn').onclick=e=>{
     selectedKind=id; prefs.newKind=id; savePrefs(); paintKind();
   }},label));
   paintKind();
-  box.append(row('Make',kind));
+  box.append(row('Make',kind),row('Genre',gs));
 
   const go=h('button',{class:'btn primary ns-go',onclick:()=>{
     const pool=gs.value.startsWith('random:')?SONG_GENRE_FAMILIES[gs.value.slice(7)]:Object.keys(SONG_FORMS);
@@ -3965,8 +4097,10 @@ document.getElementById('newSongBtn').onclick=e=>{
     if(selectedKind==='empty')styledBlankSong(genre);
     else genFullSong(genre,selectedKind==='vibe');
   }},'Create Song');
-  box.append(h('div',{class:'ns-last'},go));
-  document.body.append(box);const r=anchor.getBoundingClientRect(),W=innerWidth;
+  const cancel=h('button',{class:'btn',onclick:()=>{closePicker();anchor.focus();}},'Cancel');
+  box.onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();closePicker();anchor.focus();}};
+  box.append(h('div',{class:'ns-last'},cancel,go));
+  document.body.append(box);kind.querySelector('[aria-checked=true]')?.focus({preventScroll:true});const r=anchor.getBoundingClientRect(),W=innerWidth;
   if(W<=700)Object.assign(box.style,{left:'8px',right:'8px',bottom:(8+(document.getElementById('dock')?.offsetHeight||0))+'px',maxHeight:'75vh',overflow:'auto'});
   else Object.assign(box.style,{left:Math.max(8,Math.min(r.left,W-348))+'px',top:(r.bottom+4)+'px',width:'340px',maxHeight:'calc(100vh - '+(r.bottom+16)+'px)'});
 };
@@ -3991,7 +4125,7 @@ buildLibrary();
 syncPresetSel();
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='z'||e.key==='Z')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo();return;}
-  if(vibeDialog.open||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(vibeDialog.open||pickerEl?.__for?.id==='newSongBtn'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='Space'){e.preventDefault();playing?stop():runCode(true);}
   else if(e.key==='r'||e.key==='R'){e.preventDefault();regenerateSection();}
 });
