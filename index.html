@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Sequencer / Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-05">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-06">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -80,7 +80,7 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .vibe-track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vibe-track::before{content:'●';color:var(--track-color);margin-right:5px}
 .vibe-level{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
-.vibe-level input{flex:1;min-width:0;accent-color:var(--accent)}
+.vibe-level output{min-width:4ch;text-align:center;font:700 14px var(--mono)}
 .pad-guide{padding:8px 4px;color:var(--dim);font:12px var(--mono)}
 .pads-box.closed .pad-guide{display:none}
 .pad-guide-head,.pad-timing{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -97,7 +97,7 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .tempo-box .tempo-dial{width:56px;height:56px;margin:0;position:relative;z-index:1}
 .tempo-box .tempo-dial input{color:#ffd23f;text-shadow:0 0 6px #ff8a3daa}.tempo-box .td-unit{color:#ffb347}
 .tempo-box .tb-side{border-left:1px solid #ff8a3d44;margin-left:4px;padding-left:4px}
-.tempo-dial{position:relative;width:58px;height:58px;border-radius:8px;flex:0 0 auto;cursor:ns-resize;touch-action:none;margin:-2px 0 -12px}
+.tempo-dial{position:relative;width:58px;height:58px;border-radius:8px;flex:0 0 auto;margin:-2px 0 -12px}
 .tempo-dial svg{position:absolute;inset:0;width:100%;height:100%}
 .td-track{fill:none;stroke:var(--line2);stroke-width:1}
 .td-seg{fill:var(--bc);opacity:.32;transition:opacity .05s}
@@ -105,7 +105,6 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .tempo-dial input{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:44px;background:transparent;border:none;font-family:var(--mono);font-size:16px;font-weight:800;text-align:center;color:var(--text);outline:none;padding:0;-moz-appearance:textfield;appearance:textfield}
 .tempo-dial input::-webkit-inner-spin-button,.tempo-dial input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .tempo-dial .td-unit{position:absolute;left:0;right:0;top:63%;text-align:center;font-size:8px;letter-spacing:.14em;color:var(--dim);pointer-events:none}
-.tempo-dial.drag .td-track{stroke:var(--accent);stroke-width:2}
 .num{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .num input{-moz-appearance:textfield;appearance:textfield}
@@ -117,7 +116,7 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .hslider output{font-family:var(--mono);min-width:30px;text-align:right;color:var(--dim)}
 select.ui{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 8px;outline:none}
 .spacer{flex:1}
-.logo{order:0}#newGrooveBtn{order:1}#newSongBtn{order:1}#play{order:1}#playStart{order:1}#repeatBtn{order:1}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}header>.field.np-field{order:2}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
+.logo{order:0}#play{order:1}#playStart{order:1}#repeatBtn{order:1}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}header>.field.np-field{order:2}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
 .btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--text);white-space:nowrap}
 .btn:hover{border-color:var(--line2);background:var(--panel2)}
 .btn.primary{background:#ff8a3d1a;border-color:#ff8a3d66;color:#ffc59c}
@@ -324,6 +323,20 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 .genre-row{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}.genre-row .pk-grp{padding:0;margin:0}.genre-sel{flex:1}
 .creation-actions,.studio-actions{display:flex;align-items:center;gap:6px;min-width:0}
 .creation-actions{order:1}
+#precountToggle.jbx{min-width:72px;height:60px;padding:4px;display:grid;place-content:center;gap:3px;
+  font:700 11px var(--mono);text-transform:uppercase;cursor:pointer}
+#precountToggle[aria-pressed=true] .precount-value{color:#c6f432}
+#precountToggle[aria-pressed=false] .precount-value{color:var(--dim)}
+.precount-guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--dim);font:12px var(--mono)}
+.precount-guide[data-active=true]{border-color:var(--accent);color:#ffdca4}
+.precount-beats{display:flex;gap:4px}
+.precount-beats span{display:grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--panel2)}
+.precount-beats .on{background:var(--accent);color:#1a1008;font-weight:800}
+@media(max-width:700px){
+  #precountToggle.jbx{height:44px;flex:1 1 0;min-width:0;font-size:10px}
+  .creation-actions{gap:4px}
+  #newGrooveBtn.jbx,#newVibeBtn.jbx,#newSongBtn.jbx{min-width:0}
+}
 @media (min-width:701px){
   header > :is(.creation-actions,#play,#playStart,#repeatBtn){margin-top:14px}
 }
@@ -599,10 +612,11 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-05</span></span></div>
+  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-06</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
+    <button id="precountToggle" type="button" class="jbx" aria-pressed="true" aria-label="Precount" title="Toggle the four-beat count for the next playback start">Precount <span class="precount-value">On</span></button>
     <button id="newVibeBtn" class="new-song-btn jbx" title="Generate and play a synth song in a random genre">Vibe <br>Synth</button>
     <button id="newSongBtn" class="new-song-btn jbx" aria-haspopup="menu" aria-expanded="false" title="New Song: pick a genre, generated or empty, then Create Song">✚ New <br>song</button>
   </div>
@@ -614,7 +628,7 @@ body{padding-top:5px}
   <div class="field tempo-field"><label>Tempo</label>
     <div class="tempo-box jbx">
       <div class="tb-col"><button data-bpm="-1" title="−1 BPM" aria-label="Slower by 1">−</button><button data-bpm="-10" title="−10 BPM" aria-label="Slower by 10" class="tb-small">−10</button></div>
-      <div id="tempoDial" class="tempo-dial" title="Tempo — type a number, or drag up/down. The ring moves clockwise. Each color is one beat and each dot follows the Pad grid note division.">
+      <div id="tempoDial" class="tempo-dial" title="Tempo — type a number or use the up and down controls. The ring moves clockwise. Each color is one beat and each dot follows the Pad grid note division.">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle class="td-track" cx="32" cy="32" r="27"/>
         </svg>
@@ -705,6 +719,10 @@ body{padding-top:5px}
     </section>
     <div id="songLine" class="song-line"></div>
     <div id="arrangement" class="arrangement"></div>
+    <div id="precountGuide" class="precount-guide" data-active="false">
+      <span id="precountStatus">Precount on</span>
+      <div class="precount-beats" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+    </div>
     <div id="partHold" hidden></div>
     <div id="sections" class="sections"></div>
     <div id="tracks"></div>
@@ -787,10 +805,16 @@ body{padding-top:5px}
   <div id="vibeTracks" class="vibe-tracks"></div>
   <p id="vibeNow" class="vibe-note"></p>
   <p class="vibe-note">Tap higher on the display for a brighter sound, or lower for a warmer sound.</p>
-  <label class="vibe-level">Warm <input id="vibeIntensity" type="range" min="0" max="100" value="100" aria-label="Vibe brightness"> Bright</label>
+  <div class="vibe-level" role="group" aria-label="Vibe brightness">
+    <span>Brightness</span>
+    <button id="vibeDown" class="btn" aria-label="Brightness down">↓</button>
+    <output id="vibeIntensity" aria-label="Vibe brightness level">100%</output>
+    <button id="vibeUp" class="btn" aria-label="Brightness up">↑</button>
+  </div>
   <p id="vibeNote" class="vibe-note"></p>
   <div class="vibe-actions">
     <button id="vibePlay" class="btn">Play</button>
+    <button id="vibeRewind" class="btn">Rewind</button>
     <select id="vibeView" class="ui" aria-label="Vibe visualization">
       <option value="rings">Tempo rings</option><option value="orbit">Orbit</option><option value="lanes">Step lanes</option>
     </select>
@@ -864,7 +888,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-05'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-06'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -2243,7 +2267,7 @@ async function runCode(forcePlay){
     await ensureSounds(codeEl.value);
     syncPlayBtn();
     if(!playing&&songMode()&&!pausedAt)jumpTo=Math.max(0,orderPosFor(state.cur,-1)); // pressing play starts at the selected section (or where you paused)
-    let S;if(!playing){await evaluate('silence');S=Math.floor(schedNow()+0.1)+1;} // start the clock, then a full bar of silence
+    let S;if(!playing){await evaluate('silence');S=nextPlaybackStart();}
     await evaluate(playCode(S));
     if(!playing){playing=true;clockAnchor={time:performance.now(),cycle:0};syncPlayBtn();
       // say why it might be silent
@@ -2270,7 +2294,7 @@ function stop(){
     else if(replRef&&replRef.scheduler)replRef.scheduler.stop();
     else if(engineHush)engineHush();
   }catch(e){console.warn(e);}
-  playing=false;leadShift=0;pendingLead=false;syncPlayBtn();clearPlayheads();
+  playing=false;leadShift=0;precountFrom=null;pendingLead=false;syncPlayBtn();clearPlayheads();
 }
 function syncPlayBtn(){
   if(!playing)try{updateNowPlaying(null);}catch(e){}
@@ -2336,16 +2360,27 @@ let lastSecMark='';
 // Jumping around the song: the code panel always shows the whole song from the top;
 // when you click a section we play that same code shifted with .early(n) so it starts there.
 let playOffset=0,jumpTo=null;
-// count-in: one full bar of silence before a new song / groove starts. leadShift is the scheduler cycle where the music begins.
-let leadShift=0,pendingLead=false;
+// The playback gate and visible count are separate. With Precount off, only the scheduler lead remains.
+let leadShift=0,pendingLead=false,precountFrom=null;
 const schedNow=()=>{try{const n=replRef?.scheduler?.now?.();return isFinite(n)?n:0;}catch(e){return 0;}};
-const counting=()=>playing&&leadShift>0&&schedNow()<leadShift-0.001;
+const precountEnabled=()=>prefs.precount!==false;
+const counting=(cycle=schedNow())=>playing&&precountFrom!=null&&cycle>=precountFrom&&cycle<leadShift-0.001;
+function nextPlaybackStart(replacing=false){
+  const now=schedNow();
+  if(!precountEnabled()){
+    precountFrom=null;
+    return Math.max(0,now)+.10;
+  }
+  const end=Math.floor(now+.10)+(replacing?2:1);
+  precountFrom=end-1;
+  return end;
+}
 const songMode=()=>!customCode&&state.sections&&playOrder().length>1&&!state.loopSection;
 // jumpTo is a position in playOrder()
 function sectionStart(k){return playOrder().slice(0,k).reduce((a,o)=>a+state.sections[o.i].repeat,0);}
 function playCode(S){
   // S: the cycle where a count-in ends (set when starting, or when a new song replaces the one playing)
-  if(S==null&&pendingLead&&playing){S=Math.floor(schedNow())+2;if(songMode())jumpTo=0;} // the rest of this bar + one full bar of silence
+  if(S==null&&pendingLead&&playing){S=nextPlaybackStart(true);if(songMode())jumpTo=0;}
   pendingLead=false;if(S!=null)leadShift=S;
   const gate=leadShift?`.filterWhen(t=>t>=${leadShift})`:''; // nothing sounds before the count-in ends
   if(!songMode()){playOffset=0;jumpTo=null;let b=0;if(pausedAt&&!customCode)b=pausedAt.bar;pausedAt=null;const sh=leadShift-b;return quieter(codeEl.value+(sh?`.late(${sh})`:'')+gate);}
@@ -2511,11 +2546,42 @@ function stencilText(n){
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')stencilize(m.target);else m.addedNodes.forEach(stencilize);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 stencilize(document.body);
 document.title=document.title.replace(STENCIL_RE,'');
-let wasCounting=false;
+const precountToggle=document.getElementById('precountToggle');
+const precountGuide=document.getElementById('precountGuide');
+const precountStatus=document.getElementById('precountStatus');
+const precountBeats=[...precountGuide.querySelectorAll('.precount-beats span')];
+const nowPlayingPanel=document.getElementById('nowPlaying');
+let lastPrecountBeat=-2;
+function paintPrecountToggle(){
+  const enabled=precountEnabled();
+  precountToggle.setAttribute('aria-pressed',enabled);
+  precountToggle.querySelector('.precount-value').textContent=enabled?'On':'Off';
+  if(!counting())precountStatus.textContent=enabled?'Precount on':'Precount off';
+}
+precountToggle.onclick=()=>{
+  prefs.precount=!precountEnabled();
+  savePrefs();
+  paintPrecountToggle();
+};
+paintPrecountToggle();
+
 function countInShow(on,c){
-  const st=document.querySelector('#nowPlaying .np-state'),bar=document.querySelector('#nowPlaying .np-bar');
-  if(on){wasCounting=true;document.getElementById('nowPlaying').classList.add('on','counting');const beat=Math.floor(((c%1)+1)%1*4)+1;if(st)st.textContent='… GET READY';if(bar)bar.textContent=`count-in ${beat}/4`;}
-  else if(wasCounting){wasCounting=false;document.getElementById('nowPlaying').classList.remove('counting');}
+  const beat=on?Math.floor(((c%1)+1)%1*4):-1;
+  if(beat===lastPrecountBeat)return;
+  const ended=lastPrecountBeat>=0&&beat<0;
+  lastPrecountBeat=beat;
+  precountGuide.dataset.active=on;
+  precountStatus.textContent=on?`Precount · ${beat+1} of 4`:precountEnabled()?'Precount on':'Precount off';
+  precountBeats.forEach((cell,index)=>cell.classList.toggle('on',index===beat));
+  nowPlayingPanel.classList.toggle('counting',on);
+  if(on){
+    nowPlayingPanel.classList.add('on');
+    nowPlayingPanel.querySelector('.np-state').textContent='… GET READY';
+    nowPlayingPanel.querySelector('.np-bar').textContent=`count-in ${beat+1}/4`;
+  }else if(ended){
+    const now=currentCycle();
+    updateNowPlaying(now==null?null:now+(songMode()?playOffset:-leadShift));
+  }
 }
 function updateNowPlaying(c){
   const el=document.getElementById('nowPlaying');if(!el)return;
@@ -2662,7 +2728,7 @@ function selectVibeView(view){
 }
 function openVibe(){
   vibeNeedsDraw=true;
-  vibeIntensity.value=state.vibeBrightness??100;
+  paintVibeBrightness(state.vibeBrightness??100);
   vibeDialog.showModal();
   updateVibe(null,null);
 }
@@ -2670,15 +2736,22 @@ document.getElementById('vibeOpen').onclick=()=>{
   selectVibeView('rings');
   openVibe();
 };
+function paintVibeBrightness(value){
+  vibeIntensity.textContent=value+'%';
+  document.getElementById('vibeDown').disabled=value<=0;
+  document.getElementById('vibeUp').disabled=value>=100;
+}
 function setVibeBrightness(value){
   const brightness=Math.max(0,Math.min(100,Math.round(value)));
-  vibeIntensity.value=brightness;
+  paintVibeBrightness(brightness);
   state.vibeBrightness=brightness;
   prefs.vibeBrightness=brightness;
   save();savePrefs();
   if(playing){clearTimeout(evalTimer);evalTimer=setTimeout(()=>runCode(false),80);}
 }
-vibeIntensity.onchange=()=>setVibeBrightness(+vibeIntensity.value);
+document.getElementById('vibeDown').onclick=()=>setVibeBrightness((state.vibeBrightness??100)-10);
+document.getElementById('vibeUp').onclick=()=>setVibeBrightness((state.vibeBrightness??100)+10);
+document.getElementById('vibeRewind').onclick=()=>document.getElementById('playStart').click();
 vibeStage.onclick=event=>{
   const rect=vibeStage.getBoundingClientRect();
   setVibeBrightness(100*(1-(event.clientY-rect.top)/rect.height));
@@ -2708,11 +2781,12 @@ document.getElementById('vibeRandom').onclick=()=>{
 vibeBankButton.onclick=()=>{vibeBank++;vibeNeedsDraw=true;};
 function metroTick(c){
   const beat=c==null?-1:Math.floor(((c%1)+1)%1*4);
+  const inPrecount=counting();
   if(beat===metroBeat)return;metroBeat=beat;
   // the small metronomes in the song section
   document.querySelectorAll('.sec-metro i.on').forEach(x=>x.classList.remove('on'));
   document.querySelectorAll('.arr-chip .aprog').forEach(x=>x.style.width='0');
-  if(c!=null&&!customCode&&state.sections){
+  if(c!=null&&!inPrecount&&!customCode&&state.sections){
     const ps=playingSection(c);const box=document.querySelector(`.sec[data-i="${ps.i}"] .sec-metro`);
     if(box){box.querySelectorAll('.mb i')[beat]?.classList.add('on');const pips=box.querySelectorAll('.mp i');const n=pips.length;const k=n<ps.of?Math.floor(ps.bar*n/ps.of):ps.bar;for(let j=0;j<=k&&j<n;j++)pips[j].classList.add('on');}
     if(ps.occ>=0){const order=playOrder();let done=0,tot=0;order.forEach((o,k)=>{if(o.occ!==ps.occ)return;const r=state.sections[o.i].repeat;tot+=r;if(k<ps.k)done+=r;});
@@ -2724,13 +2798,14 @@ function metroTick(c){
   try{if(!counting())updateNowPlaying(c);chordTick(c);}catch(e){}
   if(pos){let bar=Math.floor(c??0);try{if(!customCode&&state.sections){const tot=songMode()?playOrder().reduce((a,o)=>a+state.sections[o.i].repeat,0):(state.sections[state.cur].repeat||1);bar=((bar%tot)+tot)%tot;}}catch(e){}
     pos.textContent=c==null?'–':`bar ${bar+1} · ${beat+1}`;}
-  if(beat>=0&&metroClick)try{const ac=window.getAudioContext?.();if(ac){const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),hp=ac.createBiquadFilter();
+  if(beat>=0&&(metroClick||inPrecount))try{const ac=window.getAudioContext?.();if(ac){const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),hp=ac.createBiquadFilter();
     o.type='square';o.frequency.value=beat===0?2000:1400;const lv=Math.max(.01,(prefs.metroVol||25)/100*2.8);hp.type='highpass';hp.frequency.value=600; // bright, cuts through the mix
     g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(beat===0?lv*1.3:lv,t0+.002);g.gain.exponentialRampToValueAtTime(.0001,t0+.07);
     o.connect(hp).connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.08);}}catch(e){}
 }
 function frame(){
-  const cRaw=currentCycle();const cnt=cRaw!=null&&leadShift>0&&cRaw<leadShift-0.001;const c0=cnt?null:cRaw;
+  const cRaw=currentCycle();const cnt=cRaw!=null&&counting(cRaw);
+  const waiting=cRaw!=null&&cRaw<leadShift-0.001;const c0=waiting?null:cRaw;
   const c=c0==null?null:c0+(songMode()?playOffset:-leadShift);
   metroTick(cnt?cRaw:c);tempoTick(cnt?cRaw:c);updatePadGuide(c,cnt?cRaw:c);updateVibe(c,cnt?cRaw:c);checkSongEnd(c);countInShow(cnt,cRaw);
   const mark=c==null||customCode?'':JSON.stringify(playingSection(c));
@@ -3135,7 +3210,7 @@ async function playPad(pad){
 function recordHit(pad){
   if(!recording||!playing||customCode||counting())return false;
   let c;try{c=replRef.scheduler.now();}catch(e){return false;}
-  if(!isFinite(c))return false;
+  if(!isFinite(c)||c<leadShift)return false;
   const cps=state.bpm/240;c-=0.1*cps;                          // what you hear is ~0.1s behind the scheduler
   const cs=Math.max(0,c+(songMode()?playOffset:-leadShift));
   const si=playingSection(cs).i;const sec=state.sections[si];
@@ -3440,12 +3515,6 @@ function euclid(k,n,rot){k=Math.max(0,Math.min(k,n));const out=[];for(let i=0;i<
 const bpmEl=document.getElementById('bpm');
 function setBpm(v){reanchor();state.bpm=Math.max(30,Math.min(300,Math.round(v)||120));bpmEl.value=state.bpm;changed();}
 bpmEl.onchange=()=>setBpm(+bpmEl.value);
-{const dial=document.getElementById('tempoDial');let y0=null,b0=0,moved=false;
- dial.addEventListener('pointerdown',e=>{if(e.target===bpmEl)return;y0=e.clientY;b0=state.bpm;moved=false;dial.setPointerCapture(e.pointerId);dial.classList.add('drag');});
- dial.addEventListener('pointermove',e=>{if(y0==null)return;const d=Math.round((y0-e.clientY)/3);if(d){moved=true;}bpmEl.value=Math.max(30,Math.min(300,b0+d));});
- const end=()=>{if(y0==null)return;y0=null;dial.classList.remove('drag');if(moved&&+bpmEl.value!==state.bpm)setBpm(+bpmEl.value);};
- dial.addEventListener('pointerup',end);dial.addEventListener('pointercancel',end);
- dial.addEventListener('wheel',e=>{e.preventDefault();setBpm(state.bpm+(e.deltaY<0?1:-1));},{passive:false});}
 document.querySelectorAll('[data-bpm]').forEach(b=>b.onclick=()=>setBpm(state.bpm+ +b.dataset.bpm));
 let taps=[];document.getElementById('tap').onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>=3){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/d);}};
 const swingEl=document.getElementById('swing');
