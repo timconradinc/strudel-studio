@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Struedel Sequencer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-10">
+<link id="tabIcon" rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -33,7 +33,7 @@
 <script>
 (() => {
   const root=document.documentElement;
-  const palettes=['miami','arcade','violet','cobalt'];
+  const palettes=['miami','nyc','los-angeles','tokyo','chicago'];
   const frames=[['〚','〛'],['⟦','⟧'],['【','】'],['⟪','⟫'],['〔','〕'],['⌜','⌟']];
   function draw(key,choices){
     let previous=-1;
@@ -65,17 +65,21 @@
   --bg:#130f21;--panel:#201631;--panel2:#2b1f40;--line:#3a2b53;--line2:#594476;
   --accent:#ff69af;--secondary:#53f5dc;--hero:#abfff1;
 }
-:root[data-palette=arcade]{
+:root[data-palette=chicago]{
   --bg:#111810;--panel:#1c251a;--panel2:#263324;--line:#3c4e31;--line2:#526844;
   --accent:#b2ee56;--secondary:#ff865e;--hero:#e2ffa6;
 }
-:root[data-palette=violet]{
+:root[data-palette=los-angeles]{
   --bg:#150e22;--panel:#211631;--panel2:#302045;--line:#3f2d58;--line2:#654882;
   --accent:#bd8cff;--secondary:#ff86cd;--hero:#f3bdff;
 }
-:root[data-palette=cobalt]{
+:root[data-palette=nyc]{
   --bg:#0b1325;--panel:#14213a;--panel2:#1e2c49;--line:#2c3e5e;--line2:#435a78;
   --accent:#63baff;--secondary:#ffab5e;--hero:#c5e7ff;
+}
+:root[data-palette=tokyo]{
+  --bg:#100d20;--panel:#1c1834;--panel2:#2a2447;--line:#3b3357;--line2:#54496f;
+  --accent:#ff829e;--secondary:#8cadff;--hero:#ffe3a2;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px}
@@ -85,7 +89,16 @@ button{cursor:pointer}
 
 /* ---------- top bar ---------- */
 header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;
-  padding:12px 18px;background:linear-gradient(var(--surface-deep),var(--bg));border-bottom:1px solid var(--line)}
+  padding:12px 18px;background:linear-gradient(110deg,var(--surface-deep),color-mix(in srgb,var(--secondary) 13%,var(--bg)),var(--surface-lit),var(--bg));background-size:190% 100%;border-bottom:1px solid var(--line)}
+header.music-playing{animation:city-light var(--light-period,4s) ease-in-out infinite alternate}
+@keyframes city-light{to{background-position:95% 0}}
+header .hdr-row2 .groove-visual{flex:1 1 360px;min-width:0;align-self:stretch;position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:9px;background:var(--bg)}
+.groove-visual canvas{display:block;width:100%;height:clamp(104px,13vw,160px)}
+.groove-visual button{position:absolute;top:7px;right:7px;background:var(--panel);font-size:11px}
+.groove-visual figcaption{position:absolute;left:9px;bottom:7px;color:var(--text);background:var(--bg);border-radius:4px;padding:3px 6px;font:10px var(--mono);pointer-events:none}
+.groove-visual{margin:0}
+@media(max-width:700px){header .hdr-row2 .groove-visual{flex-basis:100%}.groove-visual canvas{height:104px}}
+@media(prefers-reduced-motion:reduce){header.music-playing{animation:none}}
 .logo{display:flex;flex-direction:column;gap:1px;font-weight:800;letter-spacing:-.02em;font-size:18px;margin-right:6px;line-height:1.1}
 .logo-name{font-family:var(--mono);line-height:1.2}
 .logo-edge{color:var(--accent)}
@@ -373,7 +386,7 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 .sec .rel.edited{color:var(--dim)}
 .sec.playing::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:10px 10px 0 0;background:var(--ok)}
 .sec .top{display:flex;align-items:center;gap:6px}
-.sec .nm{font-weight:700;font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.sec .nm{font-weight:700;font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .sec .bar{font-family:var(--mono);font-size:10px;color:var(--ok)}
 .sec .rep{display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:12px}
 .sec .rep b{min-width:34px;text-align:center}
@@ -693,7 +706,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-10</span></span></div>
+  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-11</span></span></div>
   <div class="now-playing-group">
     <details class="studio-settings">
       <summary class="btn" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
@@ -744,6 +757,7 @@ body{padding-top:5px}
   </div>
   <div id="presetHolder" hidden><select id="preset" class="ui" aria-label="Load section preset"></select></div>
   <div class="hdr-row2">
+  <figure class="groove-visual"><canvas id="grooveCanvas" aria-hidden="true"></canvas><figcaption id="grooveVisualLabel"></figcaption><button id="shuffleVisual" class="btn" type="button">Shuffle visual</button></figure>
   <div class="field grooves-field" style="position:relative"><label>My Grooves <span id="savesCount" class="hint"></span></label>
     <div style="display:flex;gap:6px">
       <button id="savesBtn" class="btn menu-btn" aria-haspopup="true" aria-expanded="false" title="My Grooves: open a saved groove or an example"><span id="songName" class="song-name"></span><span class="caret">▾</span></button>
@@ -1007,7 +1021,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-10'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-11'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -1896,8 +1910,9 @@ let state;
 // A song is a list of sections; state.tracks always points at the selected section's tracks.
 // sections are numbered 1, 2, 3… (letters read like chord names in music)
 // sections are named with friendly single words (Comet, Maple…); versions add m, m1… (Comet m1)
+const SECTION_NAMES=['Robert','Alex','Casey','Charlie','Dana','Drew','Emery','Frankie','Jamie','Jesse','Jordan','Jules','Lee','Morgan','Quinn','Robin','Rowan','Sam','Sidney','Taylor','Val','Riley','Max','Nina','Maya','Tess','Elliot','Hugo','Inez','Rosa','Ivy','Leo','Sasha','Noel','Ari','Marcel','Zora','Theo','Cleo','Billie'];
 const SECTION_WORDS=['Amber','Aspen','Aurora','Bamboo','Beacon','Birch','Bloom','Breeze','Brook','Canyon','Cedar','Cinder','Citrus','Clover','Cobalt','Comet','Coral','Cosmo','Crystal','Dawn','Delta','Drift','Dune','Echo','Ember','Fern','Fjord','Flare','Flint','Frost','Galaxy','Garnet','Glacier','Glow','Harbor','Hazel','Horizon','Indigo','Iris','Ivory','Jade','Jasmine','Juniper','Lagoon','Lantern','Lark','Lilac','Lotus','Lumen','Maple','Marble','Meadow','Mesa','Mint','Mist','Nectar','Nimbus','Nova','Oasis','Ocean','Olive','Onyx','Opal','Orbit','Orchid','Pebble','Pepper','Pine','Pixel','Plume','Prism','Quartz','Raven','Reef','Ripple','River','Saffron','Sage','Sierra','Solstice','Spark','Spruce','Summit','Sunset','Tangerine','Thistle','Thunder','Tide','Topaz','Tulip','Velvet','Violet','Willow','Zephyr'];
-const nextSectionNumber=secs=>{const used=new Set(secs.flatMap(x=>[String(x.fam),String(x.name)]));const free=SECTION_WORDS.filter(w=>!used.has(w));if(free.length)return free[Math.floor(Math.random()*free.length)];let n=2;while(used.has('Section '+n))n++;return 'Section '+n;};
+const nextSectionNumber=secs=>{const used=new Set(secs.flatMap(x=>[String(x.fam),String(x.name)]));const names=SECTION_NAMES.filter(w=>!used.has(w));const free=names.length?names:SECTION_WORDS.filter(w=>!used.has(w));if(free.length)return free[Math.floor(Math.random()*free.length)];let n=2;while(used.has('Section '+n))n++;return 'Section '+n;};
 // older songs used numbers: give each number a word (same number → same word)
 function wordifySections(st){
   const map={};
@@ -1912,7 +1927,9 @@ const secSig=sec=>JSON.stringify(sec.tracks.map(({id,fxOpen,_bad,color,...t})=>t
 // Section names show lineage: copies share a name (B-B-B); when one is edited it becomes Bm,
 // a copy edited differently Bm1, Bm2... A section keeps its version name while you keep editing it,
 // goes back to B if it matches the original again. Names typed by the user are kept.
-function secLabels(secs){return secs.map(sec=>sec.renamed?sec.name:(sec.fam||sec.name||'?')+(sec.ver?'-'+sec.ver:''));}
+const sectionNickname=sec=>sec.renamed?sec.name:(sec.fam||sec.name||'?')+(sec.ver?'-'+sec.ver:'');
+function sectionLabel(sec){return (partOf(sec)?.name||'Section')+' - '+sectionNickname(linkedSource(sec)||sec);}
+function secLabels(secs){return secs.map(sectionLabel);}
 const parentLabel=sec=>sec.fam+(sec.ver&&sec.ver.includes('-')?'-'+sec.ver.slice(0,sec.ver.lastIndexOf('-')):'');
 function updateVersion(sec){
   if(!sec||!sec.fam)return;
@@ -2115,22 +2132,26 @@ function songSummary(){
   const labels=secLabels(state.sections);
   return state.arrangement.map(pid=>{const pt=state.parts.find(p=>p.id===pid);const ls=state.sections.map((x,i)=>x.part===pid?labels[i]:null).filter(Boolean);return `${pt?.name||'?'} (${ls.join(' ')})`;}).join(' → ');
 }
-function sectionStack(tracks,transition){
+function sectionStack(tracks,transition,highlight=false){
   const parts=[];
-  for(const t of activeTracks(tracks)){const e=trackExpr(t);if(e)parts.push(`  // ${t.name.replace(/\n/g,' ')}\n  ${e}`);}
+  for(const t of activeTracks(tracks)){
+    const e=trackExpr(t);
+    const color=highlight&&/^#[0-9a-f]{6}$/i.test(t.color)?`.color('${t.color}')`:'';
+    if(e)parts.push(`  // ${t.name.replace(/\n/g,' ')}\n  ${e}${color}`);
+  }
   if(!parts.length)return 'silence';
   const gap=transition==='drop-gap'?'.filterWhen(t=>((t%1)+1)%1<.75)':'';
   return `stack(\n${parts.join(',\n\n')}\n)`+gap;
 }
 const secVar=(sec,i)=>'s'+(i+1)+'_'+(String(sec.name).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'part');
-function genCode(transform=body=>body){
+function genCode(transform=body=>body,highlight=false){
   syncSection();
   const lines=[`// made with strudel/studio v${APP_VERSION} · https://timconradinc.github.io/strudel-studio/ · built with ${SETTINGS.attribution||'Claude Opus 5.5'} · updated with OpenAI Codex`,`// vibe-coded app; the music follows loose genre ideas and is largely random`,`setcpm(${state.bpm}/4)`,''];
   const swing=state.swing>0?`.swingBy(${f2(state.swing)}, 8)`:'';
   const secs=state.sections||[{name:'1',repeat:1,tracks:state.tracks}];
   const order=state.parts?playOrder():secs.map((x,i)=>({i,occ:0}));
   if(order.length===1||state.loopSection){
-    const body=sectionStack(state.tracks,secs[state.cur]?.transition);
+    const body=sectionStack(state.tracks,secs[state.cur]?.transition,highlight);
     if(order.length>1)lines.push(`// looping section ${secLabels(secs)[state.cur]} only`);
     lines.push(transform(body==='silence'?'silence':body+swing));
     return lines.join('\n');
@@ -2141,7 +2162,7 @@ function genCode(transform=body=>body){
     const sec=secs[i];const sig=secSig(sec)+String(sec.transition||'');if(bySig.has(sig)){vars[i]=bySig.get(sig);return;} // identical sections share one block
     let v='s_'+(labels[i].toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'part');while([...bySig.values()].includes(v))v+='_';
     bySig.set(sig,v);vars[i]=v;
-    lines.push(`// ${labels[i]}${partOf(sec)?` (${partOf(sec).name})`:''}${isModified(sec)?` — modified from ${sec.fam}`:''}`,`const ${v} = ${sectionStack(sec.tracks,sec.transition)}`,'');
+    lines.push(`// ${labels[i]}${partOf(sec)?` (${partOf(sec).name})`:''}${isModified(sec)?` — modified from ${sec.fam}`:''}`,`const ${v} = ${sectionStack(sec.tracks,sec.transition,highlight)}`,'');
   });
   lines.push(`// song: ${songSummary()}`);
   lines.push(transform(`arrange(\n${order.map((o,k)=>`  [${secs[o.i].repeat}, ${vars[o.i]}]${k<order.length-1?',':' '}  // ${partOf(secs[o.i])?.name||''} ${labels[o.i]}`).join('\n')}\n)${swing}`));
@@ -2201,12 +2222,12 @@ document.getElementById('copy').onclick=async()=>{
   catch(e){codeEl.focus();codeEl.select();toast('Press Ctrl/⌘+C to copy');}
 };
 function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
-function updateShareLink(code){document.getElementById('openStrudel').href='https://strudel.cc/#'+encodeURIComponent(b64(code));}
+function updateShareLink(code){document.getElementById('openStrudel').href='https://strudel.cc/#'+encodeURIComponent(b64(customCode?code:genCode(undefined,true)));}
 
 /* =========================================================
    Engine
    ========================================================= */
-let engineReady=false,audioInited=false,playing=false,replRef=null,clockAnchor=null,engineHush=null;
+let engineReady=false,audioInit=null,playing=false,replRef=null,clockAnchor=null,engineHush=null;
 const statusEl=document.getElementById('status');
 function setStatus(kind,text){statusEl.className='status '+kind;statusEl.querySelector('span').textContent=text;}
 function showErr(msg){const b=document.getElementById('errbox');if(!msg){b.classList.remove('show');b.textContent='';return;}b.textContent=String(msg);b.classList.add('show');}
@@ -2381,11 +2402,11 @@ function buildLibrary(){
   }
 }
 async function previewSound(name,pitched,isBank){
-  try{await navigator.clipboard.writeText(isBank?`.bank("${name}")`:name);}catch(e){}
   if(!engineReady){toast('Engine still loading…');return;}
   try{
-    await getAudioContext().resume();
-    if(!audioInited){audioInited=true;try{await initAudio();}catch(e){}}
+    const audio=unlockAudio();
+    const copied=navigator.clipboard?.writeText(isBank?`.bank("${name}")`:name).then(()=>true,()=>false);
+    await audio;
     const s=isBank?name+'_bd':name;
     await ensureSounds(s);syncPlayBtn();
     const v={s,gain:.8,duration:pitched?.6:.5};if(pitched)v.note=SYNTHS.includes(name)?57:60;
@@ -2393,7 +2414,7 @@ async function previewSound(name,pitched,isBank){
     if(!INSTR[s]&&!SYNTHS.includes(s))await superdough({...v,gain:0},ac.currentTime+.01,.05); // fetch the sample first
     if(isBank){for(const[i,d]of['bd','hh','sd','hh'].entries())superdough({...v,s:name+'_'+d},ac.currentTime+.05+i*.18,.18);}
     else await superdough(v,ac.currentTime+.05,v.duration);
-    toast(`♪ ${name}`+(navigator.clipboard?' — name copied':''));
+    toast(`♪ ${name}`+((await copied)?' — name copied':''));
   }catch(e){toast('Could not play '+name+': '+(e.message||e));}
 }
 let machinesLoaded=null;
@@ -2434,12 +2455,25 @@ async function boot(){
   }catch(e){setStatus('error','engine error');showErr(e?.message||e);}
 }
 
+async function unlockAudio(){
+  const ac=getAudioContext();
+  // Start the resume and initialization during the tap, before sound downloads.
+  const resume=ac.state==='running'?Promise.resolve():ac.resume();
+  audioInit??=Promise.resolve(initAudio()).catch(error=>{audioInit=null;throw error;});
+  let timer;
+  try{
+    await Promise.race([Promise.all([resume,audioInit]),new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(new Error('Audio did not start. Tap Play again to enable sound.')),4000);
+    })]);
+    if(ac.state!=='running')throw new Error('Tap Play again to enable sound.');
+    return ac;
+  }finally{clearTimeout(timer);}
+}
 async function runCode(forcePlay){
   if(!engineReady){toast('Engine still loading…');return;}
-  try{await getAudioContext().resume();}catch(e){}
-  if(!audioInited){audioInited=true;try{if(typeof initAudio==='function')await initAudio();}catch(e){console.warn(e);}}
   if(!playing&&!forcePlay)return;
   try{
+    await unlockAudio();
     showErr(null);
     await ensureSounds(codeEl.value);
     syncPlayBtn();
@@ -2451,7 +2485,7 @@ async function runCode(forcePlay){
       if(!customCode){const any=state.sections.some(sec=>sec.tracks.some(t=>!t.muted&&(t.type==='drum'?t.hits.some(Boolean):t.type==='synth'?t.notes.some(n=>n.length):t.type==='pattern'?String(t.mini||'').replace(/[~\s\[\]<>]/g,'').length>0:false)));
         if(!any)setTimeout(()=>toast('🔈 This song has no notes yet — tap in steps/notes, or 🎲 Randomize section to fill one'),300);
         else if(metroClick&&prefs.metroSolo)setTimeout(()=>toast('🔇 Click only is on — the instruments are muted (Click track menu)'),300);}}
-  }catch(e){showErr(e?.message||e);}
+  }catch(e){showErr(e?.message||e);toast(e?.message||String(e));}
 }
 // Don't rely on the global hush(): after the first evaluate(), Strudel's REPL
 // replaces it with a version that only clears named patterns and never stops
@@ -2479,6 +2513,9 @@ function syncPlayBtn(){
   for(const id of[]){const b=document.getElementById(id);if(b){b.disabled=!playing;b.classList.toggle('paused',!!pausedAt&&!playing);}}
   const fab=document.getElementById('fab');if(fab){fab.classList.toggle('on',playing);fab.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';}
   const run=document.getElementById('run');if(run){run.textContent='▶ Run code';run.title=playing?'Run the code below now — your edits play right away (Ctrl/⌘+Enter). Stop is the ■ button on the player.':'Run the code below (Ctrl/⌘+Enter)';}
+  const header=document.querySelector('header');
+  header.classList.toggle('music-playing',playing);
+  header.style.setProperty('--light-period',240/state.bpm+'s');
   const b=document.getElementById('play');b.classList.toggle('on',playing);
   b.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
   setStatus(engineReady?'ready':'loading',playing?(customCode?'▶ playing your code':'▶ playing the sequencer'):engineReady?'engine ready':'loading engine…');
@@ -2660,8 +2697,7 @@ function renderChords(){
   const instr=document.getElementById('chordInstr').value;
   const sec=state.sections?.[state.cur];const key=state.key||{root:'C',scale:'major'};const iv=SCALES[key.scale]||SCALES.major;
   const prog=sec?.prog||state.prog||[0];const rootPc=NOTE_NAMES.indexOf(key.root);
-  const pt=sec?partOf(sec):null;
-  info.textContent=`${pt?pt.name+' · ':''}${secLabels(state.sections)[state.cur]} · key ${key.root} ${key.scale.replace(':',' ')} · ${TUNING_NAMES[instr]}`;
+  info.textContent=`${sectionLabel(sec)} · key ${key.root} ${key.scale.replace(':',' ')} · ${TUNING_NAMES[instr]}`;
   list.innerHTML='';list.style.setProperty('--pc',pt?.color||'var(--ok)');
   if(sec&&secStyle(sec)==null&&prog.every(d=>d===prog[0])){ // classical examples are written note by note, without a chord progression
     const ch=chordOf(rootPc,iv,prog[0]);
@@ -2783,10 +2819,10 @@ function updateNowPlaying(c){
   if(on&&customCode){set(n.st,'▶ PLAYING');set(n.bar,'');setL2('your code','');set(n.l3,'hand-edited code');return;}
   let i=state.cur,bar=null,of=null;
   if(on){const ps=playingSection(c);i=ps.i;bar=ps.bar;of=ps.of;}
-  const sec=state.sections?.[i];const pt=sec?partOf(sec):null;const lab=sec?secLabels(state.sections)[i]:'';
+  const sec=state.sections?.[i];const pt=sec?partOf(sec):null;
   const g=secStyle(sec)||(state.source?.kind==='example'?'Classical':'');
   set(n.st,on?'▶ PLAYING':'PAUSED');set(n.bar,on?`bar ${bar+1}/${of}`:'');
-  setL2(pt?pt.name:'Section',lab);set(n.l3,g?'♪ '+g:'');
+  setL2(pt?pt.name:'Section',sec?sectionNickname(linkedSource(sec)||sec):'');set(n.l3,g?'♪ '+g:'');
   function setL2(a,b){const key=a+'|'+b;if(n.l2.dataset.k===key)return;n.l2.dataset.k=key;n.l2.textContent='';n.l2.append(h('b',{},a),b?' · '+b:'');}
 }
 // stop at the end of the song unless “repeat song” is ticked (single beats and “loop this section” keep looping)
@@ -2995,6 +3031,102 @@ function metroTick(c){
     g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(beat===0?lv*1.3:lv,t0+.002);g.gain.exponentialRampToValueAtTime(.0001,t0+.07);
     o.connect(hp).connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.08);}}catch(e){}
 }
+const grooveCanvas=document.getElementById('grooveCanvas');
+const grooveCtx=grooveCanvas.getContext('2d');
+const visualLabel=document.getElementById('grooveVisualLabel');
+const tabIcon=document.getElementById('tabIcon');
+const idleIcon=tabIcon.href;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const cityLooks={
+  miami:['Miami',[.25,.18,.36,.23,.32,.16,.25,.19,.29,.21]],
+  nyc:['New York',[.26,.39,.31,.56,.44,.69,.43,.51,.28,.36]],
+  'los-angeles':['Los Angeles',[.14,.21,.22,.17,.31,.42,.29,.19,.15,.21]],
+  tokyo:['Tokyo',[.25,.37,.29,.45,.57,.35,.52,.31,.29,.4]],
+  chicago:['Chicago',[.22,.32,.38,.59,.42,.34,.66,.4,.31,.33]]
+};
+const [visualCity,skyline]=cityLooks[document.documentElement.dataset.palette];
+const visualModes=['Spectrum','Waveform','Pulse rings'];
+let visualMode=pick(visualModes),visualTime=-Infinity,visualActive=false,visualBeat=-1;
+let visualAnalyser,visualOutput;
+const spectrum=new Uint8Array(256),waveform=new Uint8Array(512);
+const colors=getComputedStyle(document.documentElement);
+const visualAccent=colors.getPropertyValue('--accent').trim();
+const visualSecondary=colors.getPropertyValue('--secondary').trim();
+const visualBg=colors.getPropertyValue('--bg').trim();
+function chooseVisual(){
+  visualMode=pick(visualModes.filter(mode=>mode!==visualMode));
+  visualTime=-Infinity;
+}
+document.getElementById('shuffleVisual').onclick=chooseVisual;
+function updateTabIcon(c){
+  const beat=c==null||reduceMotion.matches?-1:Math.floor(c*4)%4;
+  if(beat===visualBeat)return;
+  visualBeat=beat;
+  tabIcon.href=beat<0?idleIcon:'data:image/svg+xml,'+encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f0e4cf"/><path transform="rotate(${beat*90} 32 32)" d="M45 17C30 7 14 15 15 25c1 8 13 9 23 13 6 3 4 9-2 12-6 2-14 0-18-4" fill="none" stroke="#bc7735" stroke-width="14" stroke-linecap="round"/></svg>`
+  );
+}
+function paintGrooveVisual(c){
+  updateTabIcon(c);
+  if(!grooveCtx)return;
+  const active=c!=null&&!reduceMotion.matches;
+  const now=performance.now();
+  const {clientWidth,clientHeight}=grooveCanvas;
+  const ratio=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(clientWidth*ratio),height=Math.round(clientHeight*ratio);
+  if(!w||!height)return;
+  const resized=w!==grooveCanvas.width||height!==grooveCanvas.height;
+  if(!resized&&active===visualActive&&now-visualTime<(active?33:Infinity)&&visualTime!==-Infinity)return;
+  visualTime=now;visualActive=active;
+  if(resized){grooveCanvas.width=w;grooveCanvas.height=height;}
+  const label=visualCity+' · '+visualMode;
+  if(visualLabel.textContent!==label)visualLabel.textContent=label;
+  const g=grooveCtx;
+  const air=g.createLinearGradient(0,0,0,height);
+  air.addColorStop(0,visualBg);air.addColorStop(.65,visualAccent+'55');air.addColorStop(1,visualBg);
+  g.globalAlpha=1;g.fillStyle=visualBg;g.fillRect(0,0,w,height);g.fillStyle=air;g.fillRect(0,0,w,height);
+  g.fillStyle=visualSecondary;g.globalAlpha=.24;
+  g.beginPath();g.arc(w*.73,height*.46,height*.3,0,Math.PI*2);g.fill();
+  const span=w/20;
+  for(let i=0;i<20;i++){
+    const roof=height*skyline[(i*7)%skyline.length]*(i%3===0?.8:1);
+    const x=i*span;
+    g.globalAlpha=.96;g.fillStyle=visualBg;g.fillRect(x,height-roof,span*.86,roof);
+    g.globalAlpha=.27;g.fillStyle=visualSecondary;
+    for(let y=height-roof+7*ratio;y<height-6*ratio;y+=8*ratio)g.fillRect(x+span*.2,y,span*.38,ratio);
+  }
+  g.globalAlpha=1;
+  if(!active)return;
+  const mix=window.getSuperdoughAudioController?.().output?.destinationGain;
+  if(!mix)return;
+  if(mix!==visualOutput){
+    visualAnalyser=mix.context.createAnalyser();
+    visualAnalyser.fftSize=512;mix.connect(visualAnalyser);
+    visualOutput=mix;
+  }
+  g.lineWidth=2*ratio;
+  if(visualMode==='Waveform'){
+    visualAnalyser.getByteTimeDomainData(waveform);
+    g.strokeStyle=visualSecondary;g.beginPath();
+    waveform.forEach((value,i)=>g.lineTo(i*w/(waveform.length-1),height*(.52+(value-128)/190)));g.stroke();
+    return;
+  }
+  visualAnalyser.getByteFrequencyData(spectrum);
+  if(visualMode==='Spectrum'){
+    for(let i=0;i<38;i++){
+      const value=spectrum[Math.floor(100*(i/38)**1.7)]/255;
+      g.fillStyle=i%2?visualAccent:visualSecondary;
+      g.fillRect(i*w/38,height*(.86-.63*value),w/48,height*.63*value);
+    }
+    return;
+  }
+  for(let i=0;i<6;i++){
+    const value=spectrum[3+i*6]/255;
+    g.strokeStyle=i%2?visualAccent:visualSecondary;g.globalAlpha=value;
+    g.beginPath();g.ellipse(w*.5,height*.5,height*(.1+i*.055+value*.09)*1.7,height*(.1+i*.055+value*.09),0,0,Math.PI*2);g.stroke();
+  }
+  g.globalAlpha=1;
+}
 function frame(){
   const cRaw=currentCycle();
   if(queuedPart?.offset!=null&&cRaw!=null&&cRaw>=queuedPart.at){
@@ -3005,6 +3137,7 @@ function frame(){
   const cnt=cRaw!=null&&counting(cRaw);
   const waiting=cRaw!=null&&cRaw<leadShift-0.001;const c0=waiting?null:cRaw;
   const c=c0==null?null:c0+(songMode()?playOffset:-leadShift);
+  try{paintGrooveVisual(c);}catch(e){}
   updatePerformance(c);
   metroTick(cnt?cRaw:c);tempoTick(cnt?cRaw:c);updatePadGuide(c,cnt?cRaw:c);updateVibe(c,cnt?cRaw:c);checkSongEnd(c);countInShow(cnt,cRaw);
   const mark=c==null||customCode?'':JSON.stringify(playingSection(c));
@@ -3161,8 +3294,8 @@ function renderSections(){
   secs.forEach((sec,i)=>{
     if(sec.part!==curPart)return;
     const nm=h('span',{class:'nm',title:'Double-click to rename'},labels[i]);
-    const startRename=e=>{e?.stopPropagation();const inp=h('input',{class:'small-in',value:labels[i],maxlength:16,style:'width:90px'});
-      const done=()=>{const v=inp.value.trim();if(v&&v!==labels[i]){sec.name=v.slice(0,16);sec.renamed=true;}else if(!v)sec.renamed=false;changed(true);};
+    const startRename=e=>{e?.stopPropagation();const inp=h('input',{class:'small-in',value:sectionNickname(source||sec),maxlength:16,style:'width:90px'});
+      const done=()=>{const target=source||sec,v=inp.value.trim();if(v&&v!==sectionNickname(target)){target.name=v.slice(0,16);target.renamed=true;}else if(!v)target.renamed=false;changed(true);};
       inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')done();if(ev.key==='Escape')renderSections();};inp.onblur=done;inp.onclick=ev=>ev.stopPropagation();
       nm.replaceWith(inp);inp.focus();inp.select();};
     nm.ondblclick=startRename;
@@ -3357,8 +3490,7 @@ function openPicker(anchor,opts,value,onPick,preview){
 async function defaultPreview(name,{bank=null,note=null}={}){
   if(!engineReady){toast('Engine still loading…');return;}
   try{
-    await getAudioContext().resume();
-    if(!audioInited){audioInited=true;try{await initAudio();}catch(e){}}
+    await unlockAudio();
     const s=bank?bank+'_'+name:name;
     await ensureSounds(bank?`.bank("${bank}")`+' '+name:name);
     const pitched=SYNTHS.includes(name)||!!INSTR[name]||SAMPLED_SET.has(name);
@@ -3421,8 +3553,8 @@ async function warmPad(pad){
 }
 async function playPad(pad){
   if(!engineReady){toast('Sounds still loading — the pads work as soon as the engine is ready');return;}
-  const ac=getAudioContext();if(ac.state!=='running')try{await ac.resume();}catch(e){}
-  if(!audioInited){audioInited=true;try{await initAudio();}catch(e){}}
+  let ac;
+  try{ac=await unlockAudio();}catch(e){toast(e.message);return;}
   const ty=padType(pad.sound);
   // pads are their own instrument: full volume, own effects bus (orbit), never affected by the click or music level
   const PAD={postgain:1,orbit:9};
