@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-29-02">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-29-03">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -565,7 +565,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-29-02</span></span></div>
+  <div class="logo"><div class="logo-name">strudel<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-29-03</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
@@ -816,7 +816,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-29-02'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-29-03'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -1474,19 +1474,59 @@ function partTracks(kind,base,ctx,S){
       return{tracks,repeat:4};
     }
     case 'Pre-chorus':case 'Build':return{tracks:reduce(varySection(base,ctx,null),t=>!pulse(t)&&role(t)!=='lead'),repeat:4};
-    case 'Chorus':case 'Drop':{const pr=chance(.5)?relatedProg(ctx.prog):other();return{tracks:varySection(base,{...ctx,fresh:chance(.5)},pr),repeat:4,prog:pr};}
-    case 'Bridge':{const pr=other();return{tracks:reduce(varySection(base,ctx,pr),t=>!isDrumish(t)&&role(t)!=='bass'),repeat:4,prog:pr};}
-    case 'Break':case 'Interlude':return{tracks:reduce(varySection(base,ctx,null),t=>texture(t)||lightDrums(t)).slice(0,3),repeat:4};
+    case 'Hook':case 'Refrain':case 'Chorus':case 'Drop':{const pr=chance(.5)?relatedProg(ctx.prog):other();return{tracks:varySection(base,{...ctx,fresh:chance(.5)},pr),repeat:4,prog:pr};}
+    case 'Development':case 'Drift':case 'Bridge':{const pr=other();return{tracks:reduce(varySection(base,ctx,pr),t=>!isDrumish(t)&&role(t)!=='bass'),repeat:4,prog:pr};}
+    case 'Dub break':case 'Episode':case 'Break':case 'Interlude':return{tracks:reduce(varySection(base,ctx,null),t=>texture(t)||lightDrums(t)).slice(0,3),repeat:4};
     case 'Solo':{const ts=reduce(varySection(base,ctx,null),t=>role(t)!=='arp');if(!ts.some(t=>role(t)==='lead')){const sp=(S?.parts||[]).find(p=>p.role==='lead')||GENERIC_PARTS.lead;ts.push(genPartTrack({...sp,opt:0},ctx));}return{tracks:ts,repeat:8};}
-    case 'Ending':return{tracks:reduce(cloneTracks(base),texture).slice(0,2),repeat:4};
+    case 'Ending':{
+      const pr=ctx.prog.slice();
+      pr[pr.length-1]=pr[0];
+      const tracks=reduce(base,t=>texture(t)||role(t)==='lead').slice(0,2);
+      return{tracks:varySection(tracks,ctx,pr),repeat:4,prog:pr};
+    }
+    case 'Groove':case 'Ground':case 'Loop':case 'Texture':case 'Riff':case 'Motif':case 'Theme':case 'Call':
+      return{tracks:cloneTracks(base),repeat:4};
+    case 'Answer':case 'Variation':{
+      const pr=relatedProg(ctx.prog);
+      return{tracks:varySection(base,ctx,pr),repeat:4,prog:pr};
+    }
     default:return{tracks:varySection(base,ctx,null),repeat:4};
   }
 }
-// the fuller form most songs use: verses with a pre-chorus lift, a bridge (or solo), a last chorus
-function fullForm(form){
-  if(form.includes('Drop'))return['Intro','Build','Drop','Break','Build','Drop','Ending'];
-  const mid=form.includes('Solo')?'Solo':'Bridge';
-  return['Intro','Verse','Pre-chorus','Chorus','Verse','Pre-chorus','Chorus',mid,'Chorus','Ending'];
+// Forms run from short to extended. Matching names are linked reprises.
+const SONG_FORMS={
+  'House groove':['Groove|Break|Groove','Intro|Groove|Build|Drop|Break|Drop|Ending','Intro|Groove|Build|Drop|Break|Groove|Build|Drop|Ending'],
+  'Techno':['Groove|Break|Groove|Ending','Intro|Groove|Build|Drop|Break|Drop|Ending','Intro|Groove|Build|Drop|Groove|Break|Build|Drop|Groove|Ending'],
+  'Classic rock':['Verse|Chorus|Verse|Chorus|Ending','Intro|Verse|Chorus|Verse|Chorus|Solo|Chorus|Ending','Intro|Verse|Pre-chorus|Chorus|Verse|Pre-chorus|Chorus|Solo|Bridge|Chorus|Ending'],
+  'Heavy metal':['Riff|Verse|Riff|Solo|Riff','Intro|Riff|Verse|Chorus|Riff|Break|Solo|Chorus|Riff','Intro|Riff|Verse|Chorus|Riff|Verse|Chorus|Break|Solo|Riff|Ending'],
+  'Country':['Verse|Refrain|Verse|Refrain','Intro|Verse|Refrain|Verse|Refrain|Solo|Refrain|Ending','Intro|Verse|Refrain|Verse|Refrain|Interlude|Verse|Refrain|Solo|Refrain|Ending'],
+  'Classical':['Theme|Variation|Theme','Intro|Theme|Episode|Theme|Variation|Theme|Ending','Intro|Theme|Variation|Theme|Development|Episode|Variation|Theme|Ending'],
+  'Boom bap':['Verse|Hook|Verse|Hook','Intro|Verse|Hook|Verse|Hook|Break|Hook|Ending','Intro|Hook|Verse|Hook|Verse|Hook|Break|Verse|Hook|Ending'],
+  'Trap':['Hook|Verse|Hook','Intro|Hook|Verse|Hook|Verse|Hook|Ending','Intro|Hook|Verse|Hook|Break|Verse|Hook|Verse|Hook|Ending'],
+  'Drum & bass':['Build|Drop|Break|Drop','Intro|Build|Drop|Break|Build|Drop|Ending','Intro|Build|Drop|Break|Build|Drop|Interlude|Drop|Ending'],
+  'Lo-fi chill':['Loop|Interlude|Loop','Intro|Loop|Variation|Loop|Ending','Intro|Loop|Variation|Interlude|Loop|Variation|Loop|Ending'],
+  'Synthwave':['Motif|Verse|Chorus|Motif','Intro|Motif|Verse|Chorus|Verse|Chorus|Ending','Intro|Motif|Verse|Chorus|Verse|Chorus|Solo|Motif|Chorus|Ending'],
+  'Reggaeton':['Groove|Hook|Groove|Hook','Intro|Groove|Verse|Hook|Verse|Hook|Break|Hook|Ending','Intro|Groove|Hook|Verse|Hook|Break|Groove|Verse|Hook|Ending'],
+  'Afrobeat':['Groove|Call|Answer|Groove','Intro|Groove|Call|Answer|Call|Answer|Break|Groove|Ending','Intro|Groove|Call|Answer|Groove|Solo|Call|Answer|Break|Groove|Ending'],
+  'Disco funk':['Groove|Hook|Break|Groove','Intro|Groove|Verse|Hook|Groove|Break|Hook|Ending','Intro|Groove|Verse|Hook|Groove|Verse|Hook|Break|Solo|Hook|Ending'],
+  'UK garage':['Groove|Hook|Break|Groove','Intro|Groove|Hook|Break|Groove|Hook|Ending','Intro|Groove|Build|Hook|Groove|Break|Build|Hook|Groove|Ending'],
+  'Dub':['Groove|Dub break|Groove','Intro|Groove|Dub break|Groove|Dub break|Ending','Intro|Groove|Dub break|Groove|Interlude|Dub break|Groove|Ending'],
+  'Ambient drift':['Texture|Drift|Texture','Intro|Texture|Drift|Texture|Ending','Intro|Texture|Drift|Interlude|Texture|Drift|Texture|Ending'],
+  'Breakbeat':['Groove|Break|Drop|Groove','Intro|Groove|Build|Drop|Break|Groove|Drop|Ending','Intro|Groove|Build|Drop|Break|Groove|Build|Drop|Groove|Ending'],
+  'Chiptune':['Theme|Variation|Theme','Intro|Theme|Episode|Theme|Ending','Intro|Theme|Episode|Theme|Solo|Variation|Theme|Ending'],
+  'Polyrhythm 4:3':['Ground|Call|Answer|Ground','Intro|Ground|Call|Answer|Break|Ground|Ending','Intro|Ground|Call|Answer|Ground|Break|Call|Answer|Ground|Ending']
+};
+function styleForm(style,mode,count){
+  const forms=(SONG_FORMS[style]||[DEFAULT_FORM.join('|')]).map(form=>form.split('|'));
+  if(count){
+    const n=Math.max(2,Math.min(16,count));
+    const closest=forms.reduce((a,b)=>Math.abs(b.length-n)<Math.abs(a.length-n)?b:a);
+    if(closest.length===n)return closest;
+    const core=closest.filter(part=>part!=='Intro'&&part!=='Ending');
+    return ['Intro',...Array.from({length:n-2},(_,i)=>core[i%core.length]),'Ending'];
+  }
+  const preferred=mode==='simple'?forms.slice(0,2):mode==='complex'?forms.slice(-2):forms;
+  return pick(preferred);
 }
 // How long each part runs (total bars) depends on the kind of music:
 // dance music moves in 8/16-bar blocks, rock intros can be 2 bars, hip-hop verses are 16, ambient takes its time.
@@ -1516,24 +1556,21 @@ function sectionBars(style,mode){
   let r=Math.random()*T.reduce((a,[,w])=>a+w,0);for(const[b,w]of T){if((r-=w)<=0)return b;}return T[T.length-1][0];
 }
 function partBars(style,part,mode){
-  const T=PART_BARS[STYLE_FEEL[style]||'groove'];const ch=T[part]||T._;
+  const feel=STYLE_FEEL[style]||'groove';
+  const T=PART_BARS[feel];
+  const special={'Lo-fi chill':[8,16],Dub:[8,16],'Ambient drift':[16,24,32],'Polyrhythm 4:3':[8,12,16]};
+  const aliases={Hook:'Chorus',Refrain:'Chorus','Dub break':'Break',Episode:'Interlude',Development:'Bridge'};
+  const main=['Groove','Ground','Loop','Texture','Drift','Riff','Call','Answer','Motif'];
+  const ch=T[part]||T[aliases[part]]||(main.includes(part)?special[style]||T.Verse:null)||T._;
   if(mode==='simple'){if(part==='Intro')return STYLE_FEEL[style]==='dance'?4:1; // a count-in, then straight in
     if(part==='Ending')return STYLE_FEEL[style]==='dance'?ch[0]:Math.min(2,ch[0]);if(part==='Bridge')return 4;return ch[0];}
   return mode==='complex'?ch[ch.length-1]:pick(ch);
 }
-const SIMPLE_FORM=['Intro','Verse','Chorus','Verse','Chorus','Bridge','Chorus','Ending']; // the modern pop shape: V C V C B C
-const SIMPLE_HIPHOP=['Intro','Chorus','Verse','Chorus','Verse','Chorus','Ending']; // hook first
-const COMPLEX_FORM=['Intro','Verse','Pre-chorus','Chorus','Interlude','Verse','Pre-chorus','Chorus','Solo','Bridge','Chorus','Ending'];
 function genSong(name,opts={}){
   const S=STYLES[name];const base=genStyle(name,(Math.random()*2**32)>>>0);
   const ctx={root:base.key.root,scale:base.key.scale,prog:base.prog,real:false,style:name};
-  const mode=opts.mode||null; // null | 'simple' (Ramones: few parts, short, the same chords) | 'complex' (Rush: many parts, odd-meter bridge, more changes)
-  const dance=(S.form||[]).includes('Drop');
-  let form=opts.form||(opts.full?fullForm(S.form||DEFAULT_FORM):(S.form||DEFAULT_FORM));
-  if(opts.form){}
-  else if(name==='Classical'){form=mode==='simple'?['Intro','Theme','Theme','Ending']:mode==='complex'?['Intro','Theme','Variation','Theme','Development','Variation','Theme','Ending']:form;}
-  else if(mode==='simple')form=dance?['Intro','Build','Drop','Break','Build','Drop','Ending']:STYLE_FEEL[name]==='hiphop'?SIMPLE_HIPHOP:SIMPLE_FORM;
-  else if(mode==='complex')form=dance?['Intro','Build','Drop','Break','Interlude','Build','Drop','Bridge','Drop','Ending']:COMPLEX_FORM;
+  const mode=opts.mode||null;
+  const form=opts.form||styleForm(name,mode);
   // simple songs: strip back to drums, bass and one chord part
   let baseTracks=base.tracks;
   if(mode==='simple'){let chords=false;baseTracks=base.tracks.filter(t=>{if(t.type!=='synth')return t.type==='drum';const r=inferRole(t);if(r==='bass'||(name==='Classical'&&r==='lead'))return true;if(!chords&&['chords','power','pad'].includes(r)){chords=true;return true;}return false;});if(baseTracks.length<2)baseTracks=base.tracks;}
@@ -1544,15 +1581,15 @@ function genSong(name,opts={}){
     const a=partTracks(pn,baseTracks,ctx,S);
     if(mode==='simple')a.prog=null; // three chords all the way through
     if(mode==='complex'&&!a.prog&&pn!=='Intro'&&pn!=='Ending'){a.prog=relatedProg(ctx.prog);a.tracks=varySection(a.tracks,ctx,a.prog);}
-    // intros and endings: one short section, per the genre; other parts: sections of 1–12 bars (mostly 1–4) for the style
-    const short=pn==='Intro'||pn==='Ending';
-    const n=short?1:(pn==='Verse'||pn==='Chorus'||pn==='Drop'||pn==='Theme')&&mode!=='simple'?(mode==='complex'?3:2):1;
-    const lens=short?[partBars(name,pn,mode)]:Array.from({length:n},()=>sectionBars(name,mode));
+    const bars=partBars(name,pn,mode);
+    const phraseSize=bars>=16?8:4;
+    const lens=[];
+    for(let left=bars;left>0;left-=phraseSize)lens.push(Math.min(left,phraseSize));
     const prog=a.prog||ctx.prog;
     const variationIndex=a.tracks.findIndex(t=>t.type==='synth'&&['lead','arp','chords','power','pad'].includes(inferRole(t)));
-    for(let k=0;k<n;k++){
+    for(let k=0;k<lens.length;k++){
       const tracks=k===0?a.tracks:cloneTracks(a.tracks);
-      if(k>0&&variationIndex>=0){
+      if(k>0&&k===lens.length-1&&variationIndex>=0){
         const source=a.tracks[variationIndex];
         tracks[variationIndex]=varySection([source],{...ctx,prog},null)[0];
       }
@@ -1654,6 +1691,10 @@ const PART_NAMES=['Intro','Verse','Pre-chorus','Chorus','Bridge','Solo','Interlu
 // (classical parts — Theme, Variation, Development… — are explained in PART_INFO too)
 // what each part does — shown on hover, in the part menus and in the FAQ
 const PART_INFO={
+  'Groove':'A recurring rhythmic foundation.','Loop':'A repeating instrumental phrase.',
+  'Hook':'A memorable phrase that returns between other parts.','Refrain':'A recurring line or melody at the end of a verse.',
+  'Riff':'A short repeating instrumental figure.','Dub break':'A stripped-back passage before the full groove returns.',
+  'Texture':'A sustained layer that establishes the atmosphere.','Drift':'A contrasting texture that opens up space.',
   'Intro':'Opens the song and sets the mood. Usually lighter, with fewer instruments.',
   'Verse':'Moves the song along. The music repeats while the melody or lyrics change; less energy than the chorus.',
   'Pre-chorus':'A short lift that builds tension right before the chorus.',
@@ -3565,7 +3606,7 @@ function clearSong(){
   toast(`✨ New ${name} song “${st.name}”: ${st.arrangement.map(id=>st.parts.find(p=>p.id===id).name).join(' → ')}`,undoAction);
 }
 function completeSong(style){
-  pushUndo('complete song');const g=style&&STYLES[style]?style:randomStyleName();bumpGenre(g);const st=genSong(g,{full:true});applyNewState(st,'');
+  pushUndo('complete song');const g=style&&STYLES[style]?style:randomStyleName();bumpGenre(g);const st=genSong(g);applyNewState(st,'');
   toast(`🎲 Complete ${g} song “${st.name}”: ${st.arrangement.map(id=>st.parts.find(p=>p.id===id).name).join(' → ')}`,undoAction);
 }
 function bumpGenre(g){if(!g)return;prefs.genreUse=prefs.genreUse||{};prefs.genreUse[g]=(prefs.genreUse[g]||0)+1;savePrefs();}
@@ -3640,19 +3681,12 @@ function randomizeAll(){
   toast(`🎲 Every section re-rolled in ${name} — same parts and lengths`,undoAction);
 }
 // a song form with a given number of parts, following the style's habits
-function formWithParts(style,n){
-  const S=STYLES[style]||{};n=Math.max(2,Math.min(16,n));
-  if(style==='Classical'){const mid=['Theme','Variation','Theme','Development','Variation','Theme'];const f=['Intro'];for(let i=0;f.length<n-1;i++)f.push(mid[i%mid.length]);return f.concat('Ending');}
-  if((S.form||[]).includes('Drop')){const mid=['Build','Drop','Break'];const f=['Intro'];for(let i=0;f.length<n-1;i++)f.push(mid[i%mid.length]);if(f[f.length-1]==='Build'&&n>3)f[f.length-1]='Drop';return f.concat('Ending');}
-  const mid=['Verse','Chorus','Verse','Chorus','Bridge','Chorus','Solo','Chorus','Verse','Pre-chorus','Chorus','Interlude'];
-  const f=['Intro'];for(let i=0;f.length<n-1;i++)f.push(mid[i%mid.length]);return f.concat('Ending');
-}
+function formWithParts(style,n){return styleForm(style,null,n);}
 // re-roll the whole song in its style: new parts (n of them, or a random count), new music; key, tempo stay
 function randomizeSong(n){
   pushUndo('🎲 Randomize current song');
   const name=randomStyleName(state.style); // a new style for the song
-  const count=n||ri(4,12);
-  const st=genSong(name,{form:formWithParts(name,count)});
+  const st=genSong(name,n?{form:formWithParts(name,n)}:{});
   bumpGenre(name);
   const old=state.name;applyNewState(st,'');state.name=suggestName();state.source={kind:'new',from:old};changed(false);renderSongName();
   toast(`🎲 Re-rolled the song: ${count} parts of ${name} at ${st.bpm} BPM — ${st.arrangement.map(id=>st.parts.find(p=>p.id===id).name).join(' → ')}`,undoAction);
@@ -3674,7 +3708,7 @@ function nextGenre(){return chosenGenre()||randomStyleName(secStyle(state.sectio
 function genFullSong(){
   const shape=prefs.songShape||'standard',n=+prefs.randParts||0;const g=nextGenre();
   pushUndo('new full song');bumpGenre(g);
-  const opts={};if(shape!=='standard')opts.mode=shape;if(n)opts.form=formWithParts(g,n);else if(shape==='standard')opts.full=true;
+  const opts={};if(shape!=='standard')opts.mode=shape;if(n)opts.form=formWithParts(g,n);
   const st=genSong(g,opts);applyNewState(st,'');
   const bars=st.arrangement.reduce((a,id)=>a+st.sections.filter(x=>x.part===id).reduce((b,x)=>b+x.repeat,0),0);
   toast(`🎵 New ${shape==='standard'?'':shape+' '}${g} song “${st.name}” · ${st.arrangement.length} parts, ${bars} bars, ${st.bpm} BPM`,undoAction);
@@ -3718,7 +3752,7 @@ syncGenreSel();
 function songOpts(g){const shape=prefs.songShape||'standard',n=+prefs.randParts||0;const o={};if(shape!=='standard')o.mode=shape;if(n)o.form=formWithParts(g,n);return o;}
 function styledBlankSong(gIn){
   const g=gIn&&STYLES[gIn]?gIn:randomStyleName();
-  const shape=prefs.songShape||'standard',n=+prefs.randParts||0;const o={...songOpts(g)};if(shape!=='standard')o.mode=shape;if(n)o.form=formWithParts(g,n);
+  const o=songOpts(g);
   const st=genSong(g,o); // the genre's tempo, key, instruments and parts …
   for(const sec of st.sections){sec.tracks=sec.tracks.map(t=>{if(t.type==='drum')t.hits=Array(t.steps||16).fill(false);else if(t.type==='synth'){t.notes=Array.from({length:16},()=>[]);t.phrase=null;}else if(t.type==='pattern')t.mini='~';return t;});} // … with every track empty
   pushUndo('new song');bumpGenre(g);st.cur=0;applyNewState(st,'');
@@ -3755,7 +3789,7 @@ document.getElementById('newSongBtn').onclick=e=>{
   const paintS=()=>shapes.querySelectorAll('.gchip').forEach(b=>{const on=b.dataset.v===(prefs.songShape||'standard');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
   for(const[v,l,t]of SH)shapes.append(h('button',{class:'gchip','data-v':v,role:'radio',title:t,onclick:ev=>{ev.stopPropagation();prefs.songShape=v;savePrefs();paintS();}},l));
   paintS();
-  const cnt=h('select',{class:'ui','aria-label':'Number of parts'},h('option',{value:''},'Auto'),...Array.from({length:13},(_,i)=>h('option',{value:i+3},`${i+3} parts`)));
+  const cnt=h('select',{class:'ui','aria-label':'Number of parts'},h('option',{value:''},'Auto (by genre)'),...Array.from({length:13},(_,i)=>h('option',{value:i+3},`${i+3} parts`)));
   cnt.value=prefs.randParts||'';cnt.onclick=ev=>ev.stopPropagation();cnt.onchange=()=>{prefs.randParts=cnt.value;savePrefs();};
   more.append(row('Song shape',shapes),row('Number of parts',cnt));
   const stg=h('button',{class:'synth-tog'+(prefs.preferSynth?' on':''),role:'switch','aria-checked':!!prefs.preferSynth,title:'Use synth sounds and drum machines instead of real instruments',onclick:ev=>{ev.stopPropagation();prefs.preferSynth=!prefs.preferSynth;savePrefs();syncSynthTog();}},h('span',{class:'st-knob'}),h('span',{class:'st-l'},'Prefer synths'));
