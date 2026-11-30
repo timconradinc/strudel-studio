@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strudel Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-01">
+<title>Strudel Sequencer / Studio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-02">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -314,8 +314,10 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 @media (min-width:701px){
   header > :is(.creation-actions,#play,#playStart,#repeatBtn){margin-top:14px}
 }
-.studio-actions{order:3}
-.studio-settings>summary{display:list-item;list-style-position:inside;cursor:pointer}
+.studio-actions{order:3;margin-left:auto}
+.studio-settings>summary{display:grid;place-items:center;width:32px;height:32px;padding:0;list-style:none;cursor:pointer}
+.studio-settings>summary::-webkit-details-marker{display:none}
+.studio-settings[open]>summary{border-color:var(--accent)}
 .studio-settings-panel{position:absolute;top:calc(100% + 6px);right:10px;z-index:1;
   width:min(16rem,calc(100vw - 24px));padding:12px;display:grid;gap:10px;justify-items:start;
   background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 8px 24px #0008}
@@ -523,7 +525,6 @@ body{padding-top:5px}
 .synth-tog.on{border-color:#a46bff99;color:var(--text);background:color-mix(in srgb,#a46bff 10%,var(--panel))}.synth-tog.on .st-knob{background:#a46bff66;border-color:#a46bff}.synth-tog.on .st-knob::after{transform:translateX(16px);background:#e9ddff;box-shadow:0 0 8px #a46bff}
 .synth-tog:hover{border-color:#a46bff99;color:var(--text)}
 .now-playing.counting .np-state{color:#14e0ff!important}
-.ns-more{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.ns-more>summary{cursor:pointer;font-size:12px;color:var(--dim);padding:8px 4px;list-style:none}.ns-more>summary::before{content:'▸ '}.ns-more[open]>summary::before{content:'▾ '}.ns-more>summary:hover{color:var(--text)}
 .ns-last{padding:8px 4px 4px}.ns-last .ns-go{width:100%;justify-content:center;min-height:42px;font-size:14px}
 .sec-rand{display:flex;gap:6px}.sec-rand .sec-loop{flex:1}.sec-undo{border-color:#ffb34799!important;color:#ffcf9a!important;font-weight:700;white-space:nowrap}
 .a-more{font-size:16px;line-height:1;min-width:34px;min-height:30px}.a-link{color:#7dd3fc;border-color:#7dd3fc55}
@@ -557,7 +558,8 @@ body{padding-top:5px}
   header .logo{flex:1 1 0;min-width:0;margin-right:0;font-size:15px}
   header .logo .app-ver{display:inline}
   .studio-actions{order:0}
-  .studio-actions .btn{min-height:44px;padding:6px 8px}
+  .studio-actions #undo{min-height:44px;padding:6px 8px}
+  .studio-actions .studio-settings>summary{width:44px;height:44px}
   .creation-actions{flex-basis:100%}
   header .hdr-row2{margin-top:0;padding-top:4px;gap:6px}
   #newGrooveBtn.jbx,#newSongBtn.jbx{flex:1 1 0;width:auto;height:44px;font-size:13px}#newGrooveBtn br,#newSongBtn br{display:none}
@@ -584,7 +586,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-01</span></span></div>
+  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-02</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
@@ -622,12 +624,12 @@ body{padding-top:5px}
       </div>
       <div class="tb-col"><button data-bpm="1" title="+1 BPM" aria-label="Faster by 1">+</button><button data-bpm="10" title="+10 BPM" aria-label="Faster by 10" class="tb-small">+10</button></div>
       <div class="tb-col tb-side"><button id="tap" title="Tap tempo">TAP</button><button id="listenBpm" title="Listen: play music near your microphone for about 8 seconds and set the tempo to it" aria-label="Listen for the tempo">🎤</button></div>
-      <button id="vibeOpen" class="vibe-open" aria-haspopup="dialog" title="Open the expanded tempo rings and Vibe Synth">Vibe</button>
+      <button id="vibeOpen" class="vibe-open" aria-haspopup="dialog" title="Open the eight-ring tempo display">Rings</button>
     </div>
   </div>
   <div class="studio-actions">
     <details class="studio-settings">
-      <summary class="btn">Settings</summary>
+      <summary class="btn" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
       <div class="studio-settings-panel">
         <div class="field">
           <label for="genreSel">Instrument set</label>
@@ -851,7 +853,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-01'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-02'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -1551,7 +1553,7 @@ const SONG_FORMS={
   'Chiptune':['Theme|Variation|Theme','Intro|Theme|Episode|Theme|Ending','Intro|Theme|Episode|Theme|Solo|Variation|Theme|Ending'],
   'Polyrhythm 4:3':['Ground|Call|Answer|Ground','Intro|Ground|Call|Answer|Break|Ground|Ending','Intro|Ground|Call|Answer|Ground|Break|Call|Answer|Ground|Ending']
 };
-function styleForm(style,mode,count){
+function styleForm(style,mode,count,previousCount){
   const forms=(SONG_FORMS[style]||[DEFAULT_FORM.join('|')]).map(form=>form.split('|'));
   if(count){
     const n=Math.max(2,Math.min(16,count));
@@ -1561,7 +1563,8 @@ function styleForm(style,mode,count){
     return ['Intro',...Array.from({length:n-2},(_,i)=>core[i%core.length]),'Ending'];
   }
   const preferred=mode==='simple'?forms.slice(0,2):mode==='complex'?forms.slice(-2):forms;
-  return pick(preferred);
+  const alternatives=preferred.filter(form=>form.length!==previousCount);
+  return pick(alternatives.length?alternatives:preferred);
 }
 // How long each part runs (total bars) depends on the kind of music:
 // dance music moves in 8/16-bar blocks, rock intros can be 2 bars, hip-hop verses are 16, ambient takes its time.
@@ -2596,10 +2599,14 @@ function selectVibeView(view){
   vibeView.value=view;
   vibeNeedsDraw=true;
 }
-document.getElementById('vibeOpen').onclick=()=>{
+function openVibe(){
   vibeNeedsDraw=true;
   vibeDialog.showModal();
   updateVibe(null,null);
+}
+document.getElementById('vibeOpen').onclick=()=>{
+  selectVibeView('rings');
+  openVibe();
 };
 document.getElementById('vibePlay').onclick=()=>document.getElementById('play').click();
 vibeView.onchange=()=>selectVibeView(vibeView.value);
@@ -3846,8 +3853,6 @@ function newRandomSong(){
   pushUndo('new song');const g=chosenGenre()||randomStyleName();bumpGenre(g);const st=genSong(g);applyNewState(st,'');
   toast(`🆕 New ${g} song “${st.name}”: ${st.arrangement.map(id=>st.parts.find(p=>p.id===id).name).join(' → ')}`,undoAction);
 }
-// ✨ New groove: the one place to generate — a one-bar groove, a full song (standard / simple / complex, any number of parts) or a blank song
-function nextGenre(){return chosenGenre()||randomStyleName(secStyle(state.sections?.[state.cur]));}
 const SONG_GENRE_FAMILIES={
   Rock:['Classic rock','Heavy metal'],
   'Techno & dance':['Techno','House groove','Drum & bass','UK garage','Breakbeat'],
@@ -3857,13 +3862,22 @@ const SONG_GENRE_FAMILIES={
   Country:['Country'],
   Classical:['Classical']
 };
-function genFullSong(g=nextGenre()){
-  const shape=prefs.songShape||'standard',n=+prefs.randParts||0;
-  pushUndo('new full song');bumpGenre(g);
-  const opts={};if(shape!=='standard')opts.mode=shape;if(n)opts.form=formWithParts(g,n);
-  const st=genSong(g,opts);applyNewState(st,'');
-  const bars=st.arrangement.reduce((a,id)=>a+st.sections.filter(x=>x.part===id).reduce((b,x)=>b+x.repeat,0),0);
-  toast(`🎵 New ${shape==='standard'?'':shape+' '}${g} song “${st.name}” · ${st.arrangement.length} parts, ${bars} bars, ${st.bpm} BPM`,undoAction);
+function genFullSong(genre,vibe=false){
+  const previousCount=state.style===genre?state.arrangement?.length:undefined;
+  const form=styleForm(genre,null,0,previousCount);
+  const preferSynth=prefs.preferSynth;
+  let song;
+  try{
+    if(vibe)prefs.preferSynth=true;
+    song=genSong(genre,{form});
+  }finally{prefs.preferSynth=preferSynth;}
+  pushUndo('new full song');bumpGenre(genre);applyNewState(song,'');
+  const bars=song.arrangement.reduce((a,id)=>a+song.sections.filter(x=>x.part===id).reduce((b,x)=>b+x.repeat,0),0);
+  toast(`🎵 New ${genre} song “${song.name}” · ${song.arrangement.length} parts, ${bars} bars, ${song.bpm} BPM`,undoAction);
+  if(vibe){
+    document.getElementById('vibeRandomView').click();
+    openVibe();
+  }
 }
 function syncGenreSel(){
   const gs=document.getElementById('genreSel');if(!gs)return;
@@ -3901,11 +3915,10 @@ document.getElementById('genreSel').onchange=e=>{const g=e.target.value;if(g)rei
 syncGenreSel();
 // ✚ New song: an empty song to make your own — completely new, or set up in the style of a genre
 // (that genre's tempo, key, instruments and song parts, with every track empty). 🎲 Regenerate section can fill any part.
-function songOpts(g){const shape=prefs.songShape||'standard',n=+prefs.randParts||0;const o={};if(shape!=='standard')o.mode=shape;if(n)o.form=formWithParts(g,n);return o;}
 function styledBlankSong(gIn){
   const g=gIn&&STYLES[gIn]?gIn:randomStyleName();
-  const o=songOpts(g);
-  const st=genSong(g,o); // the genre's tempo, key, instruments and parts …
+  const previousCount=state.style===g?state.arrangement?.length:undefined;
+  const st=genSong(g,{form:styleForm(g,null,0,previousCount)}); // the genre's tempo, key, instruments and parts …
   for(const sec of st.sections){sec.tracks=sec.tracks.map(t=>{if(t.type==='drum')t.hits=Array(t.steps||16).fill(false);else if(t.type==='synth'){t.notes=Array.from({length:16},()=>[]);t.phrase=null;}else if(t.type==='pattern')t.mini='~';return t;});} // … with every track empty
   pushUndo('new song');bumpGenre(g);st.cur=0;applyNewState(st,'');
   toast(`✚ New ${g} song “${st.name}” — ${st.arrangement.length} parts set up with ${g} instruments, all empty. Tap in your own, or 🎲 Randomize section to fill one.`,undoAction);
@@ -3916,54 +3929,42 @@ document.getElementById('newSongBtn').onclick=e=>{
   if(anchor.__justClosed){anchor.__justClosed=false;return;}
   closePicker();anchor.setAttribute('aria-expanded','true');
   const box=h('div',{class:'picker part-menu act-menu',role:'menu'});box.__for=anchor;pickerEl=box;
-  const item=(label,info,run)=>h('div',{class:'pk-row',title:info},h('button',{class:'pk-name part-opt',role:'menuitem',onclick:()=>{closePicker();run();}},h('b',{},label),h('small',{},info)));
   const row=(lab,...kids)=>h('div',{class:'ns-row'},h('span',{class:'ns-lab'},lab),h('div',{class:'ns-body'},...kids));
   box.append(h('div',{class:'ns-title'},'New Song'));
-  // Genre
-  const family=h('select',{class:'ui','aria-label':'Genre family'},
-    h('option',{value:''},'All genres'),...Object.keys(SONG_GENRE_FAMILIES).map(name=>h('option',{value:name},name)));
-  const gs=h('select',{class:'ui ng-genre ns-genre','aria-label':'Genre'});
-  const genrePool=()=>SONG_GENRE_FAMILIES[family.value]||Object.keys(SONG_FORMS);
-  const syncGenres=selected=>{
-    const pool=genrePool();
-    gs.replaceChildren(h('option',{value:''},'Random within family'),...pool.map(name=>h('option',{value:name},name)));
-    gs.value=pool.includes(selected)?selected:'';
-  };
-  family.value=prefs.songGenreFamily||'';
-  syncGenres(prefs.songGenre??chosenGenre());
-  const saveGenre=()=>{prefs.songGenre=gs.value;savePrefs();};
-  family.onchange=()=>{prefs.songGenreFamily=family.value;syncGenres(gs.value);saveGenre();};
-  gs.onchange=saveGenre;
-  const rollGenre=()=>{
-    const pool=genrePool();
-    const alternatives=pool.filter(name=>name!==gs.value);
-    return pick(alternatives.length?alternatives:pool);
-  };
-  const randomGenre=h('button',{class:'btn',title:'Pick a genre within the selected family',onclick:()=>{
-    gs.value=rollGenre();
-    saveGenre();
-  }},'Random genre');
-  box.append(row('Genre family',family),row('Genre',gs,randomGenre));
-  // Generated or Empty
-  const kind=h('div',{class:'gm-shape ns-kind',role:'radiogroup','aria-label':'Generated or empty'});
-  const KIND=[['gen','Generated','Music written for you in the genre'],['empty','Empty','The genre’s parts and instruments, with no notes yet']];
-  const curKind=()=>prefs.newKind==='empty'?'empty':'gen';
-  const paintK=()=>kind.querySelectorAll('.gchip').forEach(b=>{const on=b.dataset.v===curKind();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-  for(const[v,l,t]of KIND)kind.append(h('button',{class:'gchip','data-v':v,role:'radio',title:t,onclick:ev=>{ev.stopPropagation();prefs.newKind=v;savePrefs();paintK();}},l));
-  paintK();box.append(row('Make',kind));
-  // More options: song shape and number of parts
-  const more=h('details',{class:'ns-more'},h('summary',{},'More options'));if(prefs.nsMore)more.open=true;more.ontoggle=()=>{prefs.nsMore=more.open;savePrefs();};
-  const shapes=h('div',{class:'gm-shape',role:'radiogroup','aria-label':'Song shape'});
-  const SH=[['standard','Standard','The usual parts for the genre'],['simple','Simple','Short and direct, like the Ramones'],['complex','Complex','Long and winding, like Rush']];
-  const paintS=()=>shapes.querySelectorAll('.gchip').forEach(b=>{const on=b.dataset.v===(prefs.songShape||'standard');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-  for(const[v,l,t]of SH)shapes.append(h('button',{class:'gchip','data-v':v,role:'radio',title:t,onclick:ev=>{ev.stopPropagation();prefs.songShape=v;savePrefs();paintS();}},l));
-  paintS();
-  const cnt=h('select',{class:'ui','aria-label':'Number of parts'},h('option',{value:''},'Auto (by genre)'),...Array.from({length:13},(_,i)=>h('option',{value:i+3},`${i+3} parts`)));
-  cnt.value=prefs.randParts||'';cnt.onclick=ev=>ev.stopPropagation();cnt.onchange=()=>{prefs.randParts=cnt.value;savePrefs();};
-  more.append(row('Song shape',shapes),row('Number of parts',cnt));
-  const stg=h('button',{class:'synth-tog'+(prefs.preferSynth?' on':''),role:'switch','aria-checked':!!prefs.preferSynth,title:'Use synth sounds and drum machines instead of real instruments',onclick:ev=>{ev.stopPropagation();prefs.preferSynth=!prefs.preferSynth;savePrefs();syncSynthTog();}},h('span',{class:'st-knob'}),h('span',{class:'st-l'},'Prefer synths'));
-  box.append(row('Sounds',stg),more);
-  const go=h('button',{class:'btn primary ns-go',onclick:()=>{const genre=gs.value||rollGenre();closePicker();curKind()==='empty'?styledBlankSong(genre):genFullSong(genre);}},'Create Song');
+  const gs=h('select',{class:'ui ng-genre ns-genre','aria-label':'Genre'},h('option',{value:''},'Random genre'),
+    ...Object.entries(SONG_GENRE_FAMILIES).map(([name,genres])=>h('optgroup',{label:name},
+      genres.length>1?h('option',{value:'random:'+name},'Random '+name):null,
+      ...genres.map(genre=>h('option',{value:genre},genre)))));
+  gs.value=prefs.songGenre??'';
+  if(gs.selectedIndex<0)gs.value='';
+  gs.onchange=()=>{prefs.songGenre=gs.value;savePrefs();};
+  box.append(row('Genre',gs));
+
+  const kind=h('div',{class:'gm-shape ns-kind',role:'radiogroup','aria-label':'Song type'});
+  const kinds=[
+    ['gen','Generated','Generate a song in the selected genre'],
+    ['empty','Empty','Set up the genre’s parts and instruments with no notes'],
+    ['vibe','Vibe Synth','Generate a synth song and open a randomly chosen visualization']
+  ];
+  let selectedKind=kinds.some(([id])=>id===prefs.newKind)?prefs.newKind:'gen';
+  const paintKind=()=>kind.querySelectorAll('.gchip').forEach(button=>{
+    const active=button.dataset.v===selectedKind;
+    button.classList.toggle('on',active);
+    button.setAttribute('aria-checked',active);
+  });
+  for(const [id,label,title] of kinds)kind.append(h('button',{class:'gchip','data-v':id,role:'radio',title,onclick:()=>{
+    selectedKind=id; prefs.newKind=id; savePrefs(); paintKind();
+  }},label));
+  paintKind();
+  box.append(row('Make',kind));
+
+  const go=h('button',{class:'btn primary ns-go',onclick:()=>{
+    const pool=gs.value.startsWith('random:')?SONG_GENRE_FAMILIES[gs.value.slice(7)]:Object.keys(SONG_FORMS);
+    const genre=STYLES[gs.value]?gs.value:pick(pool);
+    closePicker();
+    if(selectedKind==='empty')styledBlankSong(genre);
+    else genFullSong(genre,selectedKind==='vibe');
+  }},'Create Song');
   box.append(h('div',{class:'ns-last'},go));
   document.body.append(box);const r=anchor.getBoundingClientRect(),W=innerWidth;
   if(W<=700)Object.assign(box.style,{left:'8px',right:'8px',bottom:(8+(document.getElementById('dock')?.offsetHeight||0))+'px',maxHeight:'75vh',overflow:'auto'});
