@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Sequencer / Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-03">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-04">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -355,7 +355,7 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 .jbx{position:relative;background:linear-gradient(180deg,#2a1206,#160a05) padding-box,linear-gradient(180deg,#fff1c9,#ffb347 30%,#ff7a2f 60%,#c2410c) border-box;border:3px solid transparent;box-shadow:0 0 0 1px #3a1a08,0 0 12px #ff8a3d55,inset 0 0 10px #000c,inset 0 1px 0 #ffd79a55;color:#ffe9c2;border-radius:14px 14px 7px 7px}
 .jbx::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,#0000 0 2px,#0005 2px 3px);pointer-events:none}
 .jbx:hover{box-shadow:0 0 0 1px #3a1a08,0 0 18px #ff8a3d99,inset 0 0 10px #000c,inset 0 1px 0 #ffd79a55}
-#newGrooveBtn.jbx,#newSongBtn.jbx{height:60px;width:78px;padding:0 6px;white-space:normal;line-height:1.25;font-family:var(--mono);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#ffd23f;text-shadow:0 0 6px #ff8a3daa}
+#newGrooveBtn.jbx,#newVibeBtn.jbx,#newSongBtn.jbx{height:60px;width:78px;padding:0 6px;white-space:normal;line-height:1.25;font-family:var(--mono);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#ffd23f;text-shadow:0 0 6px #ff8a3daa}
 #play.jbx{width:60px;height:60px;color:#ffd23f}#play.jbx svg{width:22px;height:22px;filter:drop-shadow(0 0 5px #ff8a3d)}
 #play.jbx.on{background:linear-gradient(180deg,#2a1206,#160a05) padding-box,linear-gradient(180deg,#fff1c9,#ffb347 30%,#ff7a2f 60%,#c2410c) border-box;color:#c6f432;box-shadow:0 0 0 1px #3a1a08,0 0 20px #ffb34799,inset 0 0 14px #ff8a3d55}
 #playStart.jbx{width:44px;height:60px;color:#ffd23f;margin-left:-4px}
@@ -575,7 +575,7 @@ body{padding-top:5px}
   .studio-actions .studio-settings>summary{width:44px;height:44px}
   .creation-actions{flex-basis:100%}
   header .hdr-row2{margin-top:0;padding-top:4px;gap:6px}
-  #newGrooveBtn.jbx,#newSongBtn.jbx{flex:1 1 0;width:auto;height:44px;font-size:13px}#newGrooveBtn br,#newSongBtn br{display:none}
+  #newGrooveBtn.jbx,#newVibeBtn.jbx,#newSongBtn.jbx{flex:1 1 0;width:auto;height:44px;font-size:13px}#newGrooveBtn br,#newVibeBtn br,#newSongBtn br{display:none}
   main{display:block}
   #codeCol{min-height:0}
   body:not([data-view=tracks]) header{display:none}
@@ -599,10 +599,11 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-03</span></span></div>
+  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-04</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
+    <button id="newVibeBtn" class="new-song-btn jbx" title="Generate and play a synth song in a random genre">Vibe <br>Synth</button>
     <button id="newSongBtn" class="new-song-btn jbx" aria-haspopup="menu" aria-expanded="false" title="New Song: pick a genre, generated or empty, then Create Song">✚ New <br>song</button>
   </div>
   <button id="play" class="jbx" title="Play / stop (Space)" aria-label="Play">
@@ -781,7 +782,7 @@ body{padding-top:5px}
   </aside>
 </main>
 <dialog id="vibeDialog" class="vibe-dialog" aria-labelledby="vibeTitle">
-  <div class="vibe-head"><h2 id="vibeTitle">Vibe Synth</h2><form method="dialog"><button class="btn">Close</button></form></div>
+  <div class="vibe-head"><h2 id="vibeTitle">Playback visualizer</h2><form method="dialog"><button class="btn">Close</button></form></div>
   <svg id="vibeStage" class="vibe-stage" viewBox="0 0 360 360" role="img" aria-label="Playback visualization"></svg>
   <div id="vibeTracks" class="vibe-tracks"></div>
   <p id="vibeNow" class="vibe-note"></p>
@@ -863,7 +864,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-03'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-04'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -2209,7 +2210,7 @@ async function boot(){
     loadPacks();
     try{ if(typeof soundMap!=='undefined'){const keys=Object.keys(soundMap.get());SYNTHS=SYNTHS.filter(s=>keys.includes(s));if(!SYNTHS.length)SYNTHS=['sawtooth','square','triangle','sine'];} }catch(e){}
     engineReady=true;setStatus('ready','engine ready');render();renderPads();
-    if(vibeAutoplayPending&&vibeDialog.open){vibeAutoplayPending=false;runCode(true);}
+    if(vibeAutoplayPending){vibeAutoplayPending=false;runCode(true);}
   }catch(e){setStatus('error','engine error');showErr(e?.message||e);}
 }
 
@@ -3473,7 +3474,7 @@ function syncPresetSel(){
   presetEl.value='';presetEl.options[0].textContent='📥 Load section preset…';try{syncGenreSel();}catch(e){}
   presetEl.title=`Section style: ${txt} — pick a preset to replace this section with it (you can undo)`;
 }
-function applyNewState(s,msg){autoOpenFor=null;openPart=null;if(playing)pendingLead=true;state=ensureSections(s);customCode=false;document.getElementById('banner').classList.remove('show');changed(true);syncPresetSel();if(msg)toast(msg);goToStart();}
+function applyNewState(s,msg){vibeAutoplayPending=false;autoOpenFor=null;openPart=null;if(playing)pendingLead=true;state=ensureSections(s);customCode=false;document.getElementById('banner').classList.remove('show');changed(true);syncPresetSel();if(msg)toast(msg);goToStart();}
 
 /* ---------- My grooves: up to 15 named saves, including hand-edited code ---------- */
 const SAVES_KEY='strudel-studio-saves';let MAX_SAVES=SETTINGS.maxSaves||Infinity;settingsHooks.push(()=>{MAX_SAVES=SETTINGS.maxSaves||Infinity;try{renderSaves();}catch(e){}});
@@ -4007,11 +4008,7 @@ function genFullSong(genre,vibe=false){
   pushUndo('new full song');bumpGenre(genre);applyNewState(song,'');
   const bars=song.arrangement.reduce((a,id)=>a+song.sections.filter(x=>x.part===id).reduce((b,x)=>b+x.repeat,0),0);
   toast(`🎵 New ${genre} song “${song.name}” · ${song.arrangement.length} parts, ${bars} bars, ${song.bpm} BPM`,undoAction);
-  if(vibe){
-    document.getElementById('vibeRandomView').click();
-    openVibe();
-    startVibe();
-  }
+  if(vibe)startVibe();
 }
 function syncGenreSel(){
   const gs=document.getElementById('genreSel');if(!gs)return;
@@ -4058,6 +4055,12 @@ function styledBlankSong(gIn){
   toast(`✚ New ${g} song “${st.name}” — ${st.arrangement.length} parts set up with ${g} instruments, all empty. Tap in your own, or 🎲 Randomize section to fill one.`,undoAction);
 }
 document.getElementById('newGrooveBtn').onclick=()=>newBeatIn(randomStyleName(secStyle(state.sections?.[state.cur])));
+document.getElementById('newVibeBtn').onclick=()=>{
+  closePicker();
+  markInteracted();
+  const genres=Object.keys(SONG_FORMS).filter(genre=>genre!==state.style);
+  genFullSong(pick(genres),true);
+};
 document.getElementById('newSongBtn').onclick=e=>{
   e.stopPropagation();const anchor=document.getElementById('newSongBtn');
   if(anchor.__justClosed){anchor.__justClosed=false;return;}
@@ -4075,8 +4078,7 @@ document.getElementById('newSongBtn').onclick=e=>{
   const kind=h('div',{class:'gm-shape ns-kind',role:'radiogroup','aria-label':'Song type'});
   const kinds=[
     ['gen','Generated','Generate a song in the selected genre'],
-    ['empty','Empty','Set up the genre’s parts and instruments with no notes'],
-    ['vibe','Vibe Synth','Generate a synth song and open a randomly chosen visualization']
+    ['empty','Empty','Set up the genre’s parts and instruments with no notes']
   ];
   let selectedKind=kinds.some(([id])=>id===prefs.newKind)?prefs.newKind:'gen';
   const paintKind=()=>kind.querySelectorAll('.gchip').forEach(button=>{
@@ -4095,7 +4097,7 @@ document.getElementById('newSongBtn').onclick=e=>{
     const genre=STYLES[gs.value]?gs.value:pick(pool);
     closePicker();
     if(selectedKind==='empty')styledBlankSong(genre);
-    else genFullSong(genre,selectedKind==='vibe');
+    else genFullSong(genre);
   }},'Create Song');
   const cancel=h('button',{class:'btn',onclick:()=>{closePicker();anchor.focus();}},'Cancel');
   box.onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();closePicker();anchor.focus();}};
@@ -4112,7 +4114,7 @@ setTimeout(function freshStart(){ // after the rest of the page script has set u
     const st=genStyle(name,(Math.random()*2**32)>>>0);st.name=suggestName();st.source={kind:'new'};st.bpm=Math.round(st.bpm);
     state=ensureSections(st);state.sections[0].repeat=1;state.sections[0].style=name;
     customCode=false;changed(true);syncPresetSel();
-    setTimeout(()=>toast(`🥁 A fresh ${name} bar to start with — Undo brings back your last session`,undoAction),400);
+    setTimeout(()=>{if(state===st)toast(`🥁 A fresh ${name} bar to start with — Undo brings back your last session`,undoAction);},400);
   }catch(e){console.warn('fresh start',e);}
   booted=true;
 },0);
