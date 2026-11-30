@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Struedel Sequencer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-09">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -186,7 +186,7 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .hslider output{font-family:var(--mono);min-width:30px;text-align:right;color:var(--dim)}
 select.ui{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 8px;outline:none}
 .spacer{flex:1}
-.logo{order:0}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}header>.field.np-field{order:2}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
+.logo{order:0}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}.now-playing-group{order:2;position:relative;display:flex;align-items:center;gap:6px;min-width:0}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
 .btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--text);white-space:nowrap}
 .btn:hover{border-color:var(--line2);background:var(--panel2)}
 .btn.primary{background:#ff8a3d1a;border-color:#ff8a3d66;color:#ffc59c}
@@ -398,7 +398,7 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 .gchip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--dim);cursor:pointer}.gchip:hover{color:var(--text);border-color:var(--line2)}.gchip.now{border-color:var(--accent);color:var(--text)}.gchip.now::after{content:' ♪'}
 .gchip.on{background:var(--accent);border-color:var(--accent);color:#170c03;font-weight:700}
 .genre-row{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}.genre-row .pk-grp{padding:0;margin:0}.genre-sel{flex:1}
-.creation-actions,.studio-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.creation-actions{display:flex;align-items:center;gap:6px;min-width:0}
 .creation-actions{order:1}
 #precountToggle.jbx{min-width:72px;height:60px;padding:4px;display:grid;place-content:center;gap:3px;
   font:700 11px var(--mono);text-transform:uppercase;cursor:pointer}
@@ -417,12 +417,11 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 @media (min-width:701px){
   header > .creation-actions{margin-top:14px}
 }
-.studio-actions{order:3;margin-left:auto}
 .studio-settings>summary{display:grid;place-items:center;width:32px;height:32px;padding:0;list-style:none;cursor:pointer}
 .studio-settings>summary::-webkit-details-marker{display:none}
 .studio-settings[open]>summary{border-color:var(--accent)}
-.studio-settings-panel{position:absolute;top:calc(100% + 6px);right:10px;z-index:1;
-  width:min(16rem,calc(100vw - 24px));padding:12px;display:grid;gap:10px;justify-items:start;
+.studio-settings-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:1;
+  width:min(158px,calc(100vw - 24px));padding:12px;display:grid;gap:10px;justify-items:start;
   background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 8px 24px #0008}
 .studio-settings-panel .field{width:100%;min-width:0}
 .studio-settings-panel .metro-vol{min-width:0;max-width:100%}
@@ -518,7 +517,7 @@ header .field>div{flex-wrap:wrap;align-items:center}
 .now-playing .np-bar{color:#ffcf9a;font-variant-numeric:tabular-nums;opacity:.9}
 .now-playing .np-l2{color:#fff4e0}.now-playing .np-l2 b{color:var(--hero);text-shadow:0 0 6px var(--accent-glow);text-transform:uppercase}
 .now-playing .np-l3{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);text-shadow:0 0 6px #ff8a3d88}
-@media (max-width:700px){header>.field.np-field{order:5;flex-basis:100%}.now-playing{max-width:none;width:100%}}
+@media (max-width:700px){.now-playing-group{order:5;flex-basis:100%}.now-playing-group .np-field{flex:1;min-width:0}.now-playing{max-width:none;width:100%}}
 .top-metro{position:fixed;left:0;right:0;top:0;height:5px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;z-index:200;pointer-events:none}
 .top-metro i{background:color-mix(in srgb,var(--bc) 22%,#0000);transition:background .05s}.top-metro i.on{background:var(--bc);box-shadow:0 0 8px var(--bc)}
 body{padding-top:5px}
@@ -629,6 +628,7 @@ body{padding-top:5px}
 .now-playing.counting .np-state{color:#14e0ff!important}
 .ns-last{padding:8px 4px 4px}.ns-last .ns-go{width:100%;justify-content:center;min-height:42px;font-size:14px}
 .sec-rand{display:flex;gap:6px}.sec-rand .sec-loop{flex:1}.sec-undo{border-color:var(--accent-glow)!important;color:#ffcf9a!important;font-weight:700;white-space:nowrap}
+.sec .rel.linked{color:#7dd3fc;font-weight:700}
 .a-more{font-size:16px;line-height:1;min-width:34px;min-height:30px}.a-link{color:#7dd3fc;border-color:#7dd3fc55}
 .add-part-menu{gap:4px}.ap-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--text);cursor:pointer;min-height:44px}.ap-opt small{color:var(--dim);font-size:11px}.ap-opt:hover,.ap-opt.on{border-color:var(--accent)}.ap-list{display:flex;flex-direction:column;gap:2px;padding:2px 0 6px 8px;overflow:auto;max-height:240px}
 .act-menu .pk-name:disabled{opacity:.35;cursor:not-allowed}
@@ -640,7 +640,7 @@ body{padding-top:5px}
   .dock-row{display:flex;align-items:center;gap:6px;min-width:0}
   .dock-row>*{flex:0 0 auto;order:0!important}
   header .grooves-field,header .examples-field{display:none}
-  .dock-file #examplesBtn{height:40px;min-width:46px;justify-content:center;padding:0 10px}.dock-file #examplesBtn .ex-l,.dock-file #examplesBtn .caret{display:none}
+  .dock-file #examplesBtn{height:40px;min-width:0;justify-content:center;padding:0 7px;font-size:11px}.dock-file #examplesBtn .ex-ico,.dock-file #examplesBtn .caret{display:none}
   #dockRow{align-items:flex-start}
   .dock-row .transport-cluster{width:138px;flex:0 0 138px;gap:3px}
   .dock-row .transport-buttons{gap:3px}
@@ -666,8 +666,7 @@ body{padding-top:5px}
   header{position:relative;padding:8px 10px;gap:6px 8px}
   header .logo{flex:1 1 0;min-width:0;margin-right:0;font-size:15px}
   header .logo .app-ver{display:inline}
-  .studio-actions{order:0}
-  .studio-actions .studio-settings>summary{width:44px;height:44px}
+  .now-playing-group .studio-settings>summary{width:44px;height:44px}
   .creation-actions{flex-basis:100%}
   header .hdr-row2{margin-top:0;padding-top:4px;gap:6px}
   #newGrooveBtn.jbx,#newVibeBtn.jbx,#newSongBtn.jbx{flex:1 1 0;width:auto;height:44px;font-size:13px}#newGrooveBtn br,#newVibeBtn br,#newSongBtn br{display:none}
@@ -694,8 +693,24 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-09</span></span></div>
+  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-10</span></span></div>
+  <div class="now-playing-group">
+    <details class="studio-settings">
+      <summary class="btn" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
+      <div class="studio-settings-panel">
+        <button id="preferSynth" class="synth-tog" role="switch" aria-checked="false" title="Prefer synths: swap instruments for synth sounds and drum machines where possible (new songs and grooves use them too)"><span class="st-knob"></span><span class="st-l">Prefer synths</span></button>
+        <div class="field">
+          <label for="swing">Swing</label>
+          <div class="hslider"><input id="swing" type="range" min="0" max="0.3" step="0.01" value="0" style="width:90px;--c:var(--accent)"><output id="swingOut">0</output></div>
+        </div>
+        <div class="field">
+          <label for="metroVol">Click track</label>
+          <label class="click-widget" title="Click track"><span class="cw-ico">🔈</span><select id="metroVol" class="metro-vol" aria-label="Click track"><option value="0">Click off</option><option value="25">Click 25%</option><option value="50">Click 50%</option><option value="75">Click 75%</option><option value="100">Click 100%</option><option value="solo">Click only (instruments muted)</option></select></label>
+        </div>
+      </div>
+    </details>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
+  </div>
   <div class="creation-actions">
     <button id="precountToggle" type="button" class="jbx" aria-pressed="false" aria-label="Precount" title="Toggle the four-beat count for the next playback start">Precount <span class="precount-value">Off</span></button>
     <button id="newVibeBtn" class="new-song-btn jbx" title="Generate and play a synth song in a random genre">Vibe <br>Synth</button>
@@ -727,31 +742,8 @@ body{padding-top:5px}
       <button id="vibeOpen" class="vibe-open" aria-haspopup="dialog" title="Open the eight-ring tempo display">Rings</button>
     </div>
   </div>
-  <div class="studio-actions">
-    <details class="studio-settings">
-      <summary class="btn" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
-      <div class="studio-settings-panel">
-        <button id="preferSynth" class="synth-tog" role="switch" aria-checked="false" title="Prefer synths: swap instruments for synth sounds and drum machines where possible (new songs and grooves use them too)"><span class="st-knob"></span><span class="st-l">Prefer synths</span></button>
-        <div class="field">
-          <label for="swing">Swing</label>
-          <div class="hslider"><input id="swing" type="range" min="0" max="0.3" step="0.01" value="0" style="width:90px;--c:var(--accent)"><output id="swingOut">0</output></div>
-        </div>
-        <div class="field">
-          <label for="metroVol">Click track</label>
-          <label class="click-widget" title="Click track"><span class="cw-ico">🔈</span><select id="metroVol" class="metro-vol" aria-label="Click track"><option value="0">Click off</option><option value="25">Click 25%</option><option value="50">Click 50%</option><option value="75">Click 75%</option><option value="100">Click 100%</option><option value="solo">Click only (instruments muted)</option></select></label>
-        </div>
-      </div>
-    </details>
-  </div>
   <div id="presetHolder" hidden><select id="preset" class="ui" aria-label="Load section preset"></select></div>
   <div class="hdr-row2">
-  <div class="field examples-field" style="position:relative"><label>Examples</label>
-    <button id="examplesBtn" class="btn menu-btn examples-btn" aria-haspopup="true" aria-expanded="false" title="Examples: classical pieces, arranged and ready to play"><span class="ex-ico">🎻</span><span class="ex-l"> Examples</span><span class="caret">▾</span></button>
-    <div id="examplesPanel" class="saves-panel" hidden>
-      <div class="pk-grp">Examples · classical music</div>
-      <div id="examplesList"></div>
-    </div>
-  </div>
   <div class="field grooves-field" style="position:relative"><label>My Grooves <span id="savesCount" class="hint"></span></label>
     <div style="display:flex;gap:6px">
       <button id="savesBtn" class="btn menu-btn" aria-haspopup="true" aria-expanded="false" title="My Grooves: open a saved groove or an example"><span id="songName" class="song-name"></span><span class="caret">▾</span></button>
@@ -770,6 +762,13 @@ body{padding-top:5px}
         <button id="saveNew" class="btn primary">💾 Save</button>
       </div>
       <div id="saveHint" class="hint"></div>
+    </div>
+  </div>
+  <div class="field examples-field" style="position:relative"><label>Example Songs</label>
+    <button id="examplesBtn" class="btn menu-btn examples-btn" aria-haspopup="true" aria-expanded="false" title="Example Songs: classical pieces, arranged and ready to play"><span class="ex-ico">🎻</span><span class="ex-l">Example Songs</span><span class="caret">▾</span></button>
+    <div id="examplesPanel" class="saves-panel" hidden>
+      <div class="pk-grp">Example Songs · classical music</div>
+      <div id="examplesList"></div>
     </div>
   </div>
   <div class="spacer"></div>
@@ -1008,7 +1007,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-09'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-10'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -1974,21 +1973,50 @@ function ensureParts(s){
 // the song in playing order: [{i: section index, occ: arrangement position}]
 function playOrder(s=state){const out=[];(s.arrangement||[]).forEach((pid,occ)=>s.sections.forEach((sec,i)=>{if(sec.part===pid)out.push({i,occ});}));return out.length?out:[{i:s.cur||0,occ:0}];}
 const partOf=(sec,s=state)=>s.parts?.find(p=>p.id===sec.part);
+function linkedSource(section,sections=state.sections){
+  return section?.linkTo?sections.find(candidate=>candidate.id===section.linkTo&&!candidate.linkTo):null;
+}
+function shareSectionMusic(from,to){
+  to.tracks=from.tracks;
+  to.prog=from.prog;
+  to.style=from.style;
+  to.transition=from.transition;
+}
+function restoreSectionLinks(song){
+  const roots=new Map(song.sections.filter(section=>!section.linkTo).map(section=>[section.id,section]));
+  for(const section of song.sections){
+    if(!section.linkTo)continue;
+    const source=roots.get(section.linkTo);
+    if(source)shareSectionMusic(source,section);
+    else delete section.linkTo;
+  }
+}
 function ensureSections(s){
   if(!Array.isArray(s.sections)||!s.sections.length)s.sections=[{id:'s'+Date.now().toString(36),name:'1',repeat:4,prog:s.prog,tracks:s.tracks||[]}];
   s.sections.forEach((x,i)=>{if(!x.color)x.color=SEC_COLORS[i%SEC_COLORS.length];if(!x.fam){x.fam=String(x.name||'1');x.famSig=null;x.ver=null;}if(/^[A-P]$/.test(x.fam)){x.fam=String(x.fam.charCodeAt(0)-64);if(!x.renamed)x.name=x.fam;}if(x.famSig==null||(!x.ver&&x.famSig.includes('"color"')))x.famSig=secSig(x);});
   s.cur=Math.min(Math.max(0,s.cur|0),s.sections.length-1);
-  ensureParts(s);wordifySections(s);
+  ensureParts(s);wordifySections(s);restoreSectionLinks(s);
   for(const sec of s.sections)sec.repeat=Math.max(1,Math.min(MAX_REPEAT,sec.repeat|0||1));
   for(const sec of s.sections){const m=/^m(\d*)$/.exec(sec.ver||'');if(m)sec.ver='M'+((+m[1]||0)+1);} // old m, m1 → M1, M2
   s.tracks=s.sections[s.cur].tracks;s.prog=s.sections[s.cur].prog||s.prog;
   return s;
 }
-function syncSection(){const sec=state.sections?.[state.cur];if(sec){sec.tracks=state.tracks;sec.prog=state.prog;}}
+function syncSection(){
+  const section=state.sections?.[state.cur];
+  if(!section)return;
+  section.tracks=state.tracks;
+  section.prog=state.prog;
+  const source=linkedSource(section);
+  if(source)shareSectionMusic(section,source);
+  restoreSectionLinks(state);
+}
 function serializeState(){syncSection();const{tracks,...rest}=state;return JSON.stringify(rest);} // tracks live in sections
 function normalizeState(s,freshIds){
   ensureSections(s);
-  for(const sec of s.sections)sec.tracks.forEach(t=>{t.fx=Object.assign(baseFx(),t.fx);t.mods=Object.assign(baseMods(),t.mods);
+  const seenTracks=new Set();
+  for(const sec of s.sections)sec.tracks.forEach(t=>{
+    if(seenTracks.has(t))return;
+    seenTracks.add(t);t.fx=Object.assign(baseFx(),t.fx);t.mods=Object.assign(baseMods(),t.mods);
     if(freshIds)t.id=uid++;else uid=Math.max(uid,t.id+1);
     for(const k of['wave','sound'])if(RETIRED[t[k]])t[k]=RETIRED[t[k]];});
   s.tracks=s.sections[s.cur].tracks;
@@ -2478,7 +2506,7 @@ document.getElementById('runStart').onclick=goToStart;
 let evalTimer=null;
 function changed(structural){
   vibeNeedsDraw=true;
-  if(state.sections){syncSection();updateVersion(state.sections[state.cur]);}
+  if(state.sections){syncSection();const sec=state.sections[state.cur];updateVersion(linkedSource(sec)||sec);}
   if(structural)render();else if(state.sections&&state.sections.length>1&&!document.querySelector('#sections input'))renderSections(); // keep '= A' / 'edited' labels current
   if(!customCode){codeEl.value=genCode();paintCode();updateShareLink(codeEl.value);}
   else if(Date.now()-(changed._warned||0)>6000){changed._warned=Date.now();toast('Not heard yet — your hand-edited code is playing',{label:'Use the sequencer',fn:()=>document.getElementById('resync').click()});}
@@ -3099,6 +3127,29 @@ function startSectionDrag(e,box,i,onDrop){
   };
   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 }
+function copySection(index,linked){
+  const sections=state.sections;
+  const section=sections[index];
+  const label=secLabels(sections)[index];
+  pushUndo(linked?'link section':'duplicate section');
+  const source=linkedSource(section)||section;
+  const copy={...JSON.parse(JSON.stringify(section)),id:newId('s')};
+  delete copy.linkTo;
+  if(linked){
+    const name=nextSectionNumber(sections);
+    Object.assign(copy,{linkTo:source.id,name,fam:name,renamed:false,ver:null,famSig:null});
+    shareSectionMusic(source,copy);
+    copy.famSig=secSig(copy);
+  }else{
+    copy.tracks.forEach(track=>track.id=uid++);
+  }
+  sections.splice(index+1,0,copy);
+  state.cur=index+1;
+  state.tracks=copy.tracks;
+  state.prog=copy.prog||state.prog;
+  changed(true);
+  toast(linked?'Linked to '+secLabels(sections)[sections.indexOf(source)]:'Duplicated '+label,undoAction);
+}
 function renderSections(){
   document.getElementById('songLine').innerHTML='';
   const el=document.getElementById('sections');el.innerHTML='';lastSecMark='';metroBeat=-1; // redraw the 'playing' marker on the new chips
@@ -3118,11 +3169,13 @@ function renderSections(){
     const stop=f=>e=>{e.stopPropagation();f();};
     const kin=i!==state.cur&&sec.fam===secs[state.cur].fam;
     const twins=labels.filter(l=>l===labels[i]).length;
-    const relText=isModified(sec)?`modified from ${parentLabel(sec)}`:twins>1?`${twins}× in song`:'';
+    const source=linkedSource(sec);
+    const linkedName=source?labels[secs.indexOf(source)]:null;
+    const relText=linkedName?'Linked – '+linkedName:isModified(sec)?`modified from ${parentLabel(sec)}`:twins>1?`${twins}× in song`:'';
     const box=h('div',{class:'sec'+(i===state.cur?' sel':'')+(kin?' kin':''),'data-i':i,style:`--sc:${partOf(sec)?.color||sec.color}`,title:'Click to edit · drag to reorder',onclick:()=>{if(box.__dragged)return;if(i!==state.cur)selectSection(i);}},
       h('div',{class:'top'},nm,h('span',{class:'bar'})),
       h('div',{class:'sec-metro',title:'Beats and bars of this section while it plays'},h('span',{class:'mb'},h('i'),h('i'),h('i'),h('i')),h('span',{class:'mp'},...Array.from({length:Math.min(sec.repeat,16)},()=>h('i')))),
-      relText?h('span',{class:'rel'+(isModified(sec)?' edited':''),title:isModified(sec)?`Changed from ${parentLabel(sec)}`:`Identical copies share the name ${labels[i]} — edit one and it becomes ${labels[i]}-M1`},relText):null,
+      relText?h('span',{class:'rel'+(linkedName?' linked':isModified(sec)?' edited':''),title:linkedName?'Edits are shared with '+linkedName:isModified(sec)?`Changed from ${parentLabel(sec)}`:`Identical copies share the name ${labels[i]} — edit one and it becomes ${labels[i]}-M1`},relText):null,
       h('div',{class:'rep',title:'How many bars this section plays before the next one'},
         h('button',{class:'mini',onclick:stop(()=>{sec.repeat=Math.max(1,sec.repeat-1);changed(true);})},'−'),
         h('b',{},'×'+sec.repeat),
@@ -3132,7 +3185,8 @@ function renderSections(){
         h('button',{class:'mini',title:'Rename',onclick:startRename},'✎'),
         h('button',{class:'mini',title:'Move earlier',disabled:vis.indexOf(i)===0,onclick:stop(()=>moveSection(i,vis.indexOf(i)-1))},'◀'),
         h('button',{class:'mini',title:'Move later',disabled:vis.indexOf(i)===vis.length-1,onclick:stop(()=>moveSection(i,vis.indexOf(i)+1))},'▶'),
-        h('button',{class:'mini',title:'Duplicate exactly (same name until you change it)',onclick:stop(()=>{syncSection();const c=JSON.parse(JSON.stringify(sec));c.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);c.tracks.forEach(t=>t.id=uid++);secs.splice(i+1,0,c);state.cur=i+1;state.tracks=c.tracks;state.prog=c.prog;changed(true);toast(`Duplicated ${labels[i]}`);})},'⧉'),
+        h('button',{class:'mini',title:'Duplicate section as an independent copy','aria-label':`Duplicate section ${labels[i]}`,onclick:stop(()=>copySection(i,false))},'⧉'),
+        h('button',{class:'mini',title:'Add a new section linked to this music','aria-label':`Link section ${labels[i]} to a new section`,onclick:stop(()=>copySection(i,true))},'🔗'),
         h('button',{class:'mini',title:'Delete section',disabled:secs.length===1,onclick:stop(()=>removeSection(i))},'✕')));
     box.onpointerdown=e=>startSectionDrag(e,box,i);
     el.append(box);
@@ -4001,7 +4055,14 @@ function loadClassical(k){autoOpenFor=null;openPart=null;if(playing)pendingLead=
 function removeSection(i){
   const secs=state.sections;if(secs.length<2)return;
   const name=secLabels(secs)[i];pushUndo(`delete section ${name}`);syncSection();
-  const pid=secs[i].part;secs.splice(i,1);
+  const section=secs[i],pid=section.part;
+  const followers=secs.filter(candidate=>candidate.linkTo===section.id);
+  if(followers.length){
+    const [replacement,...rest]=followers;
+    delete replacement.linkTo;
+    rest.forEach(candidate=>candidate.linkTo=replacement.id);
+  }
+  secs.splice(i,1);
   if(!secs.some(x=>x.part===pid)){state.parts=state.parts.filter(p=>p.id!==pid);state.arrangement=state.arrangement.filter(x=>x!==pid);}
   ensureParts(state);
   state.cur=Math.min(i,secs.length-1);if(secs[state.cur].part!==pid&&secs.some(x=>x.part===pid))state.cur=secs.findIndex(x=>x.part===pid);
@@ -4045,7 +4106,7 @@ function copyPart(pid,afterOcc){
   pushUndo(`copy ${src.name}`);
   const np={id:newId('p'),name:src.name,color:src.color};
   const secs=state.sections.filter(x=>x.part===pid);
-  const clones=secs.map(x=>{const c=JSON.parse(JSON.stringify(x));c.id=newId('s');c.part=np.id;c.tracks.forEach(t=>t.id=uid++);return c;});
+  const clones=secs.map(x=>{const c=JSON.parse(JSON.stringify(x));c.id=newId('s');c.part=np.id;delete c.linkTo;c.tracks.forEach(t=>t.id=uid++);return c;});
   state.sections.splice(state.sections.indexOf(secs[secs.length-1])+1,0,...clones);
   state.parts.splice(state.parts.indexOf(src)+1,0,np);
   const at=afterOcc==null?state.arrangement.length:afterOcc+1;state.arrangement.splice(at,0,np.id);
@@ -4146,7 +4207,7 @@ function renderArrangement(labels){
         h('b',{},String(sec.repeat)),
         h('button',{class:'abs-b','aria-label':`More bars in section ${labels[i]}`,disabled:sec.repeat>=MAX_REPEAT,onpointerdown:e=>e.stopPropagation(),onclick:e=>{e.stopPropagation();pushUndo('bars');sec.repeat=Math.min(MAX_REPEAT,sec.repeat+1);changed(true);}},'+'))).filter(Boolean),
       h('span',{class:'bar'}),h('span',{class:'aprog'}),h('span',{class:'ab queue-tag',hidden:true},'Queued'),
-      state.arrangement.filter(x=>x===pid).length>1?h('span',{class:'ab a-link',title:'Linked repeat: this part plays more than once, and editing it changes every occurrence'},'🔗 linked'):null,
+      state.arrangement.filter(x=>x===pid).length>1?h('span',{class:'ab a-link',title:'Linked repeat: this part plays more than once, and editing it changes every occurrence'},'Linked – '+pt.name):null,
       h('button',{class:'ax a-more',title:`${pt.name}: Move Up / Move Down, Duplicate, Repeat, Rename, Remove`,'aria-label':`${pt.name} part actions`,'aria-haspopup':'menu','aria-expanded':'false',onpointerdown:e=>e.stopPropagation(),onclick:e=>{e.stopPropagation();partActions(e.currentTarget,pid,occ);}},'⋯'));
     nm.onclick=e=>{if(pid!==curPart)return; e.stopPropagation();partTypeMenu(nm,pt);};
     nm.ondblclick=e=>{e.stopPropagation();const inp=h('input',{class:'small-in',value:pt.name,maxlength:20,style:'width:90px'});
@@ -4564,7 +4625,7 @@ function songForLink(input){
   if(parts.some(part=>!part.id)||new Set(parts.map(part=>part.id)).size!==parts.length)throw Error('Invalid parts');
   const sections=input.sections.map(sec=>{
     if(!Array.isArray(sec.tracks)||sec.tracks.length>64)throw Error('Invalid tracks');
-    return {id:id(sec.id),part:id(sec.part),name:songLinkText(sec.name),fam:songLinkText(sec.fam),
+    return {id:id(sec.id),part:id(sec.part),linkTo:id(sec.linkTo)||undefined,name:songLinkText(sec.name),fam:songLinkText(sec.fam),
       renamed:!!sec.renamed,style:style(sec.style),repeat:Math.round(songLinkNumber(sec.repeat,1,1,MAX_REPEAT)),
       prog:prog(sec.prog),tracks:sec.tracks.map(songLinkTrack),
       transition:['drop-gap','drum-fill','soften'].includes(sec.transition)?sec.transition:null};
@@ -4646,7 +4707,7 @@ window.addEventListener('hashchange',openSharedSong);
 /* ---------- phone dock + views; laptop keeps the same controls in the header ---------- */
 {
   const dockRow=document.getElementById('dockRow');
-  const moving=[document.getElementById('transportCluster'),document.querySelector('.tempo-field'),document.getElementById('examplesBtn'),document.getElementById('savesBtn'),document.getElementById('saveBtn')];
+  const moving=[document.getElementById('transportCluster'),document.querySelector('.tempo-field'),document.getElementById('savesBtn'),document.getElementById('saveBtn'),document.getElementById('examplesBtn')];
   const homes=moving.map(el=>{const m=document.createComment('home');el.before(m);return m;});
   const mq=matchMedia('(max-width:700px)');
   const panels=[savesPanel,savePanel],pHome=document.getElementById('saveBtn').parentElement.parentElement,exHome=document.querySelector('.examples-field');
