@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-29-01">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-29-02">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -292,6 +292,9 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 .genre-row{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}.genre-row .pk-grp{padding:0;margin:0}.genre-sel{flex:1}
 .creation-actions,.studio-actions{display:flex;align-items:center;gap:6px;min-width:0}
 .creation-actions{order:1}
+@media (min-width:701px){
+  header > :is(.creation-actions,#play,#playStart,#repeatBtn){margin-top:14px}
+}
 .studio-actions{order:3}
 .studio-settings>summary{display:list-item;list-style-position:inside;cursor:pointer}
 .studio-settings-panel{position:absolute;top:calc(100% + 6px);right:10px;z-index:1;
@@ -562,7 +565,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-29-01</span></span></div>
+  <div class="logo"><div class="logo-name">strudel<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-29-02</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
@@ -813,7 +816,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-29-01'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-29-02'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -1455,16 +1458,27 @@ function cloneTracks(ts){return ts.map(t=>{const c=JSON.parse(JSON.stringify(t))
 const isDrumish=t=>t.type==='drum'||(t.type==='pattern'&&t.mode==='s');
 function partTracks(kind,base,ctx,S){
   const progs=(S?.progs||PROGS).filter(pr=>pr.join()!==ctx.prog.join());const other=()=>progs.length?pick(progs):null;
-  const drop=(ts,f)=>ts.filter(t=>!f(t));
+  const reduce=(ts,keep)=>{const selected=ts.filter(keep);return selected.length?selected:ts.slice(0,1);};
+  const role=t=>isDrumish(t)?'drums':inferRole(t);
+  const pulse=t=>t.type==='drum'&&/^(bd|sd|rim|cp)$/.test(t.sound||'');
+  const lightDrums=t=>isDrumish(t)&&/^(hh|sh|rd|oh|cr)$/.test(t.sound||'');
+  const texture=t=>['chords','pad','power','arp'].includes(role(t));
   switch(kind){
-    case 'Intro':{const ts=drop(cloneTracks(base),t=>(isDrumish(t)&&!/^(hh|sh|rd|oh|cr)$/.test(t.sound||''))||inferRole(t)==='lead'||(t.type==='synth'&&inferRole(t)==='bass'));return{tracks:ts.length?ts:cloneTracks(base).slice(0,2),repeat:4};}
-    case 'Verse':return{tracks:cloneTracks(base),repeat:4};
-    case 'Pre-chorus':case 'Build':return{tracks:drop(varySection(base,ctx,null),t=>t.type==='drum'&&t.sound==='bd'),repeat:4};
+    case 'Intro':return{tracks:reduce(cloneTracks(base),t=>texture(t)||lightDrums(t)).slice(0,3),repeat:4};
+    case 'Verse':{
+      const tracks=reduce(cloneTracks(base),t=>!['lead','arp'].includes(role(t)));
+      if(tracks.length===base.length&&tracks.length>3){
+        const accent=tracks.findIndex(t=>role(t)==='pad'||lightDrums(t));
+        if(accent>=0)tracks.splice(accent,1);
+      }
+      return{tracks,repeat:4};
+    }
+    case 'Pre-chorus':case 'Build':return{tracks:reduce(varySection(base,ctx,null),t=>!pulse(t)&&role(t)!=='lead'),repeat:4};
     case 'Chorus':case 'Drop':{const pr=chance(.5)?relatedProg(ctx.prog):other();return{tracks:varySection(base,{...ctx,fresh:chance(.5)},pr),repeat:4,prog:pr};}
-    case 'Bridge':{const pr=other();return{tracks:drop(varySection(base,ctx,pr),t=>t.type==='drum'&&t.sound==='bd'),repeat:4,prog:pr};}
-    case 'Break':return{tracks:drop(varySection(base,ctx,null),isDrumish),repeat:4};
-    case 'Solo':{const ts=varySection(base,ctx,null);if(!ts.some(t=>inferRole(t)==='lead')){const sp=(S?.parts||[]).find(p=>p.role==='lead')||GENERIC_PARTS.lead;ts.push(genPartTrack({...sp,opt:0},ctx));}return{tracks:ts,repeat:8};}
-    case 'Ending':return{tracks:drop(cloneTracks(base),t=>inferRole(t)==='lead'),repeat:4};
+    case 'Bridge':{const pr=other();return{tracks:reduce(varySection(base,ctx,pr),t=>!isDrumish(t)&&role(t)!=='bass'),repeat:4,prog:pr};}
+    case 'Break':case 'Interlude':return{tracks:reduce(varySection(base,ctx,null),t=>texture(t)||lightDrums(t)).slice(0,3),repeat:4};
+    case 'Solo':{const ts=reduce(varySection(base,ctx,null),t=>role(t)!=='arp');if(!ts.some(t=>role(t)==='lead')){const sp=(S?.parts||[]).find(p=>p.role==='lead')||GENERIC_PARTS.lead;ts.push(genPartTrack({...sp,opt:0},ctx));}return{tracks:ts,repeat:8};}
+    case 'Ending':return{tracks:reduce(cloneTracks(base),texture).slice(0,2),repeat:4};
     default:return{tracks:varySection(base,ctx,null),repeat:4};
   }
 }
@@ -1534,11 +1548,15 @@ function genSong(name,opts={}){
     const short=pn==='Intro'||pn==='Ending';
     const n=short?1:(pn==='Verse'||pn==='Chorus'||pn==='Drop'||pn==='Theme')&&mode!=='simple'?(mode==='complex'?3:2):1;
     const lens=short?[partBars(name,pn,mode)]:Array.from({length:n},()=>sectionBars(name,mode));
-    let prev={tracks:a.tracks,prog:a.prog||ctx.prog};
+    const prog=a.prog||ctx.prog;
+    const variationIndex=a.tracks.findIndex(t=>t.type==='synth'&&['lead','arp','chords','power','pad'].includes(inferRole(t)));
     for(let k=0;k<n;k++){
-      const tracks=k===0?a.tracks:varySection(prev.tracks,{...ctx,prog:prev.prog},null);
-      const sec={id:newId('s'),style:name,name:String(num),fam:String(num++),repeat:Math.max(1,Math.round(lens[k])),prog:prev.prog,tracks,part:pt.id};
-      sections.push(sec);prev=sec;
+      const tracks=k===0?a.tracks:cloneTracks(a.tracks);
+      if(k>0&&variationIndex>=0){
+        const source=a.tracks[variationIndex];
+        tracks[variationIndex]=varySection([source],{...ctx,prog},null)[0];
+      }
+      sections.push({id:newId('s'),style:name,name:String(num),fam:String(num++),repeat:Math.max(1,Math.round(lens[k])),prog,tracks,part:pt.id});
     }
     // Rush-style bridge: an odd-meter feel (12 steps a bar instead of 16)
     if(mode==='complex'&&pn==='Bridge')for(const t of sections[sections.length-1].tracks){if(t.type==='drum'){t.steps=12;}else if(t.type==='synth'){t.steps=12;}}
@@ -3718,7 +3736,11 @@ document.getElementById('newSongBtn').onclick=e=>{
   // Genre
   const gs=h('select',{class:'ui ng-genre ns-genre','aria-label':'Genre'},h('option',{value:''},'Any genre (random)'),...randomStyles().map(k=>h('option',{value:k},k)));
   gs.value=chosenGenre()||'';gs.onclick=ev=>ev.stopPropagation();gs.onchange=()=>{prefs.grooveGenre=gs.value||null;savePrefs();};
-  box.append(row('Genre',gs));
+  const randomGenre=h('button',{class:'btn',title:'Pick a genre for this song',onclick:()=>{
+    gs.value=randomStyleName(gs.value);
+    gs.onchange();
+  }},'Random genre');
+  box.append(row('Genre',gs,randomGenre));
   // Generated or Empty
   const kind=h('div',{class:'gm-shape ns-kind',role:'radiogroup','aria-label':'Generated or empty'});
   const KIND=[['gen','Generated','Music written for you in the genre'],['empty','Empty','The genre’s parts and instruments, with no notes yet']];
