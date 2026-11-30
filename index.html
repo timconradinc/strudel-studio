@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Struedel Sequencer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-08">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -123,12 +123,27 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .vibe-track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vibe-track::before{content:'●';color:var(--track-color);margin-right:5px}
 .vibe-level{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
-.perform-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.perform-tools .btn,.perform-tools select{min-height:44px}
-#performanceDialog{width:min(680px,calc(100% - 16px))}
-#performanceDialog .pads{max-width:480px;margin-inline:auto}
-#performanceDialog .pads-caret{display:none}
-#performanceDialog .pads-head{position:static}
+.perform-tools{display:grid;gap:5px;margin:6px 0}
+.perform-part{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+.perform-adjustments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.perform-stepper{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;border:1px solid var(--line);border-radius:7px;text-align:center}
+.perform-stepper output{font:700 12px var(--mono);white-space:nowrap}
+.perform-stepper button{padding:0;justify-content:center;font-size:17px}
+.perform-tools .btn,.perform-tools select,#performanceDialog .vibe-head .btn{min-height:44px}
+#performanceDialog{width:min(430px,calc(100% - 12px));padding:8px}
+#performanceDialog .vibe-head{gap:5px;flex-wrap:nowrap}
+#performanceDialog .vibe-head .btn{padding-inline:7px}
+#performanceDialog .pads{max-width:330px;margin-inline:auto;gap:5px}
+#performanceDialog .pads-caret,#performanceDialog #padPerform,#performanceDialog .pads-title,#performanceDialog .pads-hint{display:none}
+#performanceDialog .pads-box{padding:5px 6px 8px}
+#performanceDialog .pads-head{position:static;margin:0;gap:5px}
+#performanceDialog .pad-guide{padding:4px 0}
+#performanceDialog .pad-timing{margin:4px 0}
+#performQueueStatus:empty{display:none}
+@media(max-width:360px){
+  #performanceDialog .vibe-head h2{font-size:15px}
+  #performanceDialog .vibe-head .btn{font-size:11px;padding-inline:4px}
+}
 .song-link-input{width:100%;min-height:44px;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:8px}
 .arr-chip.queued{outline:2px dashed var(--accent);outline-offset:2px}
 .queue-tag{color:#ffdca4;font-weight:700}
@@ -171,14 +186,21 @@ header{position:sticky;top:5px;z-index:20;display:flex;align-items:center;gap:10
 .hslider output{font-family:var(--mono);min-width:30px;text-align:right;color:var(--dim)}
 select.ui{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 8px;outline:none}
 .spacer{flex:1}
-.logo{order:0}#play{order:1}#playStart{order:1}#repeatBtn{order:1}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}header>.field.np-field{order:2}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
+.logo{order:0}#pauseBtn{order:1}.play-start:disabled{opacity:.35;cursor:default}header>.field.np-field{order:2}header>.field,header>.spacer,header>.status,header>#openStrudel,header>.hdr-rest{order:3}
 .btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--text);white-space:nowrap}
 .btn:hover{border-color:var(--line2);background:var(--panel2)}
 .btn.primary{background:#ff8a3d1a;border-color:#ff8a3d66;color:#ffc59c}
 .disclaimer{max-width:1100px;margin:28px auto 90px;padding:12px 16px;border:1px dashed var(--line2);border-radius:10px;font-size:12px;line-height:1.5;color:var(--dim);text-align:center}.disclaimer b{color:var(--text)}.disclaimer a{color:var(--accent)}
 .hdr-row2{order:9;flex-basis:100%;display:flex;align-items:flex-end;gap:12px 14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
-.status{font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;align-items:center;gap:6px}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--faint);display:inline-block}
+.transport-cluster{order:1;display:grid;gap:5px;min-width:0}
+.transport-buttons{display:flex;align-items:center;gap:5px}
+.transport-buttons #playStart,.transport-buttons #repeatBtn{margin-left:0}
+.transport-undo{height:60px;padding-inline:8px}
+.transport-undo:disabled{opacity:.45}
+.status{font:700 13px var(--mono);color:var(--text);background:var(--panel);border:1px solid var(--line2);
+  border-radius:6px;min-height:25px;padding:3px 6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.status span{min-width:0;text-align:center;overflow-wrap:anywhere}
+.status i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block}
 .status.ready i{background:var(--ok)} .status.error i{background:var(--err)} .status.loading i{background:var(--accent);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
 
@@ -393,7 +415,7 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
   #newGrooveBtn.jbx,#newVibeBtn.jbx,#newSongBtn.jbx{min-width:0}
 }
 @media (min-width:701px){
-  header > :is(.creation-actions,#play,#playStart,#repeatBtn){margin-top:14px}
+  header > .creation-actions{margin-top:14px}
 }
 .studio-actions{order:3;margin-left:auto}
 .studio-settings>summary{display:grid;place-items:center;width:32px;height:32px;padding:0;list-style:none;cursor:pointer}
@@ -403,7 +425,6 @@ details.cheat summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
   width:min(16rem,calc(100vw - 24px));padding:12px;display:grid;gap:10px;justify-items:start;
   background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 8px 24px #0008}
 .studio-settings-panel .field{width:100%;min-width:0}
-.studio-settings-panel #genreSel{width:100%}
 .studio-settings-panel .metro-vol{min-width:0;max-width:100%}
 .studio-settings-panel .click-widget{min-width:0;max-width:100%}
 
@@ -612,15 +633,22 @@ body{padding-top:5px}
 .add-part-menu{gap:4px}.ap-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--text);cursor:pointer;min-height:44px}.ap-opt small{color:var(--dim);font-size:11px}.ap-opt:hover,.ap-opt.on{border-color:var(--accent)}.ap-list{display:flex;flex-direction:column;gap:2px;padding:2px 0 6px 8px;overflow:auto;max-height:240px}
 .act-menu .pk-name:disabled{opacity:.35;cursor:not-allowed}
 @media (max-width:700px){
-  body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(194px + env(safe-area-inset-bottom))}
   .fab,.fab-start,.fab-pause,.show-code{display:none!important}
-  .toast{bottom:calc(172px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(196px + env(safe-area-inset-bottom))}
   .dock{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface-deep);backdrop-filter:blur(8px);border-top:1px solid var(--accent-glow);padding:6px 8px calc(4px + env(safe-area-inset-bottom));gap:6px}
   .dock-row{display:flex;align-items:center;gap:6px;min-width:0}
   .dock-row>*{flex:0 0 auto;order:0!important}
   header .grooves-field,header .examples-field{display:none}
   .dock-file #examplesBtn{height:40px;min-width:46px;justify-content:center;padding:0 10px}.dock-file #examplesBtn .ex-l,.dock-file #examplesBtn .caret{display:none}
-  .dock-row #play.jbx{width:50px;height:50px}.dock-row #playStart.jbx{width:40px;height:50px;margin-left:0}
+  #dockRow{align-items:flex-start}
+  .dock-row .transport-cluster{width:138px;flex:0 0 138px;gap:3px}
+  .dock-row .transport-buttons{gap:3px}
+  .dock-row #play.jbx{width:33px;height:44px}
+  .dock-row #playStart.jbx,.dock-row #repeatBtn.jbx{width:32px;height:44px;margin-left:0}
+  .dock-row .transport-undo{width:32px;height:44px;justify-content:center;padding:0;font-size:18px}
+  .dock-row .transport-undo span{display:none}
+  .dock-row .status{font-size:12px;padding-inline:3px;line-height:1.1}
   .dock-row .tempo-field{margin:0}.dock-row .tempo-field>label{display:none}
   .dock-row .tempo-box{height:50px;padding:0 2px;gap:0}.dock-row .tb-small,.dock-row .tb-side{display:none}
   .dock-row .tb-col button{min-width:30px;height:46px;font-size:18px}
@@ -639,7 +667,6 @@ body{padding-top:5px}
   header .logo{flex:1 1 0;min-width:0;margin-right:0;font-size:15px}
   header .logo .app-ver{display:inline}
   .studio-actions{order:0}
-  .studio-actions #undo{min-height:44px;padding:6px 8px}
   .studio-actions .studio-settings>summary{width:44px;height:44px}
   .creation-actions{flex-basis:100%}
   header .hdr-row2{margin-top:0;padding-top:4px;gap:6px}
@@ -647,14 +674,14 @@ body{padding-top:5px}
   main{display:block}
   #codeCol{min-height:0}
   body:not([data-view=tracks]) header{display:none}
-  body[data-view=tracks] #padsBox,body[data-view=tracks] #codeCol{display:none!important}
+  body[data-view=tracks] #tracksCol #padsBox,body[data-view=tracks] #codeCol{display:none!important}
   body[data-view=pads] #tracksCol>*:not(#padsBox),body[data-view=pads] #codeCol{display:none!important}
   body[data-view=pads] .pads-head{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
   body[data-view=pads] #recBtn{min-height:44px;min-width:90px;font-size:15px}
   body[data-view=chords] #tracksCol,body[data-view=code] #tracksCol{display:none!important}
   body[data-view=chords] #codeCol,body[data-view=code] #codeCol{display:block!important;padding-top:10px;position:static!important;top:auto;height:auto}
   body[data-view=code] .editor{height:calc(100vh - 330px - env(safe-area-inset-bottom));min-height:260px}
-  .arr-add{min-height:42px;padding:8px 14px}.arr-chip .ax{min-height:38px;min-width:40px}.abs-b{min-width:32px;min-height:32px}.dock-row #repeatBtn.jbx{width:40px;height:50px;margin-left:0}
+  .arr-add{min-height:42px;padding:8px 14px}.arr-chip .ax{min-height:38px;min-width:40px}.abs-b{min-width:32px;min-height:32px}
   #tracksCol{padding-bottom:16px}
   body[data-view=chords] #codeCol>*:not(#chordsBox){display:none!important}
   body[data-view=code] #chordsBox,body[data-view=code] #faq,body[data-view=code] #hideCode,body[data-view=code] #codeResize{display:none!important}
@@ -667,7 +694,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-08</span></span></div>
+  <div class="logo"><div class="logo-name"><span class="logo-edge" aria-hidden="true"></span> struedel sequencer <span class="logo-edge" aria-hidden="true"></span></div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-09</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="precountToggle" type="button" class="jbx" aria-pressed="false" aria-label="Precount" title="Toggle the four-beat count for the next playback start">Precount <span class="precount-value">Off</span></button>
@@ -675,11 +702,17 @@ body{padding-top:5px}
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
     <button id="newSongBtn" class="new-song-btn jbx" aria-haspopup="menu" aria-expanded="false" title="New Song: pick a genre, generated or empty, then Create Song">✚ New <br>song</button>
   </div>
-  <button id="play" class="jbx" title="Play / stop (Space)" aria-label="Play">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
-  </button>
-  <button id="playStart" class="play-start jbx" title="Rewind to the beginning of the song" aria-label="Rewind to the beginning"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="2.6" height="14" rx="1"/><path d="M8 12l11-7v14z"/></svg></button>
-  <button id="repeatBtn" class="jbx" aria-pressed="false" title="Repeat song: off — the song stops at the end" aria-label="Repeat song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+  <div id="transportCluster" class="transport-cluster">
+    <div class="transport-buttons">
+      <button id="play" class="jbx" title="Play / stop (Space)" aria-label="Play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <button id="playStart" class="play-start jbx" title="Rewind to the beginning of the song" aria-label="Rewind to the beginning"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="2.6" height="14" rx="1"/><path d="M8 12l11-7v14z"/></svg></button>
+      <button id="repeatBtn" class="jbx" aria-pressed="false" title="Repeat song: off — the song stops at the end" aria-label="Repeat song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+      <button id="undo" class="btn transport-undo" title="Nothing to undo" aria-label="Undo" disabled>↶ <span>Undo</span></button>
+    </div>
+    <div id="status" class="status loading" role="status"><i aria-hidden="true"></i><span>loading engine…</span></div>
+  </div>
   <div class="field tempo-field"><label>Tempo</label>
     <div class="tempo-box jbx">
       <div class="tb-col"><button data-bpm="-1" title="−1 BPM" aria-label="Slower by 1">−</button><button data-bpm="-10" title="−10 BPM" aria-label="Slower by 10" class="tb-small">−10</button></div>
@@ -698,10 +731,6 @@ body{padding-top:5px}
     <details class="studio-settings">
       <summary class="btn" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙</span></summary>
       <div class="studio-settings-panel">
-        <div class="field">
-          <label for="genreSel">Instrument set</label>
-          <select id="genreSel" class="ui" title="Instrument set: swaps the sounds in the current song to that genre's instruments. Notes, rhythms, arrangement and tempo stay." aria-label="Instrument set"></select>
-        </div>
         <button id="preferSynth" class="synth-tog" role="switch" aria-checked="false" title="Prefer synths: swap instruments for synth sounds and drum machines where possible (new songs and grooves use them too)"><span class="st-knob"></span><span class="st-l">Prefer synths</span></button>
         <div class="field">
           <label for="swing">Swing</label>
@@ -713,7 +742,6 @@ body{padding-top:5px}
         </div>
       </div>
     </details>
-    <button id="undo" class="btn" title="Nothing to undo" disabled>↶ Undo</button>
   </div>
   <div id="presetHolder" hidden><select id="preset" class="ui" aria-label="Load section preset"></select></div>
   <div class="hdr-row2">
@@ -747,7 +775,6 @@ body{padding-top:5px}
   <div class="spacer"></div>
   <button id="performanceOpen" class="btn" aria-haspopup="dialog">Perform</button>
   <button id="shareSong" class="btn">Copy song link</button>
-  <div id="status" class="status loading"><i></i><span>loading engine…</span></div>
   <a id="openStrudel" class="btn primary" href="https://strudel.cc" target="_blank" rel="noopener">Open in strudel.cc ↗</a>
   </div>
 </header>
@@ -800,7 +827,7 @@ body{padding-top:5px}
       <details class="faq-q"><summary>What does each part mean?</summary><dl id="faqParts"></dl></details>
       <details class="faq-q"><summary>Sections vs. parts</summary><p>Sections are the actual loops of music (Cedar, Drift…). Parts group sections into the song's structure. Click a part to see and edit its sections.</p></details>
       <details class="faq-q"><summary>What do names like Bob-M2-M1 mean?</summary><p>Copies of a section share its name. When you change a copy it becomes a modified version: Bob-M1, then Bob-M2 for the next one. Change a copy of Bob-M2 and it becomes Bob-M2-M1.</p></details>
-      <details class="faq-q"><summary>Starting a song</summary><p>🎲 <b>New Groove</b> makes a one-bar groove in a random style with one click. ✚ <b>New Song</b> makes a whole song: pick a Genre, choose Generated (music written for you) or Empty (the genre's parts and instruments, silent), switch on Prefer synths if you want synth sounds, and press <b>Create Song</b>; Song shape and Number of parts are under More options. <b>Instrument set</b> swaps the sounds in the current song to another genre's instruments — notes, rhythms, arrangement and tempo stay. To change one section, use 🎲 <b>Randomize section</b> beside it; an Undo button appears right there. Open classical pieces from 🎻 <b>Examples</b>, your saved songs from <b>My Grooves</b>, and keep your work with <b>Save</b>.</p></details>
+      <details class="faq-q"><summary>Starting a song</summary><p>🎲 <b>New Groove</b> makes a one-bar groove in a random style with one click. ✚ <b>New Song</b> makes a whole song: pick a Genre, choose Generated (music written for you) or Empty (the genre's parts and instruments, silent), switch on Prefer synths if you want synth sounds, and press <b>Create Song</b>; Song shape and Number of parts are under More options. To change one section, use 🎲 <b>Randomize section</b> beside it; an Undo button appears right there. Open classical pieces from 🎻 <b>Examples</b>, your saved songs from <b>My Grooves</b>, and keep your work with <b>Save</b>.</p></details>
       <details class="faq-q"><summary>How many grooves can I save?</summary><p>As many as you like. Grooves are saved in this browser, so there's no fixed limit — only your browser's storage. They don't sync to other devices.</p></details>
       <details class="faq-q"><summary>Why does the song stop at the end?</summary><p>Songs play once and stop. Turn on 🔁 Repeat song (the bar under + Add Part, or the loop button next to Play) to loop them. Single beats and 🔁 loop this section always loop.</p></details><details class="faq-q"><summary>Why does the editor jump between sections?</summary><p>While the song plays, the editor always shows the section that is playing, and the Song line highlights where you are. To work on one section while hearing it, use 🔁 loop this section.</p></details>
       <details class="faq-q"><summary>The metronome</summary><p>The bar above the pads shows the beat (yellow = beat 1). The small dots in each section show the beat and how many bars of that section have played; the green line under a part shows its progress. Pick a click volume (default 25%); the music drops to half volume while the click is on, and “click only” mutes the instruments.</p></details>
@@ -864,24 +891,31 @@ body{padding-top:5px}
   <button id="songLinkCopy" class="btn">Copy link</button>
 </dialog>
 <dialog id="performanceDialog" class="vibe-dialog" aria-labelledby="performanceTitle">
-  <div class="vibe-head"><h2 id="performanceTitle">Perform</h2><form method="dialog"><button class="btn">Close</button></form></div>
-  <div class="perform-tools">
+  <div class="vibe-head">
+    <h2 id="performanceTitle">Perform</h2>
     <button id="performPlay" class="btn primary">Play</button>
-    <button id="performRewind" class="btn">Rewind</button>
-    <button id="performBpmDown" class="btn" aria-label="Tempo down">BPM ↓</button>
-    <output id="performBpm"></output>
-    <button id="performBpmUp" class="btn" aria-label="Tempo up">BPM ↑</button>
+    <button id="performRewind" class="btn" aria-label="Rewind">↤</button>
+    <button id="performShare" class="btn" aria-label="Copy song link">Link</button>
+    <form method="dialog"><button class="btn">Close</button></form>
   </div>
   <div class="perform-tools">
-    <button id="performToneDown" class="btn" aria-label="Brightness down">Tone ↓</button>
-    <output id="performTone"></output>
-    <button id="performToneUp" class="btn" aria-label="Brightness up">Tone ↑</button>
-    <button id="performShare" class="btn">Copy song link</button>
-  </div>
-  <div class="perform-tools">
-    <select id="performPart" class="ui" aria-label="Song part"></select>
-    <button id="performQueue" class="btn">Go to part</button>
+    <div class="perform-part">
+      <select id="performPart" class="ui" aria-label="Song part"></select>
+      <button id="performQueue" class="btn">Go to part</button>
+    </div>
     <output id="performQueueStatus" aria-live="polite"></output>
+    <div class="perform-adjustments">
+      <div class="perform-stepper" role="group" aria-label="Tempo">
+        <button id="performBpmDown" class="btn" aria-label="Tempo down">↓</button>
+        <output id="performBpm"></output>
+        <button id="performBpmUp" class="btn" aria-label="Tempo up">↑</button>
+      </div>
+      <div class="perform-stepper" role="group" aria-label="Brightness">
+        <button id="performToneDown" class="btn" aria-label="Brightness down">↓</button>
+        <output id="performTone"></output>
+        <button id="performToneUp" class="btn" aria-label="Brightness up">↑</button>
+      </div>
+    </div>
   </div>
   <div id="performPads"></div>
 </dialog>
@@ -974,7 +1008,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-08'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-09'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -3718,7 +3752,7 @@ function syncPresetSel(){
   const txt=ok?st:(state.source?.kind==='example'?'Classical (example)':'custom');
   const sub=document.getElementById('styleNow');if(sub)sub.textContent=txt;
   if(st!==lastShownStyle){lastShownStyle=st;for(const el of [sub,document.getElementById('nowPlaying')]){if(!el)continue;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}try{if(!playing)updateNowPlaying(null);}catch(e){}}
-  presetEl.value='';presetEl.options[0].textContent='📥 Load section preset…';try{syncGenreSel();}catch(e){}
+  presetEl.value='';presetEl.options[0].textContent='📥 Load section preset…';
   presetEl.title=`Section style: ${txt} — pick a preset to replace this section with it (you can undo)`;
 }
 function applyNewState(s,msg){vibeAutoplayPending=false;autoOpenFor=null;openPart=null;if(playing)pendingLead=true;state=ensureSections(s);customCode=false;document.getElementById('banner').classList.remove('show');changed(true);syncPresetSel();if(msg)toast(msg);goToStart();}
@@ -4290,12 +4324,6 @@ function genFullSong(genre,vibe=false){
   toast(`🎵 New ${genre} song “${song.name}” · ${song.arrangement.length} parts, ${bars} bars, ${song.bpm} BPM`,undoAction);
   if(vibe)startVibe();
 }
-function syncGenreSel(){
-  const gs=document.getElementById('genreSel');if(!gs)return;
-  if(!gs.options.length){gs.append(h('option',{value:''},'Custom'),...randomStyles().map(k=>h('option',{value:k},k)));}
-  const st=secStyle(state.sections?.[state.cur]);gs.value=st&&STYLES[st]&&st!=='Classical'?st:'';
-  gs.options[0].textContent=state.source?.kind==='example'?'Classical (example)':'Custom';
-}
 // Changing Genre re-instruments the song: each track gets that genre's instrument for its role
 // (bass, chords, lead…) and drums get the genre's kits. Notes, rhythms, parts, tempo and key stay.
 function reinstrument(genre){
@@ -4322,8 +4350,6 @@ function reinstrument(genre){
   changed(true);syncPresetSel();
   toast(`🎸 Instruments now ${genre} — notes, rhythms, parts and tempo unchanged`,undoAction);
 }
-document.getElementById('genreSel').onchange=e=>{const g=e.target.value;if(g)reinstrument(g);else syncGenreSel();};
-syncGenreSel();
 // ✚ New song: an empty song to make your own — completely new, or set up in the style of a genre
 // (that genre's tempo, key, instruments and song parts, with every track empty). 🎲 Regenerate section can fill any part.
 function styledBlankSong(gIn){
@@ -4473,8 +4499,8 @@ function updatePerformance(c){
   }
   const put=(id,value)=>{const el=document.getElementById(id);if(el.textContent!==value)el.textContent=value;};
   put('performPlay',playing?'Pause':'Play');
-  put('performBpm',String(state.bpm));
-  put('performTone',(state.vibeBrightness??100)+'%');
+  put('performBpm',state.bpm+' BPM');
+  put('performTone','Tone '+(state.vibeBrightness??100)+'%');
   put('performQueue',queuedPart?'Cancel queue':playing&&songMode()?'Queue next bar':'Go to part');
 }
 document.getElementById('performanceOpen').onclick=openPerformance;
@@ -4620,12 +4646,12 @@ window.addEventListener('hashchange',openSharedSong);
 /* ---------- phone dock + views; laptop keeps the same controls in the header ---------- */
 {
   const dockRow=document.getElementById('dockRow');
-  const moving=[document.getElementById('playStart'),document.getElementById('play'),document.getElementById('repeatBtn'),document.querySelector('.tempo-field'),document.getElementById('examplesBtn'),document.getElementById('savesBtn'),document.getElementById('saveBtn')];
+  const moving=[document.getElementById('transportCluster'),document.querySelector('.tempo-field'),document.getElementById('examplesBtn'),document.getElementById('savesBtn'),document.getElementById('saveBtn')];
   const homes=moving.map(el=>{const m=document.createComment('home');el.before(m);return m;});
   const mq=matchMedia('(max-width:700px)');
   const panels=[savesPanel,savePanel],pHome=document.getElementById('saveBtn').parentElement.parentElement,exHome=document.querySelector('.examples-field');
   const dockFile=document.getElementById('dockFile');
-  const place=()=>{if(mq.matches){dockRow.append(...moving.slice(0,4));dockFile.append(...moving.slice(4));document.body.append(...panels,examplesPanel);}else{moving.forEach((el,i)=>homes[i].after(el));pHome.append(...panels);exHome.append(examplesPanel);}savesPanel.hidden=true;savePanel.hidden=true;examplesPanel.hidden=true;};
+  const place=()=>{if(mq.matches){dockRow.append(...moving.slice(0,2));dockFile.append(...moving.slice(2));document.body.append(...panels,examplesPanel);}else{moving.forEach((el,i)=>homes[i].after(el));pHome.append(...panels);exHome.append(examplesPanel);}savesPanel.hidden=true;savePanel.hidden=true;examplesPanel.hidden=true;};
   mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);place();
   const setView=v=>{
     document.body.dataset.view=v;
