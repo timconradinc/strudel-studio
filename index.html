@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strudel Sequencer / Studio</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-04">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026-11-30-05">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -599,7 +599,7 @@ body{padding-top:5px}
 <body>
 <div id="topMetro" class="top-metro" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
-  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-04</span></span></div>
+  <div class="logo"><div class="logo-name">strudel sequencer<b>/</b>studio</div><span class="logo-sub">updated by Claude &amp; Codex <span class="app-ver" title="Version (date + build number for that day)">v2026-11-30-05</span></span></div>
   <div class="field np-field"><label>Now playing</label><div id="nowPlaying" class="now-playing" title="What's playing now — click to show it in the song"><div class="np-l1"><span class="np-state">PAUSED</span><span class="np-bar"></span></div><div class="np-l2"></div><div class="np-l3"></div></div></div>
   <div class="creation-actions">
     <button id="newGrooveBtn" class="new-song-btn jbx" title="New Groove: one click makes a one-bar groove in a random style, with random instruments (you can undo)">🎲 New <br>groove</button>
@@ -864,7 +864,7 @@ const settingsHooks=[];
 fetch('settings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SETTINGS=deepMerge(JSON.parse(JSON.stringify(SETTINGS_DEFAULT)),j);settingsHooks.forEach(f=>{try{f();}catch(e){console.warn(e);}});}).catch(()=>{});
 // user preferences (kept separately from songs)
 const LOOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-const APP_VERSION='2026-11-30-04'; // date + build counter for that day; bump on every release
+const APP_VERSION='2026-11-30-05'; // date + build counter for that day; bump on every release
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('strudel-studio-prefs'))||{};}catch(e){return{};}})();
 const followOn=()=>playing&&songMode();
 prefs.metroVol=0;prefs.metroSolo=false;try{localStorage.setItem('strudel-studio-prefs',JSON.stringify(prefs));}catch(e){} // the click always starts off // the click starts off; turning it on starts at 25%
@@ -948,6 +948,16 @@ const triad=(r,sev)=>[...new Set([r,r+2,r+4].concat(sev?[r+6]:[]).map(clampDeg))
 function scaleNote(root,scale,deg,oct){const iv=SCALES[scale];const s=NOTE_NAMES.indexOf(root)+iv[deg%iv.length];return NOTE_NAMES[s%12].toLowerCase()+(oct+Math.floor(deg/iv.length)+Math.floor(s/12));}
 const PROGS=[[0,0,0,0],[0,0,5,5],[0,5,3,4],[0,3,4,0],[0,5,2,6],[0,3,0,4],[0,6,5,6],[0,2,3,4],[0,4,5,3],[0,0,3,3]];
 
+// Each block is one beat. Runs in the finer templates include real 32nd-note onsets.
+const TRAP_HAT_RHYTHMS=[
+  'x...x... x...x... x...x... x...xxxx',
+  'x...x... x.xxx... x...x... x.x.x...',
+  'x...x... x...x.xx x...x... x...x.x.'
+];
+const BREAK_HAT_RHYTHMS=[
+  'x.x.x.x. x.x.x.x. x.x.x.x. x.x.x.xx',
+  'x.x.x.x. x.x.xx.. x.x.x.x. x.x.x.x.'
+];
 const STYLES={
   'House groove':{form:['Intro','Build','Drop','Break','Build','Drop','Ending'],palette:['piano','gm_piano', 'gm_epiano1', 'gm_drawbar_organ', 'gm_string_ensemble_1', 'gm_synth_bass_1'],kit:['tr909','tr808','linndrum','sp12'],bpm:[120,128],swing:[0,.05],scales:['minor','dorian'],drums:[
       {s:'bd',p:'x...x...x...x...'},
@@ -1019,15 +1029,15 @@ const STYLES={
   'Trap':{form:['Intro','Chorus','Verse','Chorus','Verse','Chorus','Ending'],palette:['piano','glockenspiel','gm_piano', 'gm_kalimba', 'gm_vibraphone', 'gm_pizzicato_strings', 'gm_choir_aahs', 'gm_flute', 'gm_synth_bass_1', 'gm_orchestral_harp'],kit:['tr808','tr808','tr707'],bpm:[130,145],swing:[0,0],scales:['minor','harmonic:minor','phrygian'],progs:[[0,0,5,5],[0,0,3,4],[0,5,0,6]],drums:[
       {s:'bd',p:['x.....-+..o...-.','x......x..x.....','x..-....-.o....-']},
       {s:'cp',p:'........x.......',fx:{room:[.2,.4]}},
+      {s:'hh',p:TRAP_HAT_RHYTHMS,fx:{gain:[.5,.7]}},
       {s:'oh',p:'..............-.',opt:.5,fx:{gain:.5}}],
     parts:[
-      {role:'hats',name:'Hat rolls',gain:[.5,.7]},
       {role:'bass',name:'808',mode:['root','fifth'],p:['x.....-+..o.....','x......x..x...-.'],oct:[1,2],waves:['sine'],fx:{release:[.6,1],shape:[.3,.5],gain:.9}},
       {role:'lead',name:'Bell lead',p:'o.-.+.-.o.-.+.-.',oct:4,waves:['piano','gm_kalimba','glockenspiel','gm_pizzicato_strings','harp'],fx:{room:[.4,.7],delay:[.3,.5],fm:[0,3],release:.3,gain:.45}}]},
   'Drum & bass':{form:['Intro','Build','Drop','Break','Drop','Ending'],palette:['gm_string_ensemble_1', 'gm_pad_warm', 'gm_piano', 'gm_choir_aahs', 'gm_synth_bass_1'],kit:['acoustic','uzu','tr909','dirt'],bpm:[168,174],swing:[0,0],scales:['minor','dorian'],drums:[
       {s:'bd',p:['x.........x.....','x.........o..-..','x.-.......x.....']},
       {s:'sd',p:['....x..-....x...','....x.......x..-']},
-      {s:'hh',p:['x+x+x+x+x+x+x+x+','xoxoxoxoxoxoxoxo'],fx:{gain:.55}},
+      {s:'hh',p:['x+x+x+x+x+x+x+x+','xoxoxoxoxoxoxoxo',...BREAK_HAT_RHYTHMS],fx:{gain:.55}},
       {s:'sh',p:'-+-+-+-+-+-+-+-+',opt:.4,fx:{gain:.35}}],
     parts:[
       {role:'bass',name:'Reese',mode:['root'],p:['x.......o.......','x.....o...x.....'],oct:[1,2],waves:['supersaw','sawtooth'],fx:{lpf:[400,900],lfo:true,lfoRate:[2,8],lpq:[4,10],release:[.4,.8],gain:.8}},
@@ -1127,6 +1137,14 @@ const STYLES={
 };
 
 // Build one drum track from a spec {s, p (template or list), fx, mods}
+// Use the coarsest straight grid that places every generated onset exactly.
+function fitGeneratedGrid(track){
+  const steps=track.steps;
+  if(steps!==16&&steps!==32)return;
+  const events=track.type==='drum'?track.hits:track.notes.map(degrees=>degrees.length>0);
+  const division=[4,8,16,32].find(n=>n<=steps&&events.slice(0,steps).every((hit,i)=>!hit||i%(steps/n)===0));
+  if(division<steps)resizeTrackGrid(track,division);
+}
 function genDrumTrack(d){
   const tpl=val(Array.isArray(d.p)?d.p:[d.p]).replace(/\s/g,'');
   const t=mkDrum(d.s,roll(tpl));if(tpl.length!==16)t.steps=tpl.length;
@@ -1293,6 +1311,7 @@ function genStyle(name,seed,key){
     for(const d of S.drums){if(d.opt&&!chance(d.opt))continue;const t=genDrumTrack(d);t.kit=kitForDrum(S,kit,t.sound);tracks.push(t);}
     for(const p of S.parts){if(p.opt&&!chance(p.opt))continue;const t=genPartTrack(p,{...ctx,real:false});if(t.type==='pattern'&&t.mode==='s')t.kit=kit;tracks.push(t);}
     synthifyTracks(tracks,S);
+    for(const track of tracks)if(track.type!=='pattern')fitGeneratedGrid(track);
     return{bpm:ri(S.bpm[0],S.bpm[1]),swing:Math.round(rnd(S.swing[0],S.swing[1])*100)/100,style:name,key:{root:ctx.root,scale:ctx.scale},prog:ctx.prog,tracks};
   }finally{R=prevR;}
 }
@@ -1452,7 +1471,7 @@ function developTrack(t,role,oldProg,newProg){
       else{const k=hit.find(x=>!notes[x+1]?.length&&x+1<steps);if(k!=null)notes[k+1]=[clampDeg(notes[k][0]+pick([-1,1]))];}
     }
     // 3. strong beats land on chord tones; the phrase ends on the chord root or third
-    for(let i=0;i<steps;i+=4)if(notes[i].length)notes[i]=[nearestChordTone(notes[i][0],chordOf(prog,i))];
+    for(let i=0;i<steps;i+=Math.max(1,steps/4))if(notes[i].length)notes[i]=[nearestChordTone(notes[i][0],chordOf(prog,i))];
     const last=Math.max(...notes.map((a,i)=>a.length?i:-1));if(last>=0){const r=chordOf(prog,last);notes[last]=[nearestChordTone(notes[last][0],r)];}
   }else if(role==='bass'&&!newProg){
     // same chords: keep the bassline, add a passing / approach note before a chord change or on the last beat
@@ -1881,7 +1900,7 @@ function phraseBars(t){
   if(t.phrase==='answer')return[A,ans];
   // B: the idea moved up a third (a sequence), strong beats on chord tones
   const top=Math.max(...hit.map(i=>A[i][0])),bot=Math.min(...hit.map(i=>A[i][0])),sq=top+2<=ROWS-1?2:bot-2>=0?-2:0;
-  const B=A.map((a,i)=>a.length?[a[0]+sq]:[]);for(let i=0;i<steps;i+=4)if(B[i].length)B[i]=[near(B[i][0],chordOf(i),[0,2,4])];
+  const B=A.map((a,i)=>a.length?[a[0]+sq]:[]);for(let i=0;i<steps;i+=Math.max(1,steps/4))if(B[i].length)B[i]=[near(B[i][0],chordOf(i),[0,2,4])];
   return[A,A,B,ans];
 }
 // Synth tracks hold each note until the next one, except stab/chord parts (unless switched)
@@ -2919,7 +2938,7 @@ function renderTrack(t){
   const head=h('div',{class:'thead'},
     h('div',{class:'swatch',title:'Change colour',onclick:()=>{t.color=COLORS[(COLORS.indexOf(t.color)+1)%COLORS.length];changed(true);}}),
     h('input',{class:'tname',value:t.name,oninput:e=>{t.name=e.target.value;changed();}}),
-    h('span',{class:'badge'},t.type),
+    h('span',{class:'badge'},t.type+(t.type==='pattern'?'':t.steps===12?' · triplets':` · 1/${t.steps}`)),
     h('button',{class:'tbtn t-exp',title:t.open?'Show less':'Show all controls','aria-expanded':!!t.open,onclick:e=>{e.stopPropagation();t.open=!t.open;render();}},t.open?'▴':'▾')
   );
   if(t.type==='drum'){
