@@ -7,6 +7,7 @@ Create a list of only my input - the TODO, and after the items have been impleme
 
 ## DONE
 
+- [the strudel code generated should be more like this song](https://github.com/timconradinc/strudel-studio/commit/105bb4d64b01573027dd25a75b1478272be4cf10)
 - [on the left of randomize song there needs to be a toggle to use samples when making new music. all notes played should follow a more natural sustain, not just an instant hit](https://github.com/timconradinc/strudel-studio/commit/e6d819dd9cee0fb4da9c35a057f8979f39f3f0a3)
 - [the background image stil doesn't change on randomize on firefox, it works on safari.](https://github.com/timconradinc/strudel-studio/commit/cd3e122db6844d1235b2639ba7968febaa63ac43)
 - [when changing genre or randomizing song, the background stays the same](https://github.com/timconradinc/strudel-studio/commit/89e20cfad31089d8f16e8d47cc84d19d180c7312)
