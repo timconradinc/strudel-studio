@@ -4,7 +4,7 @@ const html=fs.readFileSync('dist/index.html','utf8'),localStorage={},lucide={},m
 lucide.createIcons=noop
 const document={getElementById(id){
   assert(html.includes('id="'+id+'"')||map.modal?.innerHTML.includes('id="'+id+'"'),id)
-  return map[id]??={classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
+  return map[id]??={style:{},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
 },querySelectorAll:()=>[]}
 const setTimeout=fn=>fn()
 const source=['arrangement.js','sounds.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
@@ -126,5 +126,29 @@ function checks(){
   assert.deepEqual(s,oldSong)
   assert(html.indexOf('class="transport row"')<html.indexOf('id="pads"'))
   assert(html.indexOf('id="pads"')<html.indexOf('class="panel arrangement"'))
+  const original=structuredClone(s)
+  templates()
+  const current=$('stylePick').value
+  rollDraftGenre()
+  assert.notEqual($('stylePick').value,current)
+  assert.deepEqual(s,original)
+  const genre=$('stylePick').value
+  $('draftName').value='Test song'
+  $('formPick').value='0';previewForm();useForm(false)
+  assert.equal(s.name,'Test song');assert.equal(s.genre,genre)
+  assert.equal(s.id,original.id+1)
+  assert.equal(Arrangement.total(s),1)
+  assert.equal(Arrangement.flatten(s).flat(2).some(Boolean),false)
+  historyMove(0);assert.deepEqual(s,original)
+  randomSong()
+  assert.notEqual(s.genre,original.genre)
+  assert.equal(s.id,original.id)
+  assert.equal(s.name,original.name)
+  const rolled=structuredClone(s)
+  toggleGenreLock();randomSong()
+  assert.equal(s.genre,rolled.genre)
+  assert.notEqual(Arrangement.total(s),Arrangement.total(rolled))
+  historyMove(0);assert.deepEqual(s,rolled)
+  historyMove(0);assert.deepEqual(s,original)
   console.log('Arrangement checks passed, including 30 templates with music and empty.')
 }

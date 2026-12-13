@@ -8,15 +8,17 @@ Copy the contents of this directory into `timconraddotorg/vibes/strudeo-studio/`
 
 ## Arranging a song
 
-Choose **Song templates** to preview a full or short structure in any of the 15 song types. Start with music or empty sections. Both replace the arrangement and can be undone. Save a copy first to keep the old song across restarts.
+Choose **New song**, enter a name, then select a genre or click **Random genre**. Preview the sections and duration for a full or short song. Choose **Create & play**, start with empty sections, or select **One blank bar**. Closing the preview leaves the current song intact. Save a copy first to keep the previous song across restarts.
+
+**Randomize song** keeps the song name and number, generates a different genre and arrangement, and starts playback. Click the lock next to **Genre** to keep the style when randomizing. **Undo** restores the previous song. **Randomize bar** affects the selected bar.
 
 Select a segment and choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Edit** changes repeat counts, moves or removes a position, or makes a link independent. **From start** plays the entire order. Switch Play to Segment to practice one part.
 
 Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
 
-Changing **Song type** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
+Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
 
-The section strip follows playback below the pads. Click the playing section to stop on the current bar or select a different section to stop on its first bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Song type** rebuilds the entire arrangement.
+The section strip follows playback below the pads. Click the playing section to stop on the current bar or select a different section to stop on its first bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
 
 ## Browser verification
 
