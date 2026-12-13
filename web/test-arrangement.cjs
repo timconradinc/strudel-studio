@@ -11,6 +11,17 @@ const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
   hit=()=>{}
+  // Long spaces should ring out. A following sixteenth should shorten the hold.
+  const spaced=Sounds.envelope(6,'synth',.26,1)
+  const busy=Sounds.envelope(6,'synth',.26,.125)
+  assert(spaced.hold>.45&&busy.hold<=.125)
+  assert(busy.end>busy.hold&&busy.end<spaced.end)
+  assert(Sounds.envelope(3,'synth',.32,.5).end>.5)
+  assert(Sounds.envelope(2,'hat_tight',.08,1).end<.2)
+  assert(Sounds.envelope(2,'ride',.08,1).end>.6)
+  assert(Sounds.envelope(6,'steinway',.26,1,.31).end<=.31)
+  assert(Sounds.envelope(6,'synth',.4,1).end>spaced.end)
+
   // Keep the HTML and its script/style cache keys in sync across releases.
   for(const [,file,version] of html.matchAll(/(?:src|href)="([\w.-]+\.(?:js|css))\?v=(\w+)"/g)){
     const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync('dist/'+file)).digest('hex')
@@ -279,5 +290,34 @@ function checks(){
   historyMove(0);assert.deepEqual(s,rolled)
   assert.equal($('bannerArt').src,rolledArt)
   historyMove(0);assert.deepEqual(s,original)
+  const savedSong=s
+  s=Arrangement.template(fresh(),'Jazz',1,false)
+  s.bpm=120
+  const lastStep=Arrangement.pattern(s,0).bars.length*16-1
+  Arrangement.pattern(s,1).bars[0][4][1]=1
+  assert.equal(noteGap(0,0,lastStep,4),.25)
+  s.order[0].times=2
+  assert.equal(noteGap(0,0,lastStep,4),1)
+  assert.equal(noteGap(0,1,lastStep,4),.25)
+  s=savedSong
+  assert.equal($('useSamples').checked,true)
+  $('useSamples').checked=false
+  $('useSamples').onchange()
+  assert.deepEqual(s,original)
+  for(const generate of [randomSong,()=>resetType('Jazz',false),()=>{templates();useForm(true)},()=>classicalPreset(0)]){
+    generate()
+    assert(padBank().every(p=>p.key==='synth'))
+    assert.equal(Sounds.ready(s),null)
+    assert(!scoreCode(s).includes('samples('))
+    Arrangement.validate(JSON.parse(localStorage.studioV1))
+    historyMove(0)
+    assert.deepEqual(s,original)
+  }
+  $('useSamples').checked=true
+  $('useSamples').onchange()
+  randomSong()
+  assert(s.tracks.every(tr=>Sounds.id(tr,s.genre)!=='synth'))
+  assert(scoreCode(s).includes('samples('))
+  historyMove(0)
   console.log('Arrangement checks passed, including 30 templates with music and empty.')
 }

@@ -10,6 +10,10 @@ Copy the contents of `web/dist/` into `timconraddotorg/vibes/strudel-studio/` wh
 
 Choose **New song**, enter a name, then select a genre or click **Random genre**. Preview the sections and duration for a full or short song. Choose **Create & play**, start with empty sections, or select **One blank bar**. Closing the preview leaves the current song intact. Save a copy first to keep the previous song across restarts.
 
+**Samples** is on by default. Switch it off to generate synthesized instruments and pads for the next song, genre change, randomization or preset. The browser remembers this preference. It leaves the current song and imported projects alone. Use **Sounds** to change individual instruments.
+
+During playback, bass and melody notes sustain through gaps and fade into the next note. The tempo, instrument and Release or Decay knob shape the tail. Drums keep shorter attacks. New kits have up to half a second to load before playback falls back to synthesis.
+
 **Randomize song** keeps the song name and number, generates a different genre and arrangement, and starts playback. Click the lock next to **Genre** to keep the style when randomizing. **Undo** restores the previous song. **Randomize bar** affects the selected bar.
 
 Select a segment and choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Edit** changes repeat counts, moves or removes a position, or makes a link independent. **From start** plays the entire order. Switch Play to Segment to practice one part.
