@@ -11,6 +11,8 @@ const source=['arrangement.js','sounds.js','studio.js'].map(n=>fs.readFileSync('
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
   hit=()=>{}
+  const styling=fs.readFileSync('dist/coast.css','utf8')
+  for(const [,path] of styling.matchAll(/url\((scenes[^)]+)\)/g))assert(fs.existsSync('dist/'+path))
   assert.equal(s.order.length,1)
   assert.equal($('grid').innerHTML.match(/aria-pressed/g).length,64)
   assert(html.indexOf('id="pads"')<html.indexOf('id="editor"'))
@@ -155,7 +157,8 @@ function checks(){
   }
   genres.forEach(()=>historyMove(0))
   assert.deepEqual(s,oldSong)
-  assert(html.indexOf('class="transport row"')<html.indexOf('id="pads"'))
+  assert(html.indexOf('class="transport row"')<html.indexOf('<header>'))
+  assert(html.indexOf('class="arrangement"')<html.indexOf('class="row title"'))
   assert(html.indexOf('class="transport row"')<html.indexOf('class="arrangement"'))
   const original=structuredClone(s)
   templates()

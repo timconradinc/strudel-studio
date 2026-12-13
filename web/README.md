@@ -33,3 +33,9 @@ Serve the entire dist directory, including the WAV files and [sample credits](di
 ## Browser checks
 
 Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touch simulation at 360 pixels recorded three simultaneous hits, then reloaded the song and checked its tracks. Chromium decoded all 63 WAV files. Hardware latency and speaker output were not measured.
+
+## Live view and artwork
+
+Tap **Live** at the top to hide the editor and expand the performance surface. **Studio** returns to editing without interrupting playback. Click a different section to jump there, or click the current one to stop and edit. Pads light up with audible steps. On wide screens the level display reads the Web Audio mix.
+
+The top artwork follows the song genre. The seven original SVG scenes and genre palettes are in `dist/scenes/` and `dist/coast.css`. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
