@@ -72,7 +72,7 @@ function checks(){
   historyMove(0)
   assignSample(11,'gm_acoustic_bass')
   assert.equal(JSON.parse(localStorage.studioV1).tracks[3].sample,'gm_acoustic_bass')
-  exportCode();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'))
+  edit(3,0);exportCode();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'));historyMove(0)
   historyMove(0);assert.equal(s.tracks[3].sample,undefined)
   const old={...s,section:'Verse',bars:[empty(4)]}
   delete old.order;delete old.patterns
@@ -94,7 +94,23 @@ function checks(){
   assert.equal(Arrangement.total(s),5)
   assert.equal(absoluteBar(s,0,2,0),2)
   assert.equal(absoluteBar(s,1,0,0),3)
-  assert.equal(scoreCode(s,true).match(/class="code-bar"/g).length,5)
+  const linkedCode=scoreCode(s)
+  assert.equal((linkedCode.match(/const s_/g)||[]).length,2)
+  assert(linkedCode.includes('arrange('))
+  assert(linkedCode.includes('[3, s_intro]'))
+  assert(linkedCode.includes('[1, s_intro]'))
+  assert(linkedCode.includes('s("bd')&&linkedCode.includes('.bank("studio")'))
+  assert(linkedCode.includes('// Kick')&&linkedCode.includes('.gain('))
+  const fixture=fresh()
+  fixture.name='Ella\nthrow new Error()'
+  const row=Arrangement.pattern(fixture).bars[0][3]
+  row[0]=1;row[4]=4;row[8]=8
+  const bassCode=scoreCode(fixture)
+  assert(!bassCode.includes('\nthrow'))
+  assert(bassCode.includes('n("0 _ _ _  2 _ _ _  4 _ _ _  ~ ~ ~ ~")'))
+  assert(bassCode.includes('.scale("C2:minor")')&&bassCode.includes('.release('))
+  fixture.tracks[3].m=true
+  assert(scoreCode(fixture).includes('const s_intro = silence'))
   assert(!html.includes('Toggle theme'))
   exportCode();assert(modal.innerHTML.includes('120 / 4'))
   s=Arrangement.validate(JSON.parse(localStorage.studioV1))
@@ -112,6 +128,10 @@ function checks(){
     assert(new Set(t.order.map(({key})=>t.patterns[key].bars.length)).size>1)
     const prev=Arrangement.total(t)
     const sizes=Arrangement.lengths(type,form,prev)
+    const exported=scoreCode(t)
+    assert.doesNotThrow(()=>new Function(exported))
+    const mapping=exported.match(/samples\(([\s\S]*?)\n\}/)
+    if(mapping)assert(!mapping[1].includes('"'),'Sample paths must be literal strings in Strudel')
     const regenerated=Arrangement.template(fresh(),type,form,true,sizes)
     assert.notEqual(Arrangement.total(regenerated),prev)
   }
@@ -209,9 +229,9 @@ function checks(){
     }
     themes.add(JSON.stringify(part().bars.map(b=>b[0])))
     const code=scoreCode(s)
-    assert.equal(code.match(/note\(/g).length,4*Arrangement.total(s))
-    assert.equal(scoreCode(s,true).replace(/<[^>]+>/g,'').replaceAll('&quot;',String.fromCharCode(34)),code)
-    assert(code.includes('cat('))
+    assert.equal(code.match(/const s_/g).length,new Set(s.order.map(p=>p.key)).size)
+    assert.equal(scoreCode(s,true).replace(/<[^>]+>/g,'').replaceAll('&quot;',String.fromCharCode(34)).replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),code)
+    assert(code.includes('arrange(')&&code.includes('.scale('))
     historyMove(0)
     assert.deepEqual(s,prev)
   }

@@ -34,6 +34,12 @@ In **Sounds**, choose a pad to preview and assign a sample, or use **Kit** to ch
 
 Serve the entire dist directory, including the WAV files and [sample credits](dist/samples/credits.txt). Strudel code exports reference the public sample library on GitHub. Synth voices cover missing or loading samples.
 
+## Strudel code
+
+Code view, Copy and Download share one score. Each distinct section has a named stack, such as `s_verse`. Linked positions reuse the stack in `arrange()`, where the first number is the duration in bars, including repeats. Clones get independent names. Empty sections use `silence`.
+
+Drums use the shortest grid that preserves every hit. The `studio` bank points to the selected recordings. Melodies use scale degrees in C minor or major when all pitches fit, otherwise a chromatic scale preserves the notes. An underscore sustains a note, angle brackets alternate bars and `!3` repeats a bar three times. Gain follows the track level. Release and room approximate the studio sound in Strudel.
+
 ## Browser checks
 
 Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touch simulation at 360 pixels recorded three simultaneous hits, then reloaded the song and checked its tracks. Chromium decoded all 63 WAV files. Hardware latency and speaker output were not measured.
