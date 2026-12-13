@@ -7,7 +7,7 @@ const document={getElementById(id){
   return map[id]??={style:{},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
 },querySelectorAll:()=>[]}
 const setTimeout=fn=>fn()
-const source=['arrangement.js','sounds.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
+const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
   hit=()=>{}
@@ -136,9 +136,35 @@ function checks(){
   }
   const prev=structuredClone(s)
   toggle=()=>{playing=!playing}
-  classicalPreset();assert.equal(part().bars.length,8)
+  assert(!html.includes('explore()'))
+  presets()
+  assert.equal(modal.innerHTML.match(/onclick="classicalPreset/g).length,10)
+  const themes=new Set()
+  for(const i of range(10)){
+    classicalPreset(i)
+    assert(playing)
+    assert.equal(s.genre,'Classical')
+    assert.equal(s.order.length,4)
+    assert.equal(s.tracks.length,4)
+    assert.deepEqual(Arrangement.validate(JSON.parse(localStorage.studioV1)),s)
+    assert.equal(new Set(padBank().filter(p=>p.i>=0).map(p=>p.i)).size,4)
+    for(const p of Object.values(s.patterns)){
+      for(const j of range(4))assert(p.bars.some(rows=>rows[j].some(Boolean)))
+    }
+    themes.add(JSON.stringify(part().bars.map(b=>b[0])))
+    codeView()
+    assert.equal(modal.innerHTML.match(/note\(/g).length,4)
+    historyMove(0)
+    assert.deepEqual(s,prev)
+  }
+  assert.equal(themes.size,10)
+  classicalPreset(0);assert.equal(part().bars.length,4)
+  randomize(true)
+  assert.equal(part().bars[0].flat().reduce((a,b)=>a+b,0),14)
+  Arrangement.validate(s)
+  historyMove(0)
   clearAll();assert.equal(s.order.length,1);assert.equal(part().bars.length,1)
-  historyMove(0);assert.equal(part().bars.length,8)
+  historyMove(0);assert.equal(part().bars.length,4)
   historyMove(0);assert.deepEqual(s,prev)
   const oldSong=structuredClone(s)
   loopPart=true;replace=true;sel=3
@@ -160,6 +186,18 @@ function checks(){
   assert(html.indexOf('class="transport row"')<html.indexOf('<header>'))
   assert(html.indexOf('class="arrangement"')<html.indexOf('class="row title"'))
   assert(html.indexOf('class="transport row"')<html.indexOf('class="arrangement"'))
+  templates()
+  $('draftName').value='Genre test'
+  quickSong(1)
+  assert.equal(s.name,'Genre test')
+  assert.equal(s.genre,'Rock')
+  assert.equal(s.order.length,Arrangement.catalog.Rock[1].length)
+  historyMove(0)
+  templates()
+  $('formPick').value='3';previewForm();useForm(true)
+  assert.equal(Arrangement.total(s),1)
+  assert(part().bars[0].every(row=>row.some(Boolean)))
+  historyMove(0)
   const original=structuredClone(s)
   templates()
   const current=$('stylePick').value

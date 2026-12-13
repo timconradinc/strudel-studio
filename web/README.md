@@ -39,3 +39,9 @@ Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touc
 Tap **Live** at the top to hide the editor and expand the performance surface. **Studio** returns to editing without interrupting playback. Click a different section to jump there, or click the current one to stop and edit. Pads light up with audible steps. On wide screens the level display reads the Web Audio mix.
 
 The top artwork follows the song genre. The seven original SVG scenes and genre palettes are in `dist/scenes/` and `dist/coast.css`. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
+
+## Classical presets and new songs
+
+**Preset** beside **New song** opens ten short classical arrangements. Tap a title to start playback. Each piece adapts a public-domain theme to a 16-step grid with a melody, harmony, accompaniment and bass. The four sections are Theme, Movement, Variation and Finale. Use the timeline to jump between them, or stop on a section to edit. Undo restores the previous song.
+
+**New song** includes full and short templates, a one-bar starter beat and a blank bar. **Explore genres** creates a full song immediately using the entered name. **Try a beat in the current song** affects only the selected bar. Include `dist/classical.js` when publishing.
