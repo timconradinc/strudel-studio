@@ -11,6 +11,18 @@ const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
   hit=()=>{}
+  // Keep the HTML and its script/style cache keys in sync across releases.
+  for(const [,file,version] of html.matchAll(/(?:src|href)="([\w.-]+\.(?:js|css))\?v=(\w+)"/g)){
+    const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync('dist/'+file)).digest('hex')
+    assert.equal(version,digest.slice(0,12),file+' cache key')
+  }
+  assert(html.includes('studio.js?v=')&&html.includes('classical.js?v='))
+  let expanded=true
+  $('padRack').classList.toggle=()=>expanded=!expanded
+  togglePads()
+  assert.equal($('expandPads').textContent,'▼')
+  togglePads()
+  assert.equal($('expandPads').textContent,'▲')
   const styling=fs.readFileSync('dist/coast.css','utf8')
   for(const [,path] of styling.matchAll(/url\((scenes[^)]+)\)/g))assert(fs.existsSync('dist/'+path))
   assert.equal(s.order.length,1)

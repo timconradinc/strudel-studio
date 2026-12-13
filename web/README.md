@@ -2,7 +2,7 @@
 
 This standalone Web Audio sequencer is served at [Strudel Studio on Vibes](https://timconrad.org/vibes/strudeo-studio/). The root GitHub Pages app stays separate.
 
-Serve the contents of `web/dist/` together. From the repository root, run `python3 -m http.server 8169 --directory web/dist` and open http://localhost:8169/. No build step is required.
+Serve the contents of `web/dist/` together. From the repository root, run `python3 -m http.server 8169 --directory web/dist` and open http://localhost:8169/. No build step is required. When updating scripts or CSS, refresh their `?v=` keys in index.html with the first 12 hex characters of each file’s SHA-256 digest. The arrangement checks verify the keys.
 
 Copy the contents of this directory into `timconraddotorg/vibes/strudeo-studio/` when publishing a new build. Keep the fonts, icons and licenses together with the HTML and JavaScript.
 
@@ -24,7 +24,7 @@ The arrangement below the play bar shows the active section, bar and progress. C
 
 Open **Arrangement** below the play bar for section lengths, editing, repeat and loop controls. Tap another section to play from its first bar.
 
-The pad grid opens with 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. **Compact** keeps just the four main sounds visible. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
+The pad grid opens with 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. The ▲ button hides the pad grid and ▼ restores it. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
 In **Sounds**, choose a pad to preview and assign a sample, or use **Kit** to change the main instrument sounds while preserving notes, tempo and song genre. Extra percussion tracks retain individual assignments. Undo restores the prior kit.
 
