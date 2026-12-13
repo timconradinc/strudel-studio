@@ -58,7 +58,7 @@ function checks(){
   historyMove(0)
   assignSample(11,'gm_acoustic_bass')
   assert.equal(JSON.parse(localStorage.studioV1).tracks[3].sample,'gm_acoustic_bass')
-  codeView();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'))
+  exportCode();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'))
   historyMove(0);assert.equal(s.tracks[3].sample,undefined)
   const old={...s,section:'Verse',bars:[empty(4)]}
   delete old.order;delete old.patterns
@@ -78,7 +78,11 @@ function checks(){
   arrange(()=>Arrangement.remove(s));assert.equal(Arrangement.uses(s),2)
   change(()=>s.order[0].times=3)
   assert.equal(Arrangement.total(s),5)
-  codeView();assert(modal.innerHTML.includes('120 / 20'))
+  assert.equal(absoluteBar(s,0,2,0),2)
+  assert.equal(absoluteBar(s,1,0,0),3)
+  assert.equal(scoreCode(s,true).match(/class="code-bar"/g).length,5)
+  assert(!html.includes('Toggle theme'))
+  exportCode();assert(modal.innerHTML.includes('120 / 4'))
   s=Arrangement.validate(JSON.parse(localStorage.studioV1))
   assert.equal(part(),Arrangement.pattern(s,0))
   arrange(()=>Arrangement.unlink(s))
@@ -164,8 +168,10 @@ function checks(){
       for(const j of range(4))assert(p.bars.some(rows=>rows[j].some(Boolean)))
     }
     themes.add(JSON.stringify(part().bars.map(b=>b[0])))
-    codeView()
-    assert.equal(modal.innerHTML.match(/note\(/g).length,4)
+    const code=scoreCode(s)
+    assert.equal(code.match(/note\(/g).length,4*Arrangement.total(s))
+    assert.equal(scoreCode(s,true).replace(/<[^>]+>/g,'').replaceAll('&quot;',String.fromCharCode(34)),code)
+    assert(code.includes('cat('))
     historyMove(0)
     assert.deepEqual(s,prev)
   }

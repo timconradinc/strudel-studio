@@ -45,3 +45,9 @@ The top artwork follows the song genre. The seven original SVG scenes and genre 
 **Preset** beside **New song** opens ten short classical arrangements. Tap a title to start playback. Each piece adapts a public-domain theme to a 16-step grid with a melody, harmony, accompaniment and bass. The four sections are Theme, Movement, Variation and Finale. Use the timeline to jump between them, or stop on a section to edit. Undo restores the previous song.
 
 **New song** includes full and short templates, a one-bar starter beat and a blank bar. **Explore genres** creates a full song immediately using the entered name. **Try a beat in the current song** affects only the selected bar. Include `dist/classical.js` when publishing.
+
+## Code during playback
+
+Switch between **Studio** and **Code** without stopping playback. Code shows the generated Strudel source for the full song, follows the active bar and lights up the current sixteenth-note step on each audible track. Brighter colors indicate hits. Muted tracks are omitted, and solo settings are respected.
+
+Use **Export** in Code to copy the source or download a .strudel file. The inline view is read-only. Edit the music in Studio. The night palette is always on.
