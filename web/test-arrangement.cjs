@@ -31,6 +31,12 @@ function checks(){
     assert.equal(version,digest.slice(0,12),file+' cache key')
   }
   assert(html.includes('studio.js?v=')&&html.includes('classical.js?v='))
+  for(const [id,label] of [['mobileFiles','Files'],['codeExport','Export']]){
+    const button=html.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>.*?</button>'))[0]
+    assert(button.includes('aria-label="'+label+'"'))
+    assert(button.includes('data-lucide='))
+    assert.equal(button.replace(/<[^>]*>/g,''),'')
+  }
   files()
   assert(modal.innerHTML.includes('renameSong()')&&modal.innerHTML.includes('readSong('))
   assert($('grid').innerHTML.includes('Swipe steps'))
