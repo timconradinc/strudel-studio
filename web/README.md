@@ -18,7 +18,7 @@ Run `node test-arrangement.cjs` from this directory to check the model, legacy s
 
 Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
 
-The section strip follows playback below the pads. Click the playing section to stop on the current bar or select a different section to stop on its first bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
+The strip below the pads shows the active section, bar and progress. Click another section in the strip or arrangement to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
 
 ## Browser verification
 
