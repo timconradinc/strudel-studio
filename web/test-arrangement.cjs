@@ -13,13 +13,36 @@ function checks(){
   hit=()=>{}
   assert.equal(s.order.length,1)
   assert.equal($('grid').innerHTML.match(/aria-pressed/g).length,64)
-  assert(html.indexOf('id="editor"')<html.indexOf('class="panel arrangement"'))
+  assert(html.indexOf('id="pads"')<html.indexOf('id="editor"'))
   for(const genre of genres)for(const t of range(8)){
     const key=Sounds.id(track(t),genre)
     assert(Sounds.choices(t).includes(key))
     assert(fs.statSync('dist/samples/'+key+'.wav').size>2000)
   }
-  assignSample(3,'gm_acoustic_bass')
+  for(const key of Object.keys(Sounds.names)){
+    if(key==='synth')continue
+    assert(range(8).some(t=>Sounds.choices(t).includes(key)))
+    assert(fs.readFileSync('dist/samples/'+key+'.wav').toString('ascii',0,4)==='RIFF')
+  }
+  const initial=structuredClone(s)
+  for(const genre of genres){
+    useKit(genre)
+    assert.equal(new Set(padBank().map(p=>p.key)).size,16,genre)
+    assert.deepEqual(s.patterns,initial.patterns)
+    assert.equal(s.genre,initial.genre)
+    historyMove(0)
+  }
+  ctx={currentTime:0};last=0;rec=true
+  for(const i of range(16))pad(i)
+  assert.equal(s.tracks.length,16)
+  assert(part().bars[0].every(row=>row[0]===1))
+  assert.deepEqual(Arrangement.validate(structuredClone(s)),s)
+  s=initial;rec=false;last=-1;ctx=undefined;draw()
+  assignSample(0,'kick_round')
+  assert.equal(padBank()[0].key,'kick_round')
+  assert.equal(part().bars[0].length,5)
+  historyMove(0)
+  assignSample(11,'gm_acoustic_bass')
   assert.equal(JSON.parse(localStorage.studioV1).tracks[3].sample,'gm_acoustic_bass')
   codeView();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'))
   historyMove(0);assert.equal(s.tracks[3].sample,undefined)
@@ -97,8 +120,8 @@ function checks(){
   assert.deepEqual(Arrangement.pattern(s,4),Arrangement.pattern(prior,4))
   assert.notDeepEqual(part().bars,Arrangement.pattern(prior).bars)
   historyMove(0);assert.deepEqual(s,prior)
-  assert(html.indexOf('id="parts"')>html.indexOf('id="pads"'))
-  assert(html.indexOf('id="parts"')>html.indexOf('class="panel arrangement"'))
+  assert(html.indexOf('id="timeline"')<html.indexOf('id="pads"'))
+  assert(html.indexOf('id="timeline"')>html.indexOf('class="arrangement"'))
   for(const type of genres)for(const mode of ['light','lift','melody','original']){
     const song=Arrangement.template(fresh(),type,1,true)
     const count=Arrangement.total(song)
@@ -133,7 +156,7 @@ function checks(){
   genres.forEach(()=>historyMove(0))
   assert.deepEqual(s,oldSong)
   assert(html.indexOf('class="transport row"')<html.indexOf('id="pads"'))
-  assert(html.indexOf('id="pads"')<html.indexOf('class="panel arrangement"'))
+  assert(html.indexOf('class="transport row"')<html.indexOf('class="arrangement"'))
   const original=structuredClone(s)
   templates()
   const current=$('stylePick').value

@@ -16,29 +16,20 @@ Select a segment and choose **Clone** for independent notes or **Link** for shar
 
 Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
 
-Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
+Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The play bar and arrangement stay visible while scrolling in portrait mode.
 
-The strip below the pads shows the active section, bar and progress. Click another section in the strip or arrangement to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
+The arrangement below the play bar shows the active section, bar and progress. Click another section in the strip to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
 
-## Browser verification
+## Playing and recording
 
-Playwright MCP checked the [live Vibes build](https://github.com/timconradinc/timconraddotorg/commit/bdbeb2e) in an isolated Chromium session. Selecting Pop generated an arrangement. Starting playback highlighted the Intro. Clicking the current section stopped playback and switched the display to Editing.
+Open **Arrangement** below the play bar for section lengths, editing, repeat and loop controls. Tap another section to play from its first bar.
 
-- [Empty studio at 1366 × 960](screenshots/desktop.png)
-- [Pop arrangement during playback at 1366 × 960](screenshots/playing.png)
-- [Stopped on the Intro at 390 × 844](screenshots/phone.png)
+The pad grid opens with 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. **Compact** keeps just the four main sounds visible. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
-At phone width, the Pre-chorus label is clipped and only a few steps fit beside the track labels. The phone check used a resized desktop viewport. Audio output was not assessed.
+In **Sounds**, choose a pad to preview and assign a sample, or use **Kit** to change the main instrument sounds while preserving notes, tempo and song genre. Extra percussion tracks retain individual assignments. Undo restores the prior kit.
 
-## Sampled instruments and pads
+Serve the entire dist directory, including the WAV files and [sample credits](dist/samples/credits.txt). Strudel code exports reference the public sample library on GitHub. Synth voices cover missing or loading samples.
 
-The compact pads sit below playback. Choose **Expand** to show sample names and larger targets. **Sounds** lets you preview a sound and assign it to a track. Each song type has a default kit. Synthesized voices remain available and cover missing or loading samples. The sequencer comes before the arrangement, with the current section and bar pinned above the editor.
+## Browser checks
 
-Serve the complete dist directory over HTTP, including [sample credits](dist/samples/credits.txt) and WAV files. Strudel export includes a sample map referencing the public GitHub files. Strudel needs network access to fetch them.
-
-Playwright views from the updated build
-
-- [Compact pads](screenshots/compact.png)
-- [Expanded pads during playback](screenshots/expanded.png)
-- [Sample picker](screenshots/sounds.png)
-- [Phone layout](screenshots/performance.png)
+Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touch simulation at 360 pixels recorded three simultaneous hits, then reloaded the song and checked its tracks. Chromium decoded all 63 WAV files. Hardware latency and speaker output were not measured.
