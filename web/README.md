@@ -44,6 +44,8 @@ Drums use the shortest grid that preserves every hit. The `studio` bank points t
 
 ## Browser checks
 
+Playwright touch emulation in Chromium and WebKit covered 13 portrait and landscape sizes from 320×568 through 932×430. At 320×568, 390×844 and 844×390 the checks exercised song creation, transport, arrangement edits, linked sections, pads, the sequencer, presets, Code, download, import and Live view. Chromium also covered multi-touch recording, horizontal swipes, knob drags and clipboard copy. These checks do not measure hardware latency, speaker quality or physical phone browser behavior.
+
 Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touch simulation at 360 pixels recorded three simultaneous hits, then reloaded the song and checked its tracks. Chromium decoded all 63 WAV files. Hardware latency and speaker output were not measured.
 
 ## Live view and artwork
@@ -62,6 +64,6 @@ The banner follows the genre or the selected classical preset. The 30 genre illu
 
 Switch between **Studio** and **Code** without stopping playback. Code shows the generated Strudel source for the full song, follows the active bar and lights up the current sixteenth-note step on each audible track. Brighter colors indicate hits. Muted tracks are omitted, and solo settings are respected.
 
-On phones, use **Files** in Studio to save a copy or import a project. On desktop, use the song menu beside the title. Use **Export** in Code to copy the source or download a .strudel file. The inline view is read-only. Edit the music in Studio. The night palette is always on.
+On phones, use **Files** in Studio to rename a song, save a copy or import a project. Swipe the sequencer sideways to reach all 16 steps. Track labels, mute and solo stay on the left. On desktop, use the song menu beside the title. Use **Export** in Code to copy the source or download a .strudel file. The inline view is read-only. Edit the music in Studio. The night palette is always on.
 
 Each generated song keeps its groove, bass pattern, melodic contour and lead sound across its sections. Randomizing with the genre locked switches between two banners for that style. The artwork choice persists in saved songs.

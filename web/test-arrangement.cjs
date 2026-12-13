@@ -28,6 +28,9 @@ function checks(){
     assert.equal(version,digest.slice(0,12),file+' cache key')
   }
   assert(html.includes('studio.js?v=')&&html.includes('classical.js?v='))
+  files()
+  assert(modal.innerHTML.includes('renameSong()')&&modal.innerHTML.includes('readSong('))
+  assert($('grid').innerHTML.includes('Swipe steps'))
   let expanded=html.match(/class="([^"]+)" id="padRack"/)[1].split(' ').includes('expanded')
   assert.equal(expanded,false)
   assert.match(html,/id="expandPads"[^>]*aria-expanded="false"[^>]*>▼/)
@@ -64,6 +67,15 @@ function checks(){
     historyMove(0)
   }
   ctx={currentTime:0};last=0;rec=true
+  // One touch frame straddles a quantization boundary while pads are redrawn.
+  ctx.currentTime=.060
+  pad(0,1000)
+  ctx.currentTime=.070
+  pad(1,1000)
+  assert.equal(part().bars[0][5][0],1)
+  pad(1,1010)
+  assert.equal(part().bars[0][5][1],1)
+  ctx.currentTime=0
   for(const i of range(16))pad(i)
   assert.equal(s.tracks.length,16)
   assert(part().bars[0].every(row=>row[0]===1))
