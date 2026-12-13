@@ -105,6 +105,28 @@ function checks(){
     const regenerated=Arrangement.template(fresh(),type,form,true,sizes)
     assert.notEqual(Arrangement.total(regenerated),prev)
   }
+  // Exercise many songs per genre while keeping the regression test reproducible.
+  const random=Math.random
+  let seed=20261213
+  Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
+  const art=new Set()
+  for(const genre of genres){
+    const patterns=new Set(),leads=new Set()
+    for(const line of styling.split('\n').filter(line=>line.startsWith('#studio[data-genre="'+genre+'"]')&&!line.includes('data-scene'))){
+      art.add(line.match(/scenes\/[a-z]+/)[0])
+    }
+    for(let n=0;n<24;n++){
+      const song=Arrangement.template(fresh(),genre,1,true)
+      Arrangement.validate(song)
+      assert(Sounds.choices(6).includes(song.tracks[4].sample??Sounds.defaultId(song.tracks[4],genre)))
+      patterns.add(JSON.stringify(Arrangement.pattern(song,1).bars.slice(0,2)))
+      leads.add(Sounds.id(song.tracks[4],genre))
+    }
+    assert(patterns.size>=12,genre)
+    assert.equal(leads.size,2,genre)
+  }
+  Math.random=random
+  assert.equal(art.size,30)
   map.formPick={value:'1'};templates();$('stylePick').value='Pop';$('formPick').value='1';previewForm();const shown=$('formTime').textContent;useForm(false)
   assert(shown.includes('· '+Arrangement.total(s)+' bars ·'))
   assert.equal(Arrangement.uses(s,1),2)
@@ -248,6 +270,7 @@ function checks(){
   const rolled=structuredClone(s)
   toggleGenreLock();randomSong()
   assert.equal(s.genre,rolled.genre)
+  assert.notEqual(s.backdrop,rolled.backdrop)
   assert.notEqual(Arrangement.total(s),Arrangement.total(rolled))
   historyMove(0);assert.deepEqual(s,rolled)
   historyMove(0);assert.deepEqual(s,original)

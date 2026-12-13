@@ -38,7 +38,7 @@ Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touc
 
 Tap **Live** at the top to hide the editor and expand the performance surface. **Studio** returns to editing without interrupting playback. Click a different section to jump there, or click the current one to stop and edit. Pads light up with audible steps. On wide screens the level display reads the Web Audio mix.
 
-The banner follows the genre or the selected classical preset. The seven genre illustrations, ten preset illustrations and palettes are in `dist/scenes/` and `dist/coast.css`. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
+The banner follows the genre or the selected classical preset. The 30 genre illustrations, ten preset illustrations and palettes are in `dist/scenes/` and `dist/coast.css`. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
 
 ## Classical presets and new songs
 
@@ -51,3 +51,5 @@ The banner follows the genre or the selected classical preset. The seven genre i
 Switch between **Studio** and **Code** without stopping playback. Code shows the generated Strudel source for the full song, follows the active bar and lights up the current sixteenth-note step on each audible track. Brighter colors indicate hits. Muted tracks are omitted, and solo settings are respected.
 
 On phones, use **Files** in Studio to save a copy or import a project. On desktop, use the song menu beside the title. Use **Export** in Code to copy the source or download a .strudel file. The inline view is read-only. Edit the music in Studio. The night palette is always on.
+
+Each generated song keeps its groove, bass pattern, melodic contour and lead sound across its sections. Randomizing with the genre locked switches between two banners for that style. The artwork choice persists in saved songs.
