@@ -7,6 +7,7 @@ Create a list of only my input - the TODO, and after the items have been impleme
 
 ## DONE
 
+- [when changing genre or randomizing song, the background stays the same](https://github.com/timconradinc/strudel-studio/commit/89e20cfad31089d8f16e8d47cc84d19d180c7312)
 - [the songs generated seem to always be very similar, they should be more different.](https://github.com/timconradinc/strudel-studio/commit/9528355d3040ca875f43e2e412f9630cbf2c38de)
 - [the background image on the top should always change based on style](https://github.com/timconradinc/strudel-studio/commit/9528355d3040ca875f43e2e412f9630cbf2c38de)
 - [the background image needs more variations](https://github.com/timconradinc/strudel-studio/commit/9528355d3040ca875f43e2e412f9630cbf2c38de)
