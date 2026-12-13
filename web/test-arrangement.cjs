@@ -7,12 +7,22 @@ const document={getElementById(id){
   return map[id]??={classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
 },querySelectorAll:()=>[]}
 const setTimeout=fn=>fn()
-const source=['arrangement.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
+const source=['arrangement.js','sounds.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
   hit=()=>{}
   assert.equal(s.order.length,1)
   assert.equal($('grid').innerHTML.match(/aria-pressed/g).length,64)
+  assert(html.indexOf('id="editor"')<html.indexOf('class="panel arrangement"'))
+  for(const genre of genres)for(const t of range(8)){
+    const key=Sounds.id(track(t),genre)
+    assert(Sounds.choices(t).includes(key))
+    assert(fs.statSync('dist/samples/'+key+'.wav').size>2000)
+  }
+  assignSample(3,'gm_acoustic_bass')
+  assert.equal(JSON.parse(localStorage.studioV1).tracks[3].sample,'gm_acoustic_bass')
+  codeView();assert(modal.innerHTML.includes('gm_acoustic_bass.wav'))
+  historyMove(0);assert.equal(s.tracks[3].sample,undefined)
   const old={...s,section:'Verse',bars:[empty(4)]}
   delete old.order;delete old.patterns
   assert.equal(Arrangement.pattern(Arrangement.validate(old)).role,'Verse')
@@ -80,7 +90,7 @@ function checks(){
   assert.notDeepEqual(part().bars,Arrangement.pattern(prior).bars)
   historyMove(0);assert.deepEqual(s,prior)
   assert(html.indexOf('id="parts"')>html.indexOf('id="pads"'))
-  assert(html.indexOf('id="parts"')<html.indexOf('class="panel arrangement"'))
+  assert(html.indexOf('id="parts"')>html.indexOf('class="panel arrangement"'))
   for(const type of genres)for(const mode of ['light','lift','melody','original']){
     const song=Arrangement.template(fresh(),type,1,true)
     const count=Arrangement.total(song)

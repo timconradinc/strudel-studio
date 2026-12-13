@@ -27,3 +27,16 @@ Playwright MCP checked the [live Vibes build](https://github.com/timconradinc/ti
 - [Stopped on the Intro at 390 × 844](screenshots/phone.png)
 
 At phone width, the Pre-chorus label is clipped and only a few steps fit beside the track labels. The phone check used a resized desktop viewport. Audio output was not assessed.
+
+## Sampled instruments and pads
+
+The compact pads sit below playback. Choose **Expand** to show sample names and larger targets. **Sounds** lets you preview a sound and assign it to a track. Each song type has a default kit. Synthesized voices remain available and cover missing or loading samples. The sequencer comes before the arrangement, with the current section and bar pinned above the editor.
+
+Serve the complete dist directory over HTTP, including [sample credits](dist/samples/credits.txt) and WAV files. Strudel export includes a sample map referencing the public GitHub files. Strudel needs network access to fetch them.
+
+Playwright views from the updated build
+
+- [Compact pads](screenshots/compact.png)
+- [Expanded pads during playback](screenshots/expanded.png)
+- [Sample picker](screenshots/sounds.png)
+- [Phone layout](screenshots/performance.png)
