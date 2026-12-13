@@ -10,6 +10,9 @@ const setTimeout=fn=>fn()
 const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
 eval(source+';\n('+checks.toString()+')()')
 function checks(){
+  for(const [,handler] of html.matchAll(/onclick="(switchView[^"]+)"/g)){
+    assert.doesNotThrow(()=>new Function(handler))
+  }
   hit=()=>{}
   // Long spaces should ring out. A following sixteenth should shorten the hold.
   const spaced=Sounds.envelope(6,'synth',.26,1)
@@ -311,6 +314,14 @@ function checks(){
   genres.forEach(()=>historyMove(0))
   assert.deepEqual(s,oldSong)
   assert(html.indexOf('class="transport row"')<html.indexOf('<header>'))
+  assert(html.indexOf('</header>')<html.indexOf('class="arrangement"'))
+  assert(html.indexOf('id="studioTab"')<html.indexOf('id="arrangementTab"'))
+  assert(html.indexOf('id="arrangementTab"')<html.indexOf('id="codeTab"'))
+  assert(html.indexOf('id="timeline"')<html.indexOf('id="arrangeTools"'))
+  assert(!html.includes('id="arrangeToggle"'))
+  assert($('orderList').innerHTML.includes('Edit'))
+  assert($('orderList').innerHTML.includes('Play'))
+  assert.equal($('orderList').innerHTML.match(/class="order-row/g).length,s.order.length)
   assert(html.indexOf('class="arrangement"')<html.indexOf('class="row title"'))
   assert(html.indexOf('class="transport row"')<html.indexOf('class="arrangement"'))
   templates()

@@ -16,17 +16,19 @@ During playback, bass and melody notes sustain through gaps and fade into the ne
 
 **Randomize song** keeps the song name and number, generates a different genre and arrangement, and starts playback. Click the lock next to **Genre** to keep the style when randomizing. **Undo** restores the previous song. **Randomize bar** affects the selected bar.
 
-Select a segment and choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Edit** changes repeat counts, moves or removes a position, or makes a link independent. **From start** plays the entire order. Switch Play to Segment to practice one part.
+Switch between **Studio**, **Arrangement** and **Code** without interrupting playback. The artwork keeps the same dimensions. The strip beneath it shows the current section, bar, repeat and playback progress in every view.
+
+In **Arrangement**, each row shows the section’s bar range, length and repeats. Tap its play button to start there or **Edit** to change its role, repeats or position. **Edit notes** opens the sequencer in Studio. Choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Unlink** makes a shared section independent. **Remove** deletes just that position. **From start** plays the entire order. Switch Play to Loop section to practice one part.
 
 Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
 
 Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The play bar and arrangement stay visible while scrolling in portrait mode.
 
-The arrangement below the play bar shows the active section, bar and progress. Click another section in the strip to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
+Click another section in the strip to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
 
 ## Playing and recording
 
-Open **Arrangement** below the play bar for section lengths, editing, repeat and loop controls. Tap another section to play from its first bar.
+Tap **From start** in Arrangement to play the whole song, or use the timeline below the artwork in any view to jump to a section.
 
 Pads start collapsed in Studio. Press ▼ to show 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. Press ▲ to hide the pad grid. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
@@ -62,7 +64,7 @@ The banner follows the genre or the selected classical preset. The 30 genre illu
 
 ## Code during playback
 
-Switch between **Studio** and **Code** without stopping playback. Code shows the generated Strudel source for the full song, follows the active bar and lights up the current sixteenth-note step on each audible track. Brighter colors indicate hits. Muted tracks are omitted, and solo settings are respected.
+Code shows the generated Strudel source for the full song, follows the active bar and lights up the current sixteenth-note step on each audible track. Brighter colors indicate hits. Muted tracks are omitted, and solo settings are respected.
 
 On phones, use **Files** in Studio to rename a song, save a copy or import a project. Swipe the sequencer sideways to reach all 16 steps. Track labels, mute and solo stay on the left. On desktop, use the song menu beside the title. Use **Export** in Code to copy the source or download a .strudel file. The inline view is read-only. Edit the music in Studio. The night palette is always on.
 
