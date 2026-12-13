@@ -7,6 +7,11 @@ Create a list of only my input - the TODO, and after the items have been impleme
 
 ## DONE
 
+- [move the arrangement and showing what section is playing below the image.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
+- [when switching to code mode, the image on top should not resize, but stay constant.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
+- [the arrangement section needs to be reworked and should have it's own section by studio | arrangement | code. The arrangement section now has more space, use it to make it more intuitive.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
+- [below the image should always show the section of music being played, regardless of studio / arrangement / code.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
+- [everything needs to work on a phone.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
 - [they shouldn't just be drum pads, they should be re-assignable based on genre and user preference.](https://github.com/timconradinc/strudel-studio/commit/6014dca4cf25e2737ccbc22a1d6ab150b1df3bcc)
 - [the drum pads should default to being closed](https://github.com/timconradinc/strudel-studio/commit/87381625c520b8efbd033b540f25fc174dfcc054)
 - [the strudel code generated should be more like this song](https://github.com/timconradinc/strudel-studio/commit/105bb4d64b01573027dd25a75b1478272be4cf10)
