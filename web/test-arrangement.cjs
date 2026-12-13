@@ -43,15 +43,21 @@ function checks(){
     const t=Arrangement.template(fresh(),type,form,playable)
     Arrangement.validate(JSON.parse(JSON.stringify(t)))
     assert.equal(Arrangement.flatten(t).flat(2).some(Boolean),playable)
-    assert.equal(Arrangement.total(t),t.order.length*2)
+    assert.equal(Arrangement.total(t),Arrangement.flatten(t).length)
+    assert(new Set(t.order.map(({key})=>t.patterns[key].bars.length)).size>1)
+    const prev=Arrangement.total(t)
+    const sizes=Arrangement.lengths(type,form,prev)
+    const regenerated=Arrangement.template(fresh(),type,form,true,sizes)
+    assert.notEqual(Arrangement.total(regenerated),prev)
   }
-  map.formPick={value:'1'};templates();$('stylePick').value='Pop';$('formPick').value='1';previewForm();useForm(false)
+  map.formPick={value:'1'};templates();$('stylePick').value='Pop';$('formPick').value='1';previewForm();const shown=$('formTime').textContent;useForm(false)
+  assert(shown.includes('· '+Arrangement.total(s)+' bars ·'))
   assert.equal(Arrangement.uses(s,1),2)
   s.order[0].times=2
-  ctx={currentTime:0};playing=true;next=0;step=32;tick()
+  ctx={currentTime:0};playing=true;next=0;step=part().bars.length*16;tick()
   assert.equal(pass,1);assert.equal(s.cursor,0)
-  next=0;step=32;tick();assert.equal(s.cursor,1);assert.equal(bar,0)
-  loopPart=true;next=0;step=32;tick();assert.equal(s.cursor,1)
+  next=0;step=part().bars.length*16;tick();assert.equal(s.cursor,1);assert.equal(bar,0)
+  loopPart=true;next=0;step=part().bars.length*16;tick();assert.equal(s.cursor,1)
   playing=false
   const prev=structuredClone(s)
   toggle=()=>{playing=!playing}
@@ -59,5 +65,24 @@ function checks(){
   clearAll();assert.equal(s.order.length,1);assert.equal(part().bars.length,1)
   historyMove(0);assert.equal(part().bars.length,8)
   historyMove(0);assert.deepEqual(s,prev)
+  const oldSong=structuredClone(s)
+  loopPart=true;replace=true;sel=3
+  for(const type of genres){
+    const previous=Arrangement.total(s)
+    $('genre').value=type
+    $('genre').onchange()
+    assert.equal(s.genre,type)
+    assert.equal(s.bpm,Arrangement.catalog[type][0])
+    assert.equal(s.name,oldSong.name)
+    assert.equal(s.cursor+step+pass+bar+sel,0)
+    assert.equal(loopPart||replace,false)
+    assert.notEqual(Arrangement.total(s),previous)
+    assert(Arrangement.flatten(s).flat(2).some(Boolean))
+    assert.deepEqual(JSON.parse(localStorage.studioV1),s)
+  }
+  genres.forEach(()=>historyMove(0))
+  assert.deepEqual(s,oldSong)
+  assert(html.indexOf('class="transport row"')<html.indexOf('id="pads"'))
+  assert(html.indexOf('id="pads"')<html.indexOf('class="panel arrangement"'))
   console.log('Arrangement checks passed, including 30 templates with music and empty.')
 }

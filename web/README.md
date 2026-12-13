@@ -13,3 +13,5 @@ Choose **Song templates** to preview a full or short structure in any of the 15 
 Select a segment and choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Edit** changes repeat counts, moves or removes a position, or makes a link independent. **From start** plays the entire order. Switch Play to Segment to practice one part.
 
 Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
+
+Changing **Song type** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
