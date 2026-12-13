@@ -15,3 +15,5 @@ Select a segment and choose **Clone** for independent notes or **Link** for shar
 Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
 
 Changing **Song type** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
+
+The section strip follows playback below the pads. Click the playing section to stop on the current bar or select a different section to stop on its first bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Song type** rebuilds the entire arrangement.
