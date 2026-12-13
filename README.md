@@ -1,33 +1,33 @@
-# strudel-studio
+# Recreating Strudel Studio
 
-A graphical studio for [Strudel](https://strudel.cc): step sequencer, piano roll, pattern tracks, song sections, recording pads and real instruments. Everything you build is written out as real Strudel code.
+Strudel Studio is a design for a local music sequencer built in Godot for web and phone use. These documents capture the product decisions and provide a proposed build order. The workspace contains no application code or bundled audio.
 
-Live: https://timconradinc.github.io/strudel-studio/
+## Reading guide
 
-## Workflow
+| File | What it answers |
+| --- | --- |
+| [Product brief](docs/intent.md) | What can a player do and what should happen? |
+| [Interface and brand](docs/brand.md) | How should the grid, transport, editors and controls look and behave? |
+| [Technical design](TECH_STACK.md) | How can the data model, clock, playback and file handling fit together? |
+| [Status](STATUS.md) | Which choices are agreed, proposed or still open? |
+| [Acceptance checks](docs/acceptance.md) | How can someone test a recreation against the intended behavior? |
 
-- **New Groove** — one click, a one-bar groove in a random style.
-- **New Song** — pick a Genre, Generated or Empty, then **Create Song** (Song shape and Number of parts are under More options).
-- **Instrument set** — swaps the sounds in the current song; notes, rhythms, arrangement and tempo stay.
-- **Randomize section** sits beside the section, with an Undo right after it.
-- **+ Add Part** — New Part, Duplicate Part (independent copy) or Repeat Existing Part (a linked repeat: edits apply to every occurrence, marked 🔗). Each part's ⋯ menu has Move Up / Move Down; on a laptop you can also drag.
-- **🎻 Examples** (left of My Grooves) opens the classical pieces; **My Grooves** opens your saved songs; **Save** sits beside it. The menu shows the song title — a green **New:** for an unsaved generated song, and **Unsaved changes** after editing a saved one.
-- **Phones** get a bottom dock with Rewind, Play/Stop, Repeat song, Tempo, Examples, My Grooves and Save, plus full-width **Tracks / Pads / Chords / Code** views (Record stays in Pads, Run Code in Code). Laptops show the same controls side by side, with keyboard shortcuts (Space play/stop, R randomize section, Ctrl/⌘+Enter run code, Ctrl/⌘+Z undo).
+Use the product brief for behavior and the status file for scope. The architecture, layout sketch and test fixtures are starting points. Examples such as Betty and 120 BPM illustrate a session.
 
-## Settings
+## Proposed build order
 
-App defaults live in [`settings.json`](settings.json), which the app reads when it starts (the same defaults are built into `index.html` as a fallback). It covers:
+1. **Make a beat.** Create the Godot project and connect the empty four-track grid to a shared clock. Test playback, step edits, the visual pulse and the independent audible click on desktop and phone.
+2. **Keep a take.** Add recording, snap, bass editing, history and local saves. Check both an empty launch and a restart with saved work.
+3. **Arrange a song.** Chain bars and linked segments. Connect both arrangement views, loops, naming and cross-song copy to the same song data.
+4. **Connect Strudel.** Start with live read-only output and copy. Test playback of exported patterns on [strudel.cc](https://strudel.cc/). Add a separate, strict import flow for the supported subset. Live code editing remains a longer-term goal.
+5. **Shape the sound.** Add sample recording and slicing, mixer groups, effect chains, presets and automation.
+6. **Generate variations.** Use musical rules, genre templates, locks and reproducible seeds. Keep previews separate from edits. No AI is involved.
+7. **Round out the studio.** Add Explore, lessons, audio exports, MIDI file exchange and controller mapping. Test each feature on the intended devices.
 
-- `attribution`: the model credited in generated code
-- `defaultPreset`, `maxSaves`, `undoDepth`
-- `codePanel`: width, limits, collapsed, line wrapping
-- `controls`: ranges and defaults for volume, pitch, tone, decay, attack, release
-- `pads`: phone/desktop grid sizes, colours per instrument type, symbol colour, default pad sounds
+## Decisions to preserve
 
-Your own choices (pad sounds, code panel size, "prefer synths", saved grooves) are kept in the browser.
-
-Generated with Claude Opus 5.5. Version: 2026-11-26-02 (date + build number for that day, shown under the logo and in the generated code).
-
-## Disclaimer
-
-Strudel Studio is vibe-coded: the whole app was written by Claude (Anthropic's AI) from plain-language requests. Generated music only follows general ideas about each genre (typical tempos, instruments, rhythms and chord moves) and is largely random, so treat it as a starting point, not a faithful example of the style.
+- An empty studio has four playable instruments and zero notes. The starter groove is optional.
+- A song has one genre. A segment can vary without changing that genre or any other occurrence.
+- Recording ends after one full pattern pass, even when playback loops.
+- A manual genre change previews a bass adaptation. A full random roll can choose a new genre and scale independently when unlocked.
+- Invalid or unsupported Strudel input rejects the entire import. Keep the text editable and the project intact.
