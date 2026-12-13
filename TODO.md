@@ -7,6 +7,7 @@ Create a list of only my input - the TODO, and after the items have been impleme
 
 ## DONE
 
+- [they shouldn't just be drum pads, they should be re-assignable based on genre and user preference.](https://github.com/timconradinc/strudel-studio/commit/6014dca4cf25e2737ccbc22a1d6ab150b1df3bcc)
 - [the drum pads should default to being closed](https://github.com/timconradinc/strudel-studio/commit/87381625c520b8efbd033b540f25fc174dfcc054)
 - [the strudel code generated should be more like this song](https://github.com/timconradinc/strudel-studio/commit/105bb4d64b01573027dd25a75b1478272be4cf10)
 - [on the left of randomize song there needs to be a toggle to use samples when making new music. all notes played should follow a more natural sustain, not just an instant hit](https://github.com/timconradinc/strudel-studio/commit/e6d819dd9cee0fb4da9c35a057f8979f39f3f0a3)
