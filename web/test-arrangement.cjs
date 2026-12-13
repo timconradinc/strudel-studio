@@ -28,12 +28,14 @@ function checks(){
     assert.equal(version,digest.slice(0,12),file+' cache key')
   }
   assert(html.includes('studio.js?v=')&&html.includes('classical.js?v='))
-  let expanded=true
+  let expanded=html.match(/class="([^"]+)" id="padRack"/)[1].split(' ').includes('expanded')
+  assert.equal(expanded,false)
+  assert.match(html,/id="expandPads"[^>]*aria-expanded="false"[^>]*>▼/)
   $('padRack').classList.toggle=()=>expanded=!expanded
   togglePads()
-  assert.equal($('expandPads').textContent,'▼')
-  togglePads()
   assert.equal($('expandPads').textContent,'▲')
+  togglePads()
+  assert.equal($('expandPads').textContent,'▼')
   for(const path of [...Object.values(genreArt).flat(),...Object.values(presetArt)]){
     const [file,key]=path.split('?v=')
     const data=fs.readFileSync('dist/'+file)

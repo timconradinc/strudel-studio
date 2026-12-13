@@ -28,7 +28,7 @@ The arrangement below the play bar shows the active section, bar and progress. C
 
 Open **Arrangement** below the play bar for section lengths, editing, repeat and loop controls. Tap another section to play from its first bar.
 
-The pad grid opens with 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. The ▲ button hides the pad grid and ▼ restores it. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
+Drum pads start collapsed in Studio. Press ▼ to show 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. Press ▲ to hide the pad grid. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
 In **Sounds**, choose a pad to preview and assign a sample, or use **Kit** to change the main instrument sounds while preserving notes, tempo and song genre. Extra percussion tracks retain individual assignments. Undo restores the prior kit.
 
