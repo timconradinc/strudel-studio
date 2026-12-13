@@ -28,9 +28,11 @@ The arrangement below the play bar shows the active section, bar and progress. C
 
 Open **Arrangement** below the play bar for section lengths, editing, repeat and loop controls. Tap another section to play from its first bar.
 
-Drum pads start collapsed in Studio. Press ▼ to show 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. Press ▲ to hide the pad grid. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
+Pads start collapsed in Studio. Press ▼ to show 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. Press ▲ to hide the pad grid. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
-In **Sounds**, choose a pad to preview and assign a sample, or use **Kit** to change the main instrument sounds while preserving notes, tempo and song genre. Extra percussion tracks retain individual assignments. Undo restores the prior kit.
+In **Pads → Sounds**, select any of the 16 pads, then choose an instrument family. **Preview** plays a sound and **Use** assigns it without changing the recorded rhythm or pitches. **Use kit** borrows another genre’s sounds while keeping personal assignments. **Reset to genre defaults** clears those assignments and the borrowed kit for this genre. Undo and Redo include layout changes.
+
+The browser remembers layouts separately for each genre. New songs and randomizations reuse them. Turning Samples off uses synthesized voices for new songs. Saved song files include their own assignments, so importing a song leaves the browser’s preferences alone. Undo restores the prior kit.
 
 Serve the entire dist directory, including the WAV files and [sample credits](dist/samples/credits.txt). Strudel code exports reference the public sample library on GitHub. Synth voices cover missing or loading samples.
 
