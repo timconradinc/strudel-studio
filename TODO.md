@@ -5,6 +5,10 @@ Create a list of only my input - the TODO, and after the items have been impleme
 
 ## TODO
 
+- the songs generated seem to always be very similar, they should be more different.
+- the background image on the top should always change based on style
+- the background image needs more variations
+
 ## DONE
 
 - [Show a song-specific illustration for each preset. Abstract scenes are fine.](https://github.com/timconradinc/strudel-studio/commit/7a6bdc592abbd3a1055d9d769e2c07aab793005f)
