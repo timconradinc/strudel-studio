@@ -38,7 +38,7 @@ Playwright MCP checked layouts at 320, 390 and 1366 pixels wide. A Chromium touc
 
 Tap **Live** at the top to hide the editor and expand the performance surface. **Studio** returns to editing without interrupting playback. Click a different section to jump there, or click the current one to stop and edit. Pads light up with audible steps. On wide screens the level display reads the Web Audio mix.
 
-The banner follows the genre or the selected classical preset. The 30 genre illustrations, ten preset illustrations and palettes are in `dist/scenes/` and `dist/coast.css`. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
+The banner follows the genre or the selected classical preset. The 30 genre illustrations and ten preset illustrations live in `dist/scenes/`. Their versioned paths are in `dist/studio.js` and palettes are in `dist/coast.css`. The banner and preview use image elements so color extensions can override backgrounds without freezing the artwork. Keep them with the player when publishing. Playwright checked 15 genre looks and 16 viewport widths from 320 to 1440 pixels.
 
 ## Classical presets and new songs
 

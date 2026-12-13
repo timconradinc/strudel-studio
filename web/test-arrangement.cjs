@@ -4,7 +4,7 @@ const html=fs.readFileSync('dist/index.html','utf8'),localStorage={},lucide={},m
 lucide.createIcons=noop
 const document={getElementById(id){
   assert(html.includes('id="'+id+'"')||map.modal?.innerHTML.includes('id="'+id+'"'),id)
-  return map[id]??={dataset:{},style:{},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
+  return map[id]??={dataset:{},style:{setProperty:noop},getAttribute(key){return this[key]},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
 },querySelectorAll:()=>[]}
 const setTimeout=fn=>fn()
 const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
@@ -23,11 +23,10 @@ function checks(){
   assert.equal($('expandPads').textContent,'▼')
   togglePads()
   assert.equal($('expandPads').textContent,'▲')
-  const styling=fs.readFileSync('dist/coast.css','utf8')
-  for(const [,path] of styling.matchAll(/url\((scenes[^)]+)\)/g)){
+  for(const path of [...Object.values(genreArt).flat(),...Object.values(presetArt)]){
     const [file,key]=path.split('?v=')
     const data=fs.readFileSync('dist/'+file)
-    if(key)assert.equal(key,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,12))
+    assert.equal(key,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,12))
   }
   assert.equal(s.order.length,1)
   assert.equal($('grid').innerHTML.match(/aria-pressed/g).length,64)
@@ -112,9 +111,7 @@ function checks(){
   const art=new Set()
   for(const genre of genres){
     const patterns=new Set(),leads=new Set()
-    for(const line of styling.split('\n').filter(line=>line.startsWith(':is(#studio,#draftArt)[data-genre="'+genre+'"]')&&!line.includes('data-scene'))){
-      art.add(line.match(/scenes\/[a-z]+/)[0])
-    }
+    for(const variant of [0,1])art.add(artwork(genre,variant))
     for(let n=0;n<24;n++){
       const song=Arrangement.template(fresh(),genre,1,true)
       Arrangement.validate(song)
@@ -187,7 +184,7 @@ function checks(){
     assert(playing)
     assert.equal(s.genre,'Classical')
     const scene=Classical.scene(s)
-    assert(scene&&styling.includes('scenes/'+scene+'.svg'))
+    assert(scene&&$('bannerArt').src.startsWith('scenes/'+scene+'.svg?v='))
     assert.equal(Classical.scene({...s,name:'Renamed'}),scene)
     assert.equal(Classical.scene({...s,preset:undefined}),scene)
     assert.equal(Classical.scene({...s,preset:'unknown'}),'')
@@ -261,6 +258,7 @@ function checks(){
   assert([0,1].includes(draftBackdrop))
   $('draftName').value='Test song'
   $('formPick').value='0';previewForm();useForm(false)
+  assert.equal($('bannerArt').src,$('draftArt').src)
   assert.equal(s.backdrop,draftBackdrop)
   assert.equal(s.name,'Test song');assert.equal(s.genre,genre)
   assert.equal(s.id,original.id+1)
@@ -271,12 +269,15 @@ function checks(){
   assert.notEqual(s.genre,original.genre)
   assert.equal(s.id,original.id)
   assert.equal(s.name,original.name)
+  const rolledArt=$('bannerArt').src
   const rolled=structuredClone(s)
   toggleGenreLock();randomSong()
+  assert.notEqual($('bannerArt').src,rolledArt)
   assert.equal(s.genre,rolled.genre)
   assert.notEqual(s.backdrop,rolled.backdrop)
   assert.notEqual(Arrangement.total(s),Arrangement.total(rolled))
   historyMove(0);assert.deepEqual(s,rolled)
+  assert.equal($('bannerArt').src,rolledArt)
   historyMove(0);assert.deepEqual(s,original)
   console.log('Arrangement checks passed, including 30 templates with music and empty.')
 }
