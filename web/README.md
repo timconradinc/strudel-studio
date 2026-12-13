@@ -17,3 +17,13 @@ Run `node test-arrangement.cjs` from this directory to check the model, legacy s
 Changing **Song type** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The pads stay below the transport as you scroll.
 
 The section strip follows playback below the pads. Click the playing section to stop on the current bar or select a different section to stop on its first bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Song type** rebuilds the entire arrangement.
+
+## Browser verification
+
+Playwright MCP checked the [live Vibes build](https://github.com/timconradinc/timconraddotorg/commit/bdbeb2e) in an isolated Chromium session. Selecting Pop generated an arrangement. Starting playback highlighted the Intro. Clicking the current section stopped playback and switched the display to Editing.
+
+- [Empty studio at 1366 × 960](screenshots/desktop.png)
+- [Pop arrangement during playback at 1366 × 960](screenshots/playing.png)
+- [Stopped on the Intro at 390 × 844](screenshots/phone.png)
+
+At phone width, the Pre-chorus label is clipped and only a few steps fit beside the track labels. The phone check used a resized desktop viewport. Audio output was not assessed.
