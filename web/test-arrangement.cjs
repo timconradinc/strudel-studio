@@ -4,7 +4,7 @@ const html=fs.readFileSync('dist/index.html','utf8'),localStorage={},lucide={},m
 lucide.createIcons=noop
 const document={getElementById(id){
   assert(html.includes('id="'+id+'"')||map.modal?.innerHTML.includes('id="'+id+'"'),id)
-  return map[id]??={style:{},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
+  return map[id]??={dataset:{},style:{},value:'',setAttribute:noop,classList:{toggle:noop,add:noop,remove:noop},getContext:()=>({clearRect:noop,fillRect:noop}),showModal:noop,close:noop}
 },querySelectorAll:()=>[]}
 const setTimeout=fn=>fn()
 const source=['arrangement.js','sounds.js','classical.js','studio.js'].map(n=>fs.readFileSync('dist/'+n,'utf8')).join('\n')
@@ -112,7 +112,7 @@ function checks(){
   const art=new Set()
   for(const genre of genres){
     const patterns=new Set(),leads=new Set()
-    for(const line of styling.split('\n').filter(line=>line.startsWith('#studio[data-genre="'+genre+'"]')&&!line.includes('data-scene'))){
+    for(const line of styling.split('\n').filter(line=>line.startsWith(':is(#studio,#draftArt)[data-genre="'+genre+'"]')&&!line.includes('data-scene'))){
       art.add(line.match(/scenes\/[a-z]+/)[0])
     }
     for(let n=0;n<24;n++){
@@ -256,8 +256,12 @@ function checks(){
   assert.notEqual($('stylePick').value,current)
   assert.deepEqual(s,original)
   const genre=$('stylePick').value
+  assert.equal($('draftArt').dataset.genre,genre)
+  const draftBackdrop=Number($('draftArt').dataset.backdrop)
+  assert([0,1].includes(draftBackdrop))
   $('draftName').value='Test song'
   $('formPick').value='0';previewForm();useForm(false)
+  assert.equal(s.backdrop,draftBackdrop)
   assert.equal(s.name,'Test song');assert.equal(s.genre,genre)
   assert.equal(s.id,original.id+1)
   assert.equal(Arrangement.total(s),1)
