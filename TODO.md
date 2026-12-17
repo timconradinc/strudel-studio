@@ -4,9 +4,10 @@
 Create a list of only my input - the TODO, and after the items have been implemented, add it under the DONE section along with a link to when the change was made.
 
 ## TODO
-= add a keyboard below the pads section 
 
 ## DONE
+
+- [add a keyboard below the pads section](https://github.com/timconradinc/strudel-studio/commit/5affc8ea7f3e0e72713424378946f33193677f16)
 
 - [move the arrangement and showing what section is playing below the image.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
 - [when switching to code mode, the image on top should not resize, but stay constant.](https://github.com/timconradinc/strudel-studio/commit/388c337fa94e6711e6fabfc2a9e4ba9cd927c87f)
