@@ -422,6 +422,7 @@ const {test}=require('node:test')
 function studioTest(name,run,storage={},copy=false){
   test(name,()=>{
     const localStorage=storage
+    for(const id of Object.keys(map))delete map[id]
     const pending=[]
     const setTimeout=(fn,ms)=>pending.push({fn,ms})
     const setInterval=noop
@@ -472,4 +473,39 @@ studioTest('a delayed scheduler cannot extend the recording window',()=>{
   playing=rec=true;last=15;step=16;next=2
   ctx.currentTime=2.01;pad(8)
   assert.equal(part().bars[0][0].some(Boolean),false)
+})
+studioTest('keyboard previews chromatic pitches without adding a lane',()=>{
+  const heard=[]
+  hit=(i,time,note,key,tr)=>heard.push([note,tr.t])
+  playKey(2)
+  playKey(12)
+  assert.deepEqual(heard,[[2,6],[12,6]])
+  assert.equal(s.tracks.length,4)
+  assert.equal(($('pianoKeys').innerHTML.match(/<button/g)||[]).length,12)
+})
+studioTest('keyboard records high notes, saves, exports and undoes the new lane',()=>{
+  extend(false)
+  before()
+  playing=rec=true;last=step=16;next=0
+  $('keyVoice').value='7:12'
+  drawKeyboard()
+  playKey(12)
+  finishRecording()
+  const song=Arrangement.validate(JSON.parse(localStorage.studioV1))
+  assert.equal(song.patterns[1].bars[1][4][0],24)
+  assert.equal(song.patterns[1].bars[0].length,5)
+  assert.match(scoreCode(song),/n\("/)
+  historyMove(false)
+  assert.equal(s.tracks.length,4)
+})
+studioTest('bass keyboard shares its pad lane and respects the count-in',()=>{
+  $('keyVoice').value='11:0'
+  drawKeyboard()
+  playing=rec=true;last=-1
+  playKey(6)
+  assert.equal(part().bars[0][3][0],0)
+  last=0
+  playKey(6)
+  assert.equal(part().bars[0][3][0],6)
+  assert.equal(s.tracks.length,4)
 })

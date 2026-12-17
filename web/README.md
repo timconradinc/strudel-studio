@@ -38,6 +38,10 @@ Tap **From start** in Arrangement to play the whole song, or use the timeline be
 
 Pads start collapsed in Studio. Press ▼ to show 16 pads on large screens and 12 on smaller ones. **+4 pads** reveals the fourth row. Press ▲ to hide the pad grid. Live view always shows the grid. Keyboard rows are 1234, QWER, ASDF and ZXCV. Tap Record and wait four beats before playing. Recording a new pad adds a sequencer lane across the song.
 
+The **Keyboard** below Pads works in Studio and Live. Choose a sound and starting octave from the menu, then tap the white or black keys. The menu lists melodic and bass pads, including your custom assignments. Use ▲ to collapse the keys independently of the pads.
+
+Tap **Record** and wait four beats to capture a melody. Playing outside a take previews the sound. Recording uses the selected pad’s lane and adds it if needed. Each lane stores one pitch per step, so the last note played on the same step wins. Use separate pads for overlapping parts. Recorded pitches are included in saved songs and Strudel exports.
+
 In **Pads → Sounds**, select any of the 16 pads, then choose an instrument family. **Preview** plays a sound and **Use** assigns it without changing the recorded rhythm or pitches. **Use kit** borrows another genre’s sounds while keeping personal assignments. **Reset to genre defaults** clears those assignments and the borrowed kit for this genre. Undo and Redo include layout changes.
 
 The browser remembers layouts separately for each genre. New songs and randomizations reuse them. Turning Samples off uses synthesized voices for new songs. Saved song files include their own assignments, so importing a song leaves the browser’s preferences alone. Undo restores the prior kit.

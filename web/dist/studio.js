@@ -237,7 +237,10 @@ function mark(n,index,repeat){
  const solo=s.tracks.some(tr=>tr.solo)
  part().bars[bar].forEach((row,i)=>{
    const tr=s.tracks[i]
-   if(row[j]&&!tr.m&&(!solo||tr.solo))flashPad(slotOf(tr))
+   if(row[j]&&!tr.m&&(!solo||tr.solo)){
+     flashPad(slotOf(tr))
+     flashKey(slotOf(tr),row[j])
+   }
  })
  document.querySelectorAll('[data-step="'+j+'"]').forEach(e=>e.classList.add('now'))
  $('pos').textContent=[bar+1,Math.floor(j/4)+1,j%4+1].map(n=>String(n).padStart(2,'0')).join('.')
@@ -388,12 +391,72 @@ function padBank(){
 }
 function drawPads(){
  const rack=$('pads')
- const markup=padBank().map(({tr,key},slot)=>{
+ const bank=padBank()
+ drawKeyboard(bank)
+ const markup=bank.map(({tr,key},slot)=>{
    Sounds.load(key)
    const label=key==='synth'?types[tr.t]:Sounds.names[key]
    return `<button class="pad" aria-label="Play ${label}" style="--c:${colors[tr.t]}" onpointerdown="if(event.button===0)pad(${slot},event.timeStamp)" onclick="if(event.detail===0)pad(${slot})"><small>${padKeys[slot]}</small>${icon(symbols[tr.t])}<b>${label}</b></button>`
  }).join('')
  if(markup!==rack.lastMarkup){rack.innerHTML=markup;rack.lastMarkup=markup}
+}
+function toggleKeyboard(){
+ const button=$('expandKeys')
+ const closed=$('pianoKeys').hidden=!$('pianoKeys').hidden
+ button.setAttribute('aria-expanded',String(!closed))
+ button.setAttribute('aria-label',closed?'Show keyboard':'Hide keyboard')
+ button.textContent=closed?'▼':'▲'
+}
+const keyNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']
+function drawKeyboard(bank=padBank()){
+ const select=$('keyVoice'),keys=$('pianoKeys')
+ const choices=[]
+ for(const slot of [primary[6],primary[3],...range(16).filter(i=>i!==primary[6]&&i!==primary[3])]){
+   const {tr,base}=bank[slot]
+   if(tr.t!==6&&tr.t!==3)continue
+   // Saved lanes support 24 pitches for synth and 12 for all other families.
+   for(const offset of tr.t===6&&base.t===6?[0,12]:[0]){
+     const octave=(tr.t===3?2:4)+offset/12
+     choices.push({value:slot+':'+offset,octave,label:voiceName(tr)+' · C'+octave+' · Pad '+(slot+1)})
+   }
+ }
+ const choice=choices.find(c=>c.value===select.value)||choices[0]
+ const options=choices.map(c=>'<option value="'+c.value+'">'+esc(c.label)+'</option>').join('')
+ if(select.lastMarkup!==options){
+   select.innerHTML=options
+   select.lastMarkup=options
+ }
+ select.disabled=!choice
+ if(!choice){
+   keys.innerHTML=btn('Assign a keyboard sound','showPad(7,6)')
+   keys.octave=null
+   return
+ }
+ select.value=choice.value
+ if(keys.octave===choice.octave)return
+ keys.octave=choice.octave
+ let white=0
+ keys.innerHTML=keyNames.map((name,i)=>{
+   const sharp=name.includes('♯')
+   const position=sharp?'class="sharp" style="left:'+white*100/7+'%"':'class="natural"'
+   if(!sharp)white++
+   const label=name+choice.octave
+   return '<button '+position+' aria-label="Play '+label+'" onpointerdown="if(event.button===0)playKey('+(i+1)+',event.timeStamp)" onclick="if(event.detail===0)playKey('+(i+1)+')">'+(sharp?'':i?name:label)+'</button>'
+ }).join('')
+}
+function flashKey(slot,note){
+ const [selected,offset]=$('keyVoice').value.split(':').map(Number)
+ if(slot!==selected)return
+ const key=$('pianoKeys').children?.[note-offset-1]
+ if(key){
+   key.classList.add('hit')
+   clearTimeout(key.release)
+   key.release=setTimeout(()=>key.classList.remove('hit'),150)
+ }
+}
+function playKey(note,timeStamp){
+ const [slot,offset]=$('keyVoice').value.split(':').map(Number)
+ pad(slot,timeStamp,note+offset)
 }
 function appendTrack(tr){
  const i=s.tracks.push(tr)-1
@@ -409,11 +472,12 @@ function flashPad(slot){
  }
 }
 let touchFrame
-function pad(slot,timeStamp){
+function pad(slot,timeStamp,note=1){
  const at=rec?ctx.currentTime:0
  let {i,tr,key,base}=padBank()[slot]
  flashPad(slot)
- hit(i,undefined,1,key,tr)
+ flashKey(slot,note)
+ hit(i,undefined,note,key,tr)
  if(!rec||last<0)return
  const length=part().bars.length*16
  // The final step may have been queued before a delayed scheduler tick.
@@ -430,7 +494,7 @@ function pad(slot,timeStamp){
    if(touchFrame?.timeStamp===timeStamp&&touchFrame.epoch===epoch)n=touchFrame.n%length
    else touchFrame={timeStamp,epoch,n}
  }
- part().bars[Math.floor(n/16)][i][n%16]=1
+ part().bars[Math.floor(n/16)][i][n%16]=note
  draw()
  if(showingCode)renderCode()
 }
@@ -532,7 +596,7 @@ function assignSample(slot,key,t){
  modal.close()
  toast('Pad '+(slot+1)+' · '+voiceName(padVoice(base))+(saved?' · '+s.genre:' · Song only'))
 }
-function recordOptions(){show('Pad recording','<p>Four clicks count you in. Play one pass with the pads. New sounds get their own tracks. Hits snap to the nearest step.</p><label><input type="checkbox" style="width:auto" '+(replace?'checked':'')+' onchange="replace=this.checked"> Replace the entire pattern instead of overdubbing</label>'+btn('Record pads','modal.close();arm()'))}
+function recordOptions(){show('Pad recording','<p>Four clicks count you in. Play one pass with the pads or keyboard. New sounds get their own tracks. Hits snap to the nearest step.</p><label><input type="checkbox" style="width:auto" '+(replace?'checked':'')+' onchange="replace=this.checked"> Replace the entire pattern instead of overdubbing</label>'+btn('Record pads','modal.close();arm()'))}
 function addTrack(){show('Add instrument',types.map((n,i)=>s.tracks.some(t=>t.t===i&&t.slot===undefined)?'':btn(icon(symbols[i])+n,'add('+i+')')).join('')||'All eight instruments are in use.')}
 function add(i){change(()=>{sel=appendTrack(padBank()[primary[i]].base)});hit(sel);modal.close()}
 function mixer(){show('Mixer',s.tracks.map(tr=>padVoice(tr)).map(({t,v},i)=>`<div class="row">${icon(symbols[t])}${trackName(s.tracks[i])}<input class="end" aria-label="${types[t]} volume" type="range" value="${v}" onchange="change(()=>s.tracks[${i}].v=+this.value);hit(${i})"></div>`).join('')+'<label>Master <input type="range" value="'+volume*100+'" oninput="volume=this.value/100;document.querySelector(\'.volume input\').value=this.value"></label>')}
@@ -765,6 +829,7 @@ async function readSong(file){try{
 document.onkeydown=e=>{if(modal.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.repeat)return
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();historyMove(e.shiftKey);return}
  if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.code==='Space'&&e.target.closest?.('#keyboard'))return
  if(e.code==='Space'){e.preventDefault();toggle()}else if(!showingCode&&e.key.length===1){let i=padKeys.indexOf(e.key.toUpperCase());if(i>=0)pad(i)}
 }
 
