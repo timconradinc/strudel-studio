@@ -2196,7 +2196,7 @@ function highlight(src){
   return out+esc(src.slice(last))+'\n';
 }
 function paintCode(){hlEl.innerHTML=highlight(codeEl.value);hlEl.scrollTop=codeEl.scrollTop;hlEl.scrollLeft=codeEl.scrollLeft;}
-codeEl.addEventListener('input',()=>{const was=customCode;customCode=true;if(!was)syncPlayBtn();document.getElementById('banner').classList.add('show');paintCode();updateShareLink(codeEl.value);});
+codeEl.addEventListener('input',()=>{const was=customCode;customCode=true;if(!was)syncPlayBtn();document.getElementById('banner').classList.add('show');paintCode();updateShareLink(codeEl.value);checkDirty();renderSongName();});
 codeEl.addEventListener('scroll',()=>{hlEl.scrollTop=codeEl.scrollTop;hlEl.scrollLeft=codeEl.scrollLeft;});
 codeEl.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runCode(true);}
@@ -4009,15 +4009,20 @@ function loadSave(id){autoOpenFor=null;openPart=null;if(playing)pendingLead=true
   const sv=getSaves().find(x=>x.id===id);if(!sv)return;
   pushUndo(`load “${sv.name}”`);
   state=normalizeState(JSON.parse(JSON.stringify(sv.state)),true);state.name=sv.name;state.source={kind:'save',id:sv.id};
-  customCode=!!sv.code;
+  customCode=typeof sv.code==='string';
+  if(customCode)codeEl.value=sv.code;
   document.getElementById('banner').classList.toggle('show',customCode);
   changed(true);syncPresetSel();markPristine();
-  if(customCode){codeEl.value=sv.code;paintCode();updateShareLink(sv.code);if(playing)runCode(false);}
+  if(customCode){paintCode();updateShareLink(sv.code);if(playing)runCode(false);}
   toast(`Loaded “${sv.name}”`,undoAction);
 }
 // what's loaded now: state.source = {kind:'new'|'save'|'example', id}, state.name = its name
-function songSig(){try{syncSection();return JSON.stringify([state.bpm,state.swing,state.vibeBrightness??100,state.arrangement,state.sections.map(x=>[x.repeat,x.prog,x.tracks.map(t=>[t.type,t.sound,t.wave,t.hits,t.notes,t.mini,t.fx,t.mods,t.steps,t.muted,t.solo])])]);}catch(e){return'';}}
-function markPristine(){if(state.source)state.source.sig=songSig();}
+function songSig(){try{syncSection();return JSON.stringify([state.bpm,state.swing,state.vibeBrightness??100,state.arrangement,state.sections.map(x=>[x.repeat,x.prog,x.tracks.map(t=>[t.type,t.sound,t.wave,t.hits,t.notes,t.mini,t.fx,t.mods,t.steps,t.muted,t.solo])]),...(customCode?[codeEl.value]:[])]);}catch(e){return'';}}
+function markPristine(){
+  if(!state.source)return;
+  state.source.sig=songSig();
+  if(state.source.kind==='save')state.source.dirty=false;
+}
 // a changed song is a new song: it gets a new name (shown as “New save”, changed from the old one)
 function renameAsNew(){const old=state.name;state.name=suggestName();state.source={kind:'new',from:old};}
 function checkDirty(){
@@ -4674,9 +4679,11 @@ function undo(){
   clearPartQueue();
   const u=undoStack.pop();if(!u){toast('Nothing to undo');return;}
   state=normalizeState(JSON.parse(u.state));
-  customCode=!!u.code;document.getElementById('banner').classList.toggle('show',customCode);
+  customCode=typeof u.code==='string';
+  if(customCode)codeEl.value=u.code;
+  document.getElementById('banner').classList.toggle('show',customCode);
   changed(true);syncPresetSel();
-  if(customCode){codeEl.value=u.code;paintCode();updateShareLink(u.code);if(playing)runCode(false);}
+  if(customCode){paintCode();updateShareLink(u.code);if(playing)runCode(false);}
   syncUndoBtn();toast(`↶ Undid: ${u.label}`);
 }
 const undoAction={label:'Undo',fn:()=>undo()};

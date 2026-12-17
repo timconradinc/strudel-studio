@@ -416,3 +416,60 @@ function checks(){
   s=session
   console.log('Arrangement checks passed, including 30 templates with music and empty.')
 }
+
+// Each regression starts with its own studio and a controllable audio clock.
+const {test}=require('node:test')
+function studioTest(name,run,storage={},copy=false){
+  test(name,()=>{
+    const localStorage=storage
+    const pending=[]
+    const setTimeout=(fn,ms)=>pending.push({fn,ms})
+    const setInterval=noop
+    eval(source+';\nhit=noop;ctx={currentTime:0};Sounds.ready=()=>null;('+run.toString()+')()')
+  })
+}
+studioTest('retain an unreadable project after startup and editing',()=>{
+  edit(0,0)
+  assert.ok(Object.values(localStorage).includes('{broken'))
+  assert.equal(JSON.parse(localStorage.studioV1).patterns[1].bars[0][0][0],1)
+  files()
+  assert.match(modal.innerHTML,/recover/i)
+},{studioV1:'{broken'})
+studioTest('preserve the original if storage cannot hold a recovery copy',()=>{
+  edit(0,0)
+  assert.equal(localStorage.studioV1,'invalid')
+},Object.preventExtensions({studioV1:'invalid'}))
+studioTest('record through the last 50 ms and close exactly at the downbeat',()=>{
+  playing=rec=true
+  next=0;step=0;last=0
+  ctx.currentTime=1.95;tick()
+  pad(8)
+  assert.equal(part().bars[0][0][15],1)
+  ctx.currentTime=2;pad(9);tick()
+  assert.equal(rec,false)
+  assert.equal(part().bars[0][1].some(Boolean),false)
+  assert.equal(JSON.parse(localStorage.studioV1).patterns[1].bars[0][0][15],1)
+})
+studioTest('pause cancels count-in and Play resumes on the downbeat',()=>{
+  arm();toggle();toggle()
+  assert.equal(rec,false)
+  assert.equal(step,1)
+})
+for(const copy of [false,true])studioTest('play the newly '+(copy?'copied':'inserted')+' bar',()=>{
+  extend(copy);toggle()
+  assert.equal(step,17)
+},{},copy)
+studioTest('canceling a replace count-in leaves existing hits intact',()=>{
+  edit(0,0)
+  replace=true
+  arm()
+  ctx.currentTime=2.01;tick() // first downbeat queued for 2.04
+  toggle()
+  assert.equal(part().bars[0][0][0],1)
+  assert.equal(step,0)
+})
+studioTest('a delayed scheduler cannot extend the recording window',()=>{
+  playing=rec=true;last=15;step=16;next=2
+  ctx.currentTime=2.01;pad(8)
+  assert.equal(part().bars[0][0].some(Boolean),false)
+})

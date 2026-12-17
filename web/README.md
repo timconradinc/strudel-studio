@@ -20,13 +20,19 @@ Switch between **Studio**, **Arrangement** and **Code** without interrupting pla
 
 In **Arrangement**, each row shows the section’s bar range, length and repeats. Tap its play button to start there or **Edit** to change its role, repeats or position. **Edit notes** opens the sequencer in Studio. Choose **Clone** for independent notes or **Link** for shared edits. **New segment** inserts an empty part or reuses any existing part after the selection. **Unlink** makes a shared section independent. **Remove** deletes just that position. **From start** plays the entire order. Switch Play to Loop section to practice one part.
 
-Run `node test-arrangement.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
+Run `node --test test-*.cjs` from this directory to check the model, legacy saves and transport with simulated controls.
 
 Changing **Genre** generates a fresh short or full arrangement with varying section lengths. It keeps the song name and number. Undo restores the previous arrangement. The play bar and arrangement stay visible while scrolling in portrait mode.
 
 Click another section in the strip to start playback at its first bar, even when stopped. Click the current section to stop and edit the current bar. **Vary section** changes one occurrence in the current genre and detaches it from linked repeats. Regular note edits still apply to all linked occurrences. Changing **Genre** rebuilds the entire arrangement.
 
+## Save recovery
+
+If Studio cannot read a local song, it keeps the original data and opens a blank song. Open **Song files** and choose **Download recovery copy** to retrieve the original data. If the browser cannot store a backup, Studio turns off autosave for the session. Use **Save a copy** to download new work before leaving.
+
 ## Playing and recording
+
+Recording lasts one pass through the selected section. Hits just before the end snap to the last step. Pausing during the count-in cancels the take and preserves the existing notes, even in Replace mode. Press Record again to start a new take.
 
 Tap **From start** in Arrangement to play the whole song, or use the timeline below the artwork in any view to jump to a section.
 

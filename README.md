@@ -1,8 +1,30 @@
-# Recreating Strudel Studio
+# Strudel Studio
 
-Strudel Studio is a design for a local music sequencer built in Godot for web and phone use. These documents capture the product decisions and provide a proposed build order. The workspace contains no application code or bundled audio.
+This repository contains two browser sequencers. Each has its own interface and local saves.
 
-## Reading guide
+| Entry point | Features |
+| --- | --- |
+| [Standalone studio](web/dist/index.html) | Web Audio playback, bundled samples, pads, arrangement editing and read-only Strudel export. See the [browser guide](web/README.md). |
+| [Root app](index.html) | The GitHub Pages sequencer with editable Strudel code, My Grooves and shareable song links. |
+
+## Run locally
+
+From the repository root, run `python3 -m http.server 8169 --bind 127.0.0.1`. Open the [standalone studio](http://127.0.0.1:8169/web/dist/) or the [root app](http://127.0.0.1:8169/). The root app uses external resources. Browser saves are specific to the host and port.
+
+## Run checks
+
+With Node.js installed, run the following from the repository root.
+
+```sh
+cd web
+node --test test-*.cjs
+```
+
+The tests cover arrangement templates, asset version keys, transport timing, local save recovery and the root editor's unsaved changes indicator. Audio and browser controls are simulated.
+
+## Godot design documents
+
+The documents below describe a proposed Godot recreation. They also record product decisions and ideas for future features.
 
 | File | What it answers |
 | --- | --- |

@@ -15,9 +15,34 @@ try{
 function saveLayouts(){
  try{localStorage.studioPadLayouts=JSON.stringify(layouts);return true}catch{return false}
 }
-try{if(localStorage.studioV1)s=Arrangement.validate(JSON.parse(localStorage.studioV1))}catch{}
+const recoveryKeys=[]
+let autosaveBlocked=false
+try{
+  const raw=localStorage.studioV1
+  for(const key of Object.keys(localStorage)){
+    if(/^studioRecovery[0-9]+$/.test(key))recoveryKeys.push(key)
+  }
+  if(raw!==undefined){
+    try{s=Arrangement.validate(JSON.parse(raw))}
+    catch{
+      // Never replace the only copy, even if the storage quota is exhausted.
+      let key='studioRecovery'+Date.now()
+      while(localStorage[key]!==undefined)key+='0'
+      try{
+        localStorage[key]=raw
+        if(localStorage[key]!==raw)throw Error('Backup failed')
+        recoveryKeys.push(key)
+      }catch{
+        autosaveBlocked=true
+        recoveryKeys.push('studioV1')
+      }
+    }
+  }
+}catch{autosaveBlocked=true}
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2300)}
-function save(){try{localStorage.studioV1=JSON.stringify(s);$('saved').innerHTML=icon('cloud-check')+'Saved locally'}catch{$('saved').textContent='Save failed'}icons()}
+function save(){
+ if(autosaveBlocked){$('saved').textContent='Autosave off · Save a copy';return}
+ try{localStorage.studioV1=JSON.stringify(s);$('saved').innerHTML=icon('cloud-check')+'Saved locally'}catch{$('saved').textContent='Save failed'}icons()}
 function before(){undo.push(structuredClone({song:s,layouts}));if(undo.length>80)undo.shift();redo=[]}
 function change(f){before();f();draw();save();if(showingCode)renderCode()}
 function historyMove(forward){
@@ -108,7 +133,7 @@ function draw(){
 }
 function choose(i){sel=i;instrument();hit(i)}
 function edit(i,j){let row=part().bars[bar][i];sel=i;change(()=>row[j]=row[j]?0:1);if(row[j]&&!playing)hit(i)}
-function extend(copy){let current=bar;stopSong();bar=current;change(()=>{part().bars.splice(bar+1,0,copy?structuredClone(part().bars[bar]):empty(s.tracks.length));bar++})}
+function extend(copy){let current=bar;stopSong();bar=current;change(()=>{part().bars.splice(bar+1,0,copy?structuredClone(part().bars[bar]):empty(s.tracks.length));bar++;step=bar*16})}
 function clearAll(){
   stopSong()
   change(()=>Arrangement.single(s,'Intro',[empty(s.tracks.length)]))
@@ -198,6 +223,12 @@ function hit(i,time,notes=1,preview=null,voice=null,gap=90/s.bpm){
 }
 let last=-1
 function mark(n,index,repeat){
+ if(rec&&replacePending&&n===0){
+   part().bars=part().bars.map(()=>empty(s.tracks.length))
+   replacePending=false
+   draw()
+   if(showingCode)renderCode()
+ }
  heardPass=repeat
  if(s.cursor!==index){s.cursor=index;bar=0;draw()}
  last=n;document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));let j=n%16
@@ -229,18 +260,27 @@ function noteGap(index,repeat,n,i){
  }
  return limit*15/s.bpm
 }
+// Scheduling can cross the downbeat before the audio clock does.
+let recordingEnd=Infinity,replacePending=false
+function finishRecording(){
+ rec=false
+ replacePending=false
+ recordingEnd=Infinity
+ save()
+ $('record').classList.remove('armed')
+}
 function tick(){
  let a=ctx
  while(next<a.currentTime+.055){
  let n=step,stamp=epoch
  if(n>=Arrangement.pattern(s,playIndex).bars.length*16){
-   if(rec){rec=false;save();$('record').classList.remove('armed')}
+   if(rec&&recordingEnd===Infinity)recordingEnd=next
    else [playIndex,pass]=Arrangement.nextPosition(s,playIndex,pass,loopPart)
    n=step=0
  }
  const index=playIndex,repeat=pass
  if(n%4===0&&(n<0||s.click))hit(-1,next)
- if(n>=0)Arrangement.pattern(s,index).bars[Math.floor(n/16)].forEach((r,i)=>{
+ if(n>=0&&!replacePending)Arrangement.pattern(s,index).bars[Math.floor(n/16)].forEach((r,i)=>{
    if(!r[n%16])return
    const t=padVoice(s.tracks[i]).t
    hit(i,next,r[n%16],null,null,t===3||t===6?noteGap(index,repeat,n,i):undefined)
@@ -248,8 +288,22 @@ function tick(){
  setTimeout(()=>{if(epoch===stamp&&playing)mark(n,index,repeat)},Math.max(0,(next-a.currentTime)*1000))
  next+=15/s.bpm;step++
  }
+ if(rec&&a.currentTime>=recordingEnd)finishRecording()
 }
-function toggle(){if(playing){playing=false;clearInterval(timer);epoch++;silencePlayback();if(rec){rec=false;save()}$('record').classList.remove('armed');$('state').textContent='Paused';draw();return}
+function toggle(){
+ if(playing){
+   playing=false
+   clearInterval(timer)
+   epoch++
+   silencePlayback()
+   if(rec){
+     if(last<0)step=0
+     finishRecording()
+   }
+   $('state').textContent='Paused'
+   draw()
+   return
+ }
  playIndex=s.cursor
  playing=true
  const context=audio(),stamp=epoch
@@ -267,7 +321,7 @@ function toggle(){if(playing){playing=false;clearInterval(timer);epoch++;silence
  Promise.race([pending,new Promise(resolve=>setTimeout(resolve,500))]).then(begin)
 }
 function stopSong(){if(playing)toggle();heardPass=0;pass=step=bar=0;last=-1;$('state').textContent='Bar · Beat · Step';$('pos').textContent='01.01.01';document.querySelectorAll('.lit,.now').forEach(e=>e.classList.remove('lit','now'));draw()}
-function arm(){if(rec){stopSong();return}stopSong();before();if(replace)part().bars=part().bars.map(()=>empty(s.tracks.length));rec=true;step=-16;$('record').classList.add('armed');toggle()}
+function arm(){if(rec){stopSong();return}stopSong();before();replacePending=replace;rec=true;step=-16;$('record').classList.add('armed');toggle()}
 // Each pad keeps its own lane, created on the first recorded hit.
 // Keep the composition lane stable while changing the sound played by a physical pad.
 const padKeys='1234QWERASDFZXCV'
@@ -361,13 +415,17 @@ function pad(slot,timeStamp){
  flashPad(slot)
  hit(i,undefined,1,key,tr)
  if(!rec||last<0)return
+ const length=part().bars.length*16
+ // The final step may have been queued before a delayed scheduler tick.
+ if(at>=recordingEnd||(step===length&&at>=next))return
  if(i<0){
    if(s.tracks.length>=16)return
    i=appendTrack(base)
  }
- const length=part().bars.length*16
  // Browsers dispatch one pointer event per finger in the same touch frame.
- let n=(step+Math.round((at-next)*s.bpm/15)+length)%length
+ // The nearest grid point at the end belongs to the next pass.
+ const snapped=step+Math.round((at-next)*s.bpm/15)
+ let n=recordingEnd!==Infinity?length-1:Math.max(0,Math.min(length-1,snapped))
  if(timeStamp!==undefined){
    if(touchFrame?.timeStamp===timeStamp&&touchFrame.epoch===epoch)n=touchFrame.n%length
    else touchFrame={timeStamp,epoch,n}
@@ -694,7 +752,12 @@ function exportCode(){
 async function copyCode(){$('source').select();try{await navigator.clipboard.writeText($('source').value)}catch{if(!document.execCommand('copy'))return}modal.close();toast('Code copied')}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=s.name+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function downloadCode(){download($('source').value,'.strudel')}
-function files(){show('Song files',btn('Rename song','renameSong()')+btn('Save a copy','download(JSON.stringify(s),&quot;.json&quot;)')+btn('New song','templates()')+'<label>Import a saved song<input type="file" accept=".json" onchange="readSong(this.files[0])"></label><p class="sub">Your current song saves automatically on this device. Save a copy before switching songs.</p>')}
+function files(){
+ const recovery=recoveryKeys.length?'<p>Studio could not read a previous save. Download the original data for recovery.</p>'+
+   recoveryKeys.map((key,i)=>btn('Download recovery copy '+(i+1),'download(localStorage.'+key+',&quot;-recovery-'+(i+1)+'.json&quot;)')).join(''):''
+ const status=autosaveBlocked?'Autosave is off. Use Save a copy to keep your work.':'Your current song saves automatically on this device. Save a copy before switching songs.'
+ show('Song files',btn('Rename song','renameSong()')+btn('Save a copy','download(JSON.stringify(s),&quot;.json&quot;)')+btn('New song','templates()')+'<label>Import a saved song<input type="file" accept=".json" onchange="readSong(this.files[0])"></label><p class="sub">'+status+'</p>'+recovery)
+}
 async function readSong(file){try{
  const o=Arrangement.validate(JSON.parse(await file.text()))
  stopSong();change(()=>s=o);modal.close()
@@ -1011,3 +1074,5 @@ if(typeof ResizeObserver!=='undefined'){
  layout.observe($('nowPlaying'))
 }
 draw();save()
+if(autosaveBlocked)files()
+else if(recoveryKeys.length)toast('Previous save available for recovery in Song files')
