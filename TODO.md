@@ -4,6 +4,7 @@
 Create a list of only my input - the TODO, and after the items have been implemented, add it under the DONE section along with a link to when the change was made.
 
 ## TODO
+= add a keyboard below the pads section 
 
 ## DONE
 
